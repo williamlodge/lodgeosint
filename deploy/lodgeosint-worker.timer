@@ -1,0 +1,11 @@
+[Unit]
+Description=Run LodgeOSINT worker every 2 minutes
+
+[Timer]
+OnBootSec=60
+OnUnitActiveSec=120
+AccuracySec=30
+Unit=lodgeosint-worker.service
+
+[Install]
+WantedBy=timers.target
