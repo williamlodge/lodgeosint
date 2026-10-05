@@ -1,0 +1,11 @@
+[Unit]
+Description=LodgeOSINT weekly module health-check
+
+[Service]
+Type=oneshot
+User=admin
+Group=admin
+WorkingDirectory=/home/admin/projects/lodgeosint-report/backend
+ExecStart=/home/admin/projects/venv-uscan/bin/python -m app.worker --healthcheck
+StandardOutput=append:/home/admin/projects/lodgeosint-report/logs/healthcheck.log
+StandardError=append:/home/admin/projects/lodgeosint-report/logs/healthcheck.log
