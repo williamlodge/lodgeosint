@@ -1,0 +1,10 @@
+[Unit]
+Description=Run LodgeOSINT purge on the 1st of each month
+
+[Timer]
+OnCalendar=*-*-01 04:30:00
+Persistent=true
+Unit=lodgeosint-purge.service
+
+[Install]
+WantedBy=timers.target
