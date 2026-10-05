@@ -1,0 +1,10 @@
+[Unit]
+Description=Run LodgeOSINT module health-check weekly (Mondays 03:17)
+
+[Timer]
+OnCalendar=Mon *-*-* 03:17:00
+Persistent=true
+Unit=lodgeosint-healthcheck.service
+
+[Install]
+WantedBy=timers.target
