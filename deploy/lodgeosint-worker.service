@@ -1,0 +1,15 @@
+[Unit]
+Description=LodgeOSINT scan worker (2-minute order loop)
+After=network.target
+
+[Service]
+Type=oneshot
+User=admin
+Group=admin
+WorkingDirectory=/home/admin/projects/lodgeosint-report/backend
+ExecStart=/home/admin/projects/venv-uscan/bin/python -m app.worker --once
+StandardOutput=append:/home/admin/projects/lodgeosint-report/logs/worker.log
+StandardError=append:/home/admin/projects/lodgeosint-report/logs/worker.log
+
+[Install]
+WantedBy=multi-user.target
