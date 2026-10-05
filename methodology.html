@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Methodology — LodgeOSINT</title>
+<meta name="description" content="How LodgeOSINT reports are produced: open-source engine, curated sites, weekly health-checks, dated verification stamps, and honest limitations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2f5f0;--ink:#0a0a0a;--acid:#d4ff00;--grey:#6e7670;--line:#d8dcd5}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:'Instrument Sans',sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--acid);border-bottom:2px solid var(--ink)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:9px;padding-bottom:9px}
+.brand{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.14em;font-size:13px;text-decoration:none;color:var(--ink)}
+.navback{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:5px 12px}
+.navback:hover{background:var(--ink);color:var(--acid)}
+.hero{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--grey);margin-bottom:14px}
+h1{font-family:'Antic Didone',serif;font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:400}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;margin-bottom:14px}
+p,li{font-size:14.5px;color:#2c312d}
+section ul{padding-left:18px}
+section li{margin:6px 0}
+.big{font-size:17px}
+.callout{border-left:3px solid var(--acid);background:#fff;padding:14px 16px;margin-top:16px;font-size:13.5px}
+.num{font-family:'Antic Didone',serif;font-size:44px;line-height:1;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:560px){.stats{grid-template-columns:1fr}}
+.stat{border:1.5px solid var(--ink);background:#fff;padding:14px}
+.stat .l{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--grey);margin-top:8px}
+footer{border-top:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:22px 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{color:var(--acid);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="/">LODGEOSINT</a>
+  <a class="navback" href="/order.html">ORDER A REPORT</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">METHOD</div>
+  <h1>Exactly how the sausage<br>gets made.</h1>
+  <p style="margin-top:14px;max-width:60ch;color:#3a3f3b;font-size:15px">
+  We publish our method because a verification product you can't audit is just
+  someone's opinion. Here is the full pipeline, the quality controls, and the limits.</p>
+</div></header>
+
+<main class="wrap">
+
+<section>
+  <h2>01 / THE ENGINE</h2>
+  <p class="big">Reports are produced by <strong>user-scanner</strong>, an open-source OSINT
+  engine (MIT licence) that we run in library mode inside our own infrastructure — never
+  as a black box. For each site on our curated list, the engine requests the public profile
+  URL for your handle and classifies the response:</p>
+  <ul style="margin-top:10px">
+    <li><strong>Found</strong> — a live, public profile page exists under the handle.</li>
+    <li><strong>Not found</strong> — the site definitively reports no such profile. Some sites
+    (paypal.me, fiverr) return HTTP 200 for non-existent profiles, so the engine parses page
+    content rather than trusting status codes.</li>
+    <li><strong>Inconclusive</strong> — the site blocked or errored on the automated check.
+    These are excluded from results, never counted as evidence either way.</li>
+  </ul>
+  <div class="callout">Only public, unauthenticated profile-existence checks are performed.
+  No logins, no private data, no scraping of profile content beyond the public URL.</div>
+</section>
+
+<section>
+  <h2>02 / THE CURATED LIST</h2>
+  <p>We scan <strong>60 sites (Tier A)</strong> — the full developer stack, major social
+  platforms, marketplaces, gaming and finance profiles — not "2,700 sites" of noise. Every
+  site on the list earned its place by returning correct verdicts in our test programme.</p>
+  <div class="stats">
+    <div class="stat"><div class="num">91</div><div class="l">MODULES BENCHMARKED, OCT 2026</div></div>
+    <div class="stat"><div class="num">0</div><div class="l">FALSE POSITIVES ACROSS ALL HANDLES</div></div>
+    <div class="stat"><div class="num">100%</div><div class="l">ACCURACY ON HAND-VERIFIED SITES</div></div>
+  </div>
+  <p style="margin-top:16px">High-value platforms behind aggressive bot walls — reddit,
+  facebook, instagram, tiktok and similar — are <strong>deliberately excluded until each one
+  passes individual verification</strong>. A smaller list that is right beats a big list
+  that guesses.</p>
+</section>
+
+<section>
+  <h2>03 / CONTINUOUS VERIFICATION</h2>
+  <p>Sites change their defenses constantly, which is exactly how OSINT reports go stale.
+  Every week, an automated health-check re-scans the full curated list against:</p>
+  <ul style="margin-top:10px">
+    <li>a handle that exists <strong>nowhere</strong> — any module claiming it exists is
+    pulled from reports immediately (that would be a false positive, our only zero-tolerance failure);</li>
+    <li>control accounts that <strong>definitely exist</strong> — a module that misses one is
+    flagged and pulled until reviewed.</li>
+  </ul>
+  <p style="margin-top:12px">Flagged modules are excluded from all future reports automatically.
+  Your report lists its scan date because it is a snapshot — true at the stamp, decaying after.</p>
+</section>
+
+<section>
+  <h2>04 / WHAT A REPORT IS — AND ISN'T</h2>
+  <p class="big">A LodgeOSINT report tells you <strong>where an account exists under a
+  handle</strong>. It does not, and cannot, tell you who operates that account. The same
+  username on two platforms is frequently two different people.</p>
+  <ul style="margin-top:10px">
+    <li>Existence ≠ identity. Ever.</li>
+    <li>Absence is not proof of anything — private or renamed accounts are invisible to any scan.</li>
+    <li>Corroborate anything you act on with an independent, second signal.</li>
+  </ul>
+  <div class="callout">Built for defensive use: vetting a marketplace seller, a date, a hire,
+  a renter. Using it to stalk, harass, or discriminate is prohibited by our terms and may
+  be unlawful — and our guardrails are built to catch that pattern.</div>
+</section>
+
+<section style="border-bottom:none">
+  <h2>05 / DATA HANDLING</h2>
+  <ul>
+    <li>Your report lives behind a private link for <strong>90 days</strong>, then is purged.</li>
+    <li>The searched handle is deleted from our records at purge time.</li>
+    <li>We never require or store your own account passwords — for anything, ever.</li>
+    <li>Order status requires the order ID <em>plus</em> your delivery email; neither alone shows anything.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <span>LODGEOSINT — DEFENSIVE OSINT, AUTHORIZED USE ONLY</span>
+  <span><a href="/order.html">ORDER</a> · <a href="/terms.html">TERMS</a> · <a href="/">HOME</a></span>
+</div></footer>
+
+</body>
+</html>
