@@ -299,9 +299,11 @@ footer a:hover{border-color:var(--ink)}
     <a href="#process">Process</a>
     <a href="#pricing">Pricing</a>
     <a href="#guardrails">Ground Rules</a>
-    <a class="btn btn-solid nav-cta" style="padding:11px 20px" href="#request">Request a Report</a>
+    <a href="/methodology.html">Methodology</a>
+    <a href="/terms.html">Terms</a>
+    <a class="btn btn-solid nav-cta" style="padding:11px 20px" href="/order.html">Order a Report</a>
   </div>
-  <div class="nav-status"><span class="pulse"></span>REPORTS · OPENING SOON</div>
+  <div class="nav-status"><span class="pulse"></span>REPORTS · OPEN</div>
 </nav>
 
 <!-- ============ HERO ============ -->
@@ -537,11 +539,15 @@ footer a:hover{border-color:var(--ink)}
 <!-- ============ CTA ============ -->
 <section class="cta" id="request">
   <div class="container">
-    <div class="sec-label reveal" style="justify-content:center;display:flex">Reports Open Soon</div>
+    <div class="sec-label reveal" style="justify-content:center;display:flex">Reports Open</div>
     <h2 class="reveal d1">Get the file before you <span class="u">send the money</span>.</h2>
-    <p class="reveal d2">First report slots are opening to the waitlist. Leave your email and we'll send your order window — plus the full sample dossier, unredacted structure and all.</p>
-    <form class="waitlist reveal d3" id="wlform">
-      <input type="email" id="wlemail" placeholder="your@email.com" required aria-label="Email address">
+    <p class="reveal d2">Order a report now — payment confirmed by the operator, scan starts within minutes, PDF in your inbox. Or join the waitlist for the full sample dossier.</p>
+    <div class="reveal d3" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+      <a class="btn btn-solid" style="padding:15px 34px" href="/order.html">Order a Report →</a>
+      <a class="btn" style="padding:15px 34px" href="/status.html">Track an Order</a>
+    </div>
+    <form class="waitlist reveal d3" id="wlform" style="margin-top:26px">
+      <input type="email" id="wlemail" placeholder="your@email.com — sample dossier list" required aria-label="Email address">
       <button type="submit">Join the List</button>
     </form>
     <div class="waitlist-msg" id="wlmsg"></div>
