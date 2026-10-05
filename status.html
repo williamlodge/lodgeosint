@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Status — LodgeOSINT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2f5f0;--ink:#0a0a0a;--acid:#d4ff00;--grey:#6e7670;--line:#d8dcd5}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:'Instrument Sans',sans-serif;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--acid);border-bottom:2px solid var(--ink)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:9px;padding-bottom:9px}
+.brand{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.14em;font-size:13px;text-decoration:none;color:var(--ink)}
+.navback{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:5px 12px}
+.navback:hover{background:var(--ink);color:var(--acid)}
+.hero{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--grey);margin-bottom:14px}
+h1{font-family:'Antic Didone',serif;font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:400}
+main{padding:40px 0 80px}
+label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;margin:18px 0 6px;color:#3a3f3b}
+input{width:100%;background:#fff;border:1.5px solid var(--ink);padding:11px 12px;font-size:15px;font-family:'Instrument Sans',sans-serif}
+input:focus{outline:2px solid var(--acid)}
+.btn{margin-top:22px;width:100%;background:var(--ink);color:var(--paper);border:none;padding:15px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.18em;cursor:pointer}
+.btn:hover{background:#1e1e1e}
+.card{display:none;margin-top:28px;border:1.5px solid var(--ink);background:#fff;padding:22px}
+.card.show{display:block}
+.state{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;display:inline-block;background:var(--ink);color:var(--acid);padding:6px 14px;margin-bottom:14px}
+.state.done{background:var(--acid);color:var(--ink);border:1.5px solid var(--ink)}
+.row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}
+.row span:first-child{color:var(--grey);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em}
+.dl{display:block;text-align:center;margin-top:20px;background:var(--acid);border:2px solid var(--ink);color:var(--ink);padding:15px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.18em;text-decoration:none;font-weight:600}
+.dl:hover{box-shadow:4px 4px 0 var(--ink)}
+.err{color:#a30000;font-size:13px;margin-top:12px}
+.note{font-size:12px;color:var(--grey);margin-top:12px}
+footer{border-top:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:22px 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{color:var(--acid);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="/">LODGEOSINT</a>
+  <a class="navback" href="/order.html">ORDER A REPORT</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">STATUS LOOKUP</div>
+  <h1>Where's my report?</h1>
+</div></header>
+
+<main class="wrap">
+  <p style="font-size:14px;color:#3a3f3b">Enter your order ID and the delivery email you used.
+  Nothing is shown without both — that's what keeps someone else from pulling up your report.</p>
+
+  <label for="uuid">ORDER ID</label>
+  <input type="text" id="uuid" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+  <label for="email">DELIVERY EMAIL</label>
+  <input type="email" id="email" placeholder="you@example.com">
+  <button class="btn" id="go">CHECK STATUS</button>
+  <div class="err" id="err"></div>
+
+  <div class="card" id="card">
+    <div class="state" id="state">QUEUED</div>
+    <div class="row"><span>ORDER</span><span id="cUuid" style="font-family:'IBM Plex Mono',monospace;font-size:11px"></span></div>
+    <div class="row"><span>PAYMENT</span><span id="cPay"></span></div>
+    <div class="row"><span>SCAN</span><span id="cScan"></span></div>
+    <div class="row" id="cSumRow" style="display:none"><span>RESULT</span><span id="cSum"></span></div>
+    <div class="row" id="cNoteRow" style="display:none"><span>NOTE</span><span id="cNote" style="max-width:60%;text-align:right"></span></div>
+    <a class="dl" id="cDl" style="display:none" href="#">DOWNLOAD PDF REPORT</a>
+    <div class="note" id="cHint"></div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span>LODGEOSINT — DEFENSIVE OSINT, AUTHORIZED USE ONLY</span>
+  <span><a href="/methodology.html">METHODOLOGY</a> · <a href="/terms.html">TERMS</a> · <a href="/">HOME</a></span>
+</div></footer>
+
+<script>
+const API = window.LODL_API || 'https://api.lodgeosint.com';
+const qs = new URLSearchParams(location.search);
+if (qs.get('o')) document.getElementById('uuid').value = qs.get('o');
+
+let polling = null;
+async function check(){
+  const err = document.getElementById('err'); err.textContent = '';
+  const uuid = document.getElementById('uuid').value.trim();
+  const email = document.getElementById('email').value.trim();
+  if (!uuid || !email) { err.textContent = 'Both fields are required.'; return; }
+  try {
+    const r = await fetch(API + '/api/status?uuid=' + encodeURIComponent(uuid)
+      + '&email=' + encodeURIComponent(email));
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || ('HTTP ' + r.status));
+    render(d, email);
+    clearInterval(polling);
+    if (d.status === 'queued' || d.status === 'running') {
+      polling = setInterval(() => check().catch(()=>{}), 20000);
+    }
+  } catch (e) {
+    document.getElementById('card').classList.remove('show');
+    err.textContent = e.message;
+  }
+}
+
+function render(d, email){
+  const card = document.getElementById('card');
+  card.classList.add('show');
+  const st = document.getElementById('state');
+  const labels = {queued:'QUEUED', running:'SCANNING', done:'REPORT READY',
+                  failed:'SCAN FAILED', refused:'DECLINED'};
+  st.textContent = labels[d.status] || d.status.toUpperCase();
+  st.className = 'state' + (d.status === 'done' ? ' done' : '');
+  document.getElementById('cUuid').textContent = d.order_uuid.slice(0,8) + '…';
+  document.getElementById('cPay').textContent =
+    {pending:'awaiting payment', paid:'payment confirmed',
+     manual_review:'under operator review', refunded:'refunded'}[d.payment_status]
+    || d.payment_status;
+  document.getElementById('cScan').textContent =
+    {queued:'in queue — typically under 30 min', running:'scan in progress',
+     done:'completed ' + (d.completed_at || ''), failed:'failed',
+     refused:'declined'}[d.status] || d.status;
+  const sumRow = document.getElementById('cSumRow');
+  if (d.summary) {
+    sumRow.style.display = 'flex';
+    document.getElementById('cSum').textContent =
+      d.summary.accounts_found + ' account(s) found across ' + d.summary.sites_scanned + ' sites';
+  } else sumRow.style.display = 'none';
+  const noteRow = document.getElementById('cNoteRow');
+  if (d.note) { noteRow.style.display = 'flex'; document.getElementById('cNote').textContent = d.note; }
+  else noteRow.style.display = 'none';
+  const dl = document.getElementById('cDl');
+  if (d.status === 'done') {
+    dl.style.display = 'block';
+    dl.href = API + '/api/download?uuid=' + encodeURIComponent(d.order_uuid)
+      + '&email=' + encodeURIComponent(email);
+    document.getElementById('cHint').textContent = 'The link works for 90 days, then the report is purged.';
+  } else {
+    dl.style.display = 'none';
+    document.getElementById('cHint').textContent =
+      d.status === 'failed' ? 'A failed scan is fully refundable — quote your order ID.'
+      : d.payment_status === 'pending' ? 'Pay to the address from your order instructions to start the scan.'
+      : '';
+  }
+}
+document.getElementById('go').addEventListener('click', check);
+</script>
+</body>
+</html>
