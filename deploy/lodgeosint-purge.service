@@ -1,0 +1,9 @@
+[Unit]
+Description=LodgeOSINT 90-day target-value purge (spec section 9.4)
+
+[Service]
+Type=oneshot
+User=admin
+Group=admin
+WorkingDirectory=/home/admin/projects/lodgeosint-report/backend
+ExecStart=/home/admin/projects/venv-uscan/bin/python -m app.worker --purge
