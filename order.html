@@ -133,7 +133,8 @@ footer a{color:var(--acid);text-decoration:none}
 
     <label>PAY WITH</label>
     <div class="seg" id="paySeg">
-      <button type="button" data-v="btc" class="on">BITCOIN</button>
+      <button type="button" data-v="stripe" class="on">CARD — STRIPE</button>
+      <button type="button" data-v="btc">BITCOIN</button>
       <button type="button" data-v="ltc">LITECOIN</button>
     </div>
 
@@ -146,8 +147,9 @@ footer a{color:var(--acid);text-decoration:none}
       and I understand a completed scan is non-refundable.</span></label>
 
     <button class="submit" id="go">CREATE ORDER →</button>
-    <div class="note" id="note">Payment is manual crypto confirmation at launch — you send,
-    the operator confirms, your scan starts. No card data ever touches this site.</div>
+    <div class="note" id="note">Card payments confirm instantly and your scan starts
+    automatically. Crypto is manual confirmation — you send, the operator confirms,
+    the scan starts. No card data ever touches this site.</div>
 
     <div class="result" id="result">
       <h3>ORDER CREATED — AWAITING PAYMENT</h3>
@@ -172,7 +174,7 @@ footer a{color:var(--acid);text-decoration:none}
 /* >>> change to your API origin after the reverse proxy is up <<< */
 const API = window.LODL_API || 'https://api.lodgeosint.com';
 
-let targetType = 'username', payMethod = 'btc', tier = 'basic';
+let targetType = 'username', payMethod = 'stripe', tier = 'basic';
 
 function seg(id, cb){
   const el = document.getElementById(id);
@@ -209,6 +211,7 @@ document.getElementById('go').addEventListener('click', async () => {
     });
     const d = await r.json();
     if (!r.ok) throw new Error(d.detail || ('HTTP ' + r.status));
+    if (d.payment.checkout_url) { window.location.href = d.payment.checkout_url; return; }
     document.getElementById('rUuid').textContent = d.order_uuid;
     document.getElementById('rPay').textContent = d.payment.instructions;
     document.getElementById('rAddr').textContent =
