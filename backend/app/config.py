@@ -25,9 +25,12 @@ SCANNER_IMPORTABLE = os.environ.get("LODL_SCANNER", "1") == "1"
 PUBLIC_BASE_URL = os.environ.get("LODL_PUBLIC_URL", "https://lodgeosint.com")
 API_BASE_URL = os.environ.get("LODL_API_URL", "https://api.lodgeosint.com")
 
-# --- payment (manual crypto confirmation at Phase 1; BTCPay later) ---
-BTC_ADDRESS = os.environ.get("LODL_BTC", "CONFIGURE_ME")
-LTC_ADDRESS = os.environ.get("LODL_LTC", "CONFIGURE_ME")
+# --- payment ---
+# Stripe = primary card rail (webhook auto-fulfills). Crypto = manual confirm.
+BTC_ADDRESS = os.environ.get("LODL_BTC", "")
+LTC_ADDRESS = os.environ.get("LODL_LTC", "")
+STRIPE_SECRET_KEY = os.environ.get("LODL_STRIPE_SECRET", "")
+STRIPE_WEBHOOK_SECRET = os.environ.get("LODL_STRIPE_WEBHOOK", "")
 ADMIN_TOKEN = os.environ.get("LODL_ADMIN_TOKEN", "change-me-in-env")
 
 PRICES = {"basic": 9.0, "full": 19.0}
@@ -40,12 +43,12 @@ SMTP_PASS = os.environ.get("LODL_SMTP_PASS", "")
 MAIL_FROM = os.environ.get("LODL_MAIL_FROM", SMTP_USER or "reports@lodgeosint.com")
 
 # --- scanning ---
-PER_SITE_TIMEOUT = int(os.environ.get("LODL_SITE_TIMEOUT", "10"))     # spec section 8: hard cap per site
-JOB_TIMEOUT = int(os.environ.get("LODL_JOB_TIMEOUT", "1200"))         # spec section 8: 20 min total
+PER_SITE_TIMEOUT = int(os.environ.get("LODL_SITE_TIMEOUT", "10"))     # spec §8: hard cap per site
+JOB_TIMEOUT = int(os.environ.get("LODL_JOB_TIMEOUT", "1200"))         # spec §8: 20 min total
 CONCURRENCY = int(os.environ.get("LODL_CONCURRENCY", "20"))
 PROXY_URL = os.environ.get("LODL_PROXY", "")                          # empty = direct (Tier A needs none)
 
-# --- guardrails (spec section 9) ---
+# --- guardrails (spec §9) ---
 TARGET_RETENTION_DAYS = int(os.environ.get("LODL_RETENTION_DAYS", "90"))
 HARASSMENT_WINDOW_HOURS = 24
 HARASSMENT_DISTINCT_BUYERS = 3   # same target, N distinct delivery emails in window -> manual_review
