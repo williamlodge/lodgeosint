@@ -23,11 +23,15 @@ class ReportPDF(FPDF):
         self.order = order
         self.results = results          # list of sqlite Row / dicts
         self.scanner_version = scanner_version
+        # rows from the email footprint module (holehe) vs username-engine rows
+        self.fp_rows = [r for r in results if r["category"] == "email_footprint"]
+        self.handle_rows = [r for r in results if r["category"] != "email_footprint"]
         self.set_auto_page_break(auto=True, margin=18)
         self.set_margins(16, 16, 16)
         self._cover()
         self._summary()
         self._profiles()
+        self._email_footprint()
         self._caveats()
         self._methodology()
 
@@ -95,8 +99,11 @@ class ReportPDF(FPDF):
         self.ln(5.5)
         self.cell(0, 5, f"Tier:    {'Full Dossier (LO-F)' if self.order['tier']=='full' else 'Username Report (LO-B)'}")
         self.ln(5.5)
-        n = len(self.results)
-        self.cell(0, 5, f"Scope:   {n} curated sites  /  engine v{self.scanner_version or 'n/a'}")
+        n = len(self.handle_rows)
+        scope = f"Scope:   {n} curated sites  /  engine v{self.scanner_version or 'n/a'}"
+        if self.fp_rows:
+            scope += f"  +  email footprint ({len(self.fp_rows)} registered)"
+        self.cell(0, 5, scope)
         self.ln(14)
 
         self._label("READ FIRST")
@@ -112,9 +119,9 @@ class ReportPDF(FPDF):
         self._bg()
         self._label("01  /  EXECUTIVE SUMMARY", y=22)
 
-        found = [r for r in self.results if r["found"]]
-        errors = [r for r in self.results if not r["found"] and "error" in (r["reason"] or "").lower()]
-        clean_neg = len(self.results) - len(found) - len(errors)
+        found = [r for r in self.handle_rows if r["found"]]
+        errors = [r for r in self.handle_rows if not r["found"] and "error" in (r["reason"] or "").lower()]
+        clean_neg = len(self.handle_rows) - len(found) - len(errors)
         verified = [r for r in found if r["confidence"] == "verified"]
 
         rows = [
@@ -123,6 +130,9 @@ class ReportPDF(FPDF):
             ("Sites checked, no account found", str(clean_neg), False),
             ("Inconclusive (site blocked scan)", str(len(errors)), False),
         ]
+        if self.fp_rows:
+            rows.append(("Registered accounts tied to the email address",
+                         str(len(self.fp_rows)), False))
         for label, val, hot in rows:
             self.set_font("helvetica", "", 11)
             self.cell(0, 8, label)
@@ -154,7 +164,9 @@ class ReportPDF(FPDF):
             more = f" (+{len(found)-12} more)" if len(found) > 12 else ""
             self.multi_cell(0, 5,
                 f"{len(found)} account(s) exist under '{self.order['target_value']}': {sites}{more}. "
-                f"Treat each as an account under the same handle - not proof of one owner.")
+                f"Treat each as an account under the same handle - not proof of one owner."
+                + (f" The email address itself is registered on {len(self.fp_rows)} "
+                   f"service(s) (see Email Footprint section)." if self.fp_rows else ""))
         else:
             self.multi_cell(0, 5,
                 f"No accounts were found under '{self.order['target_value']}' on the curated site set. "
@@ -162,7 +174,7 @@ class ReportPDF(FPDF):
                 "private, renamed, or Tier-B-platform accounts would not appear.")
 
     def _profiles(self):
-        found = sorted((r for r in self.results if r["found"]),
+        found = sorted((r for r in self.handle_rows if r["found"]),
                        key=lambda r: (r["confidence"] != "verified", r["site"]))
         if not found:
             return
@@ -207,14 +219,67 @@ class ReportPDF(FPDF):
             self.line(self.l_margin, self.get_y(), self.w - self.r_margin, self.get_y())
             self.ln(6)
 
-    def _caveats(self):
-        found = [r for r in self.results if r["found"]]
-        errors = [r for r in self.results if not r["found"] and "error" in (r["reason"] or "").lower()]
+    def _email_footprint(self):
+        if not self.fp_rows:
+            return
+        fp = self.order.get("email_footprint") or {}
         self.add_page()
         self._bg()
-        self._label("03  /  CAVEATS - READ BEFORE ACTING", y=22)
+        self._label("03  /  EMAIL FOOTPRINT - REGISTERED ACCOUNTS", y=22)
+        self.set_font("helvetica", "", 9)
+        self.set_text_color(*GREY)
+        self.multi_cell(0, 4.5,
+            "The email address itself was probed against public registration and "
+            "password-recovery endpoints ('does this address have an account here?'). "
+            "'Registered' means the endpoint's public response treated the address as "
+            "an account - the same signal a password-reset form gives. Sites that "
+            "throttle automated probes are counted as inconclusive, never as 'no'.")
+        self.set_text_color(*INK)
+        self.ln(3)
+        self.set_font("helvetica", "B", 9)
+        self.cell(0, 5,
+                  f"Endpoints probed: {fp.get('sites_checked', len(self.fp_rows))}   /   "
+                  f"registered: {len(self.fp_rows)}   /   "
+                  f"inconclusive: {fp.get('inconclusive', 0)}")
+        self.ln(9)
+
+        for r in self.fp_rows:
+            self.set_fill_color(*INK)
+            self.rect(self.l_margin, self.get_y(), 1.6, 13, style="F")
+            self.set_x(self.l_margin + 5)
+            self.set_font("helvetica", "B", 11)
+            self.cell(60, 6, r["site"].replace("_", " ").title())
+            self.ln(7)
+            self.set_x(self.l_margin + 5)
+            self.set_font("helvetica", "", 8.5)
+            self.set_text_color(*GREY)
+            extra = (r["reason"] or "").replace("holehe registration probe", "").strip(" ()")
+            line = ((r["profile_url"] or "") + "   |   " if r["profile_url"] else "")
+            line += extra or "endpoint confirmed registration"
+            self.multi_cell(0, 4.5, line[:260])
+            self.set_text_color(*INK)
+            self.ln(4)
+            self.set_draw_color(210, 215, 208)
+            self.set_line_width(0.2)
+            self.line(self.l_margin, self.get_y(), self.w - self.r_margin, self.get_y())
+            self.ln(6)
+
+        if fp.get("error"):
+            self.set_font("helvetica", "", 8)
+            self.multi_cell(0, 4, f"probe note: {str(fp['error'])[:200]}")
+        self.ln(2)
+        self.set_font("helvetica", "", 7.5)
+        self.multi_cell(0, 4, "Footprint module: holehe (GPL-3.0) by megadose - "
+                              "github.com/megadose/holehe")
+        self.set_text_color(*INK)
+
+    def _caveats(self):
+        errors = [r for r in self.handle_rows if not r["found"] and "error" in (r["reason"] or "").lower()]
+        self.add_page()
+        self._bg()
+        self._label("04  /  CAVEATS - READ BEFORE ACTING", y=22)
         self.set_font("helvetica", "", 9.5)
-        self.multi_cell(0, 5,
+        text = (
             "1.  Same handle, different person. A username is not unique to a human. "
             "Corroborate anything you act on with a second, independent signal.\n"
             "2.  Absence is not proof. 'Not found' means no public account under this exact "
@@ -222,6 +287,13 @@ class ReportPDF(FPDF):
             "3.  Snapshot in time. Accounts are created and deleted daily. This report is true "
             "as of the verification stamp on the cover, and decays from that moment.\n"
             "4.  Existence != identity. Nothing here verifies who operates an account.")
+        if self.fp_rows:
+            text += (
+                "\n5.  Email probes answer like a password-reset form. A 'registered' verdict "
+                "means the site's public endpoint treated the address as an account at scan "
+                "time. Some services throttle these probes; throttled sites are listed as "
+                "inconclusive, not as 'no account'.")
+        self.multi_cell(0, 5, text)
         if errors:
             self.ln(4)
             self._label("INCONCLUSIVE SITES THIS RUN")
@@ -237,7 +309,7 @@ class ReportPDF(FPDF):
     def _methodology(self):
         self.add_page()
         self._bg()
-        self._label("04  /  METHODOLOGY + LIMITATIONS", y=22)
+        self._label("05  /  METHODOLOGY + LIMITATIONS", y=22)
         self.set_font("helvetica", "", 9.5)
         self.multi_cell(0, 5,
             "HOW THIS REPORT WAS PRODUCED\n"
@@ -246,13 +318,20 @@ class ReportPDF(FPDF):
             "the public profile URL for the handle and classifies the response: profile page, "
             "definitive not-found signal, or inconclusive (blocked / errored). Sites that return "
             "HTTP 200 for non-existent profiles are parsed by body content, not status code.\n\n"
-            "QUALITY CONTROL\n"
+            + ("EMAIL FOOTPRINT\n"
+               "For email orders, the address is additionally checked against public "
+               "registration and password-recovery endpoints using the open-source holehe "
+               "tool (GPL-3.0, megadose), run as an isolated subprocess. A 'registered' "
+               "result means the endpoint's public response pattern matched an existing "
+               "account; it is an account-existence signal, not identity proof.\n\n"
+               if self.fp_rows else "")
+            + "QUALITY CONTROL\n"
             "The curated list is re-tested weekly against control accounts that definitely exist "
             "and a handle that exists nowhere. Any module that flips verdict is pulled from reports "
             "automatically until reviewed. The 2026-10 test programme covered 91 modules across "
             "three handles with zero false positives and 100% accuracy on hand-verified sites.\n\n"
             "SCOPE\n"
-            f"This run scanned {len(self.results)} curated sites (Tier A). A second tier covering "
+            f"This run scanned {len(self.handle_rows)} curated sites (Tier A). A second tier covering "
             "additional platforms ships when each site passes individual verification.\n\n"
             "LEGAL + ETHICAL\n"
             "Only public, unauthenticated profile-existence checks are performed. No login, no "
