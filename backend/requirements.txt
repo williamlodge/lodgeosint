@@ -3,6 +3,7 @@ uvicorn[standard]>=0.29
 pydantic>=2.6
 fpdf2>=2.7
 python-dotenv>=1.0
+stripe>=9.0
 # OSINT engine — installed separately in the same venv:
 #   pip install --index-url https://pypi.org/simple user-scanner
 # which pulls httpx[http2] (needs h2), curl_cffi, rich, colorama, socksio
