@@ -9,7 +9,7 @@ One-time digital footprint reports — username scans across 60 curated, weekly 
 | Path | What it is |
 |---|---|
 | `index.html` | Landing page — single-file, no build step. Paper-cream editorial + acid-green design system. |
-| `collect.php` | Waitlist endpoint — appends signup emails to `waitlist.txt`. |
+| `collect.php` | Waitlist endpoint — appends signup emails to `waitlist.txt` one directory above the web root (not web-servable). |
 | `order.html` | Order form — target, tier, crypto method, TOS acknowledgment → creates order via API. |
 | `status.html` | Order status + PDF download (order ID + delivery email required). |
 | `methodology.html` | How reports are produced — engine, curated list, weekly health-check, limitations. |

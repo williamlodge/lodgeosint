@@ -31,7 +31,7 @@ BTC_ADDRESS = os.environ.get("LODL_BTC", "")
 LTC_ADDRESS = os.environ.get("LODL_LTC", "")
 STRIPE_SECRET_KEY = os.environ.get("LODL_STRIPE_SECRET", "")
 STRIPE_WEBHOOK_SECRET = os.environ.get("LODL_STRIPE_WEBHOOK", "")
-ADMIN_TOKEN = os.environ.get("LODL_ADMIN_TOKEN", "change-me-in-env")
+ADMIN_TOKEN = os.environ.get("LODL_ADMIN_TOKEN", "")   # empty = /api/payment-notify refuses (fail closed)
 
 PRICES = {"basic": 9.0, "full": 19.0}
 

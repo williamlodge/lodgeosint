@@ -2,7 +2,7 @@
 import json
 import sqlite3
 import uuid as uuidlib
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import config
@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS orders (
     payment_method TEXT,                 -- btc | ltc | stripe
     stripe_session_id TEXT,              -- set when paid via Stripe (refund reconciliation)
     status TEXT NOT NULL DEFAULT 'queued',           -- queued | running | done | failed | refused
+    running_since TEXT,                              -- when a worker claimed it (stale-reset guard)
     tos_accepted INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL,
     paid_at TEXT,
@@ -65,6 +66,7 @@ class DB:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.conn = sqlite3.connect(self.path, timeout=30)
         self.conn.row_factory = sqlite3.Row
+        self.conn.execute("PRAGMA journal_mode=WAL")   # API + worker write concurrently
         self.conn.executescript(SCHEMA)
         self.conn.commit()
         self._migrate()
@@ -75,6 +77,10 @@ class DB:
         if "stripe_session_id" not in cols:
             self.conn.execute(
                 "ALTER TABLE orders ADD COLUMN stripe_session_id TEXT")
+            self.conn.commit()
+        if "running_since" not in cols:
+            self.conn.execute(
+                "ALTER TABLE orders ADD COLUMN running_since TEXT")
             self.conn.commit()
 
     # --- orders ---
@@ -99,23 +105,34 @@ class DB:
             "SELECT * FROM orders WHERE id=?", (order_id,)).fetchone()
 
     def next_pending_order(self):
-        """Oldest paid+queued order, atomically claimed."""
+        """Oldest paid+queued order, atomically claimed.
+
+        The claim UPDATE is guarded by status='queued' and the order is
+        returned only if THIS call flipped it (rowcount==1) — two workers
+        hitting the queue concurrently cannot both claim the same order.
+        """
         cur = self.conn.execute(
             "SELECT id FROM orders WHERE payment_status='paid' AND status='queued'"
             " ORDER BY paid_at LIMIT 1")
         row = cur.fetchone()
         if not row:
             return None
-        self.conn.execute(
-            "UPDATE orders SET status='running' WHERE id=? AND status='queued'",
-            (row["id"],))
+        claimed = self.conn.execute(
+            "UPDATE orders SET status='running', running_since=?"
+            " WHERE id=? AND status='queued'",
+            (now(), row["id"]))
         self.conn.commit()
+        if claimed.rowcount != 1:
+            return None            # lost the race — another worker claimed it
         return self.get_order_by_id(row["id"])
 
     def mark_paid(self, order_uuid: str, method: str = "btc"):
+        # only (re)queue orders that are not being worked on right now and
+        # have not already been delivered — a late double-confirmation must
+        # never re-scan a running or completed order
         self.conn.execute(
             "UPDATE orders SET payment_status='paid', payment_method=?, paid_at=?,"
-            " status='queued' WHERE order_uuid=?",
+            " status='queued' WHERE order_uuid=? AND status IN ('queued','failed','refused')",
             (method, now(), order_uuid))
         self.conn.commit()
 
@@ -174,21 +191,51 @@ class DB:
             (target_value.lower(), since_iso)).fetchone()["n"]
 
     def stale_orders(self, minutes: int = 30):
-        """Orders stuck in 'running' (crashed worker) — reset to queued."""
-        return self.conn.execute(
-            "SELECT * FROM orders WHERE status='running'").fetchall()
+        """Orders stuck in 'running' longer than `minutes` (dead worker).
 
-    def reset_running(self):
+        A scan still inside the window is NEVER returned — resetting a live
+        scan used to re-queue it and cause a double scan.
+        """
+        cutoff = (datetime.now(timezone.utc)
+                  - timedelta(minutes=minutes)).isoformat(timespec="seconds")
+        return self.conn.execute(
+            "SELECT * FROM orders WHERE status='running'"
+            " AND (running_since IS NULL OR running_since<?)",
+            (cutoff,)).fetchall()
+
+    def reset_running(self, minutes: int = 30):
+        """Re-queue only genuinely stale running orders."""
+        cutoff = (datetime.now(timezone.utc)
+                  - timedelta(minutes=minutes)).isoformat(timespec="seconds")
         self.conn.execute(
-            "UPDATE orders SET status='queued' WHERE status='running'")
+            "UPDATE orders SET status='queued', running_since=NULL"
+            " WHERE status='running' AND (running_since IS NULL OR running_since<?)",
+            (cutoff,))
         self.conn.commit()
 
-    def purge_old(self, days: int) -> int:
-        """Spec §9.4: purge target values 90 days after completion."""
-        from datetime import timedelta
+    def orders_past_retention(self, days: int):
+        """Orders eligible for the retention purge (completed > `days` ago)."""
         cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+        return self.conn.execute(
+            "SELECT * FROM orders WHERE completed_at IS NOT NULL"
+            " AND completed_at<? AND target_value!='[purged]'",
+            (cutoff,)).fetchall()
+
+    def purge_old(self, days: int) -> int:
+        """Spec §9.4: purge target values 90 days after completion.
+
+        Also removes the order's scan_results rows (profile URLs are
+        target-derived data) and clears report_path — the caller is
+        responsible for deleting the PDF file itself before calling this.
+        """
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+        self.conn.execute(
+            "DELETE FROM scan_results WHERE order_id IN ("
+            " SELECT id FROM orders WHERE completed_at IS NOT NULL"
+            "  AND completed_at<? AND target_value!='[purged]')", (cutoff,))
         cur = self.conn.execute(
-            "UPDATE orders SET target_value='[purged]' WHERE completed_at IS NOT NULL"
+            "UPDATE orders SET target_value='[purged]', report_path=NULL"
+            " WHERE completed_at IS NOT NULL"
             " AND completed_at<? AND target_value!='[purged]'", (cutoff,))
         self.conn.commit()
         return cur.rowcount

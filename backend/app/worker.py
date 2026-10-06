@@ -120,11 +120,15 @@ def process_one_order(db: DB) -> bool:
         return True
 
     target = order["target_value"]
+    scope_note = ""
     if order["target_type"] in ("email", "both"):
         # Phase 1: engine is username-oriented; scan the handle portion of the
-        # address and say so in the report note (honest scope, spec section 2 full tier
-        # email-sweep lands with the email_scan module set in Phase 2).
+        # address and record the scope limitation on the order note (spec
+        # section 2 full-tier email-sweep lands with the email_scan module set
+        # in Phase 2).
         target = target.split("@")[0]
+        scope_note = ("email target scanned as local-part handle only — "
+                      "domain-side email sweep arrives in Phase 2")
 
     if not HANDLE_RE.match(target):
         db.finish_order(order["id"], "", ok=False,
@@ -164,7 +168,7 @@ def process_one_order(db: DB) -> bool:
         db.finish_order(order["id"], "", ok=False, note=f"pdf build failed: {e}")
         return True
 
-    db.finish_order(order["id"], str(out), ok=True)
+    db.finish_order(order["id"], str(out), ok=True, note=scope_note)
     print(f"[worker] done -> {out}")
 
     # --- delivery email (link only, spec section 12 decision 4) ---
@@ -216,8 +220,16 @@ def run_healthcheck(db: DB):
 
 
 def run_purge(db: DB):
-    n = db.purge_old(config.TARGET_RETENTION_DAYS)
-    print(f"[purge] {n} order target(s) purged (>{config.TARGET_RETENTION_DAYS}d)")
+    """Retention purge: delete expired PDFs, then scrub DB rows (spec §9.4)."""
+    days = config.TARGET_RETENTION_DAYS
+    removed = 0
+    for order in db.orders_past_retention(days):
+        rp = order["report_path"]
+        if rp:
+            Path(rp).unlink(missing_ok=True)   # download now 410s ("expired")
+            removed += 1
+    n = db.purge_old(days)
+    print(f"[purge] {n} order target(s) purged (>{days}d), {removed} report file(s) deleted")
     return n
 
 
@@ -230,10 +242,12 @@ def main():
 
     db = DB()
     try:
-        # crash recovery: anything stuck 'running' from a killed run goes back
-        for o in db.stale_orders():
+        # crash recovery: ONLY orders running longer than 30 minutes (dead
+        # worker) go back to queued — a scan still in progress is never
+        # reset, so the same order cannot be scanned twice
+        for o in db.stale_orders(minutes=30):
             print(f"[worker] resetting stale running order {o['order_uuid']}")
-        db.reset_running()
+        db.reset_running(minutes=30)
 
         if args.healthcheck:
             run_healthcheck(db)

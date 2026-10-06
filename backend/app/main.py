@@ -11,6 +11,7 @@ Endpoints (spec §6):
 The static pages (order.html, status.html, methodology.html, terms.html) are
 served by OpenLiteSpeed from the site root and call this API cross-origin.
 """
+import hmac
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -32,12 +33,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# --- naive rate limit: 10 POSTs / 10 min / IP on order + notify ---
+# --- naive in-memory rate limit: order/waitlist 10 per 10 min per IP,
+# --- payment-notify 30 per 10 min (operator batch confirmations)
 _buckets: dict[str, list[float]] = {}
 
 
 def _limited(ip: str, cap: int = 10, window: int = 600) -> bool:
     t = time.time()
+    if len(_buckets) > 50_000:        # unbounded-IP guard: drop cold buckets
+        _buckets.clear()
     hits = [h for h in _buckets.get(ip, []) if t - h < window]
     _buckets[ip] = hits
     if len(hits) >= cap:
@@ -177,7 +181,11 @@ async def stripe_webhook(request: Request):
 
 @app.post("/api/payment-notify")
 def payment_notify(body: NotifyIn, request: Request):
-    if body.token != config.ADMIN_TOKEN:
+    if not config.ADMIN_TOKEN:
+        raise HTTPException(503, "admin token not configured — set LODL_ADMIN_TOKEN")
+    if _limited(request.client.host if request.client else "unknown", cap=30):
+        raise HTTPException(429, "rate limited — try again in a few minutes")
+    if not hmac.compare_digest(body.token, config.ADMIN_TOKEN):
         raise HTTPException(403, "bad token")
     db = _db()
     try:
@@ -232,8 +240,10 @@ def download(uuid: str, email: str):
         order = db.get_order(uuid.strip())
         if not order or order["email"] != email.strip().lower():
             raise HTTPException(404, "no order matches that UUID + email combination")
-        if order["status"] != "done" or not order["report_path"]:
+        if order["status"] != "done":
             raise HTTPException(409, "report not ready yet")
+        if not order["report_path"]:
+            raise HTTPException(410, "report file expired — contact support")
         path = Path(order["report_path"])
         if not path.exists():
             raise HTTPException(410, "report file expired — contact support")
@@ -245,6 +255,8 @@ def download(uuid: str, email: str):
 
 @app.post("/api/waitlist")
 async def waitlist(request: Request):
+    if _limited(request.client.host if request.client else "unknown"):
+        raise HTTPException(429, "rate limited — try again in a few minutes")
     form = await request.form()
     email = str(form.get("email", "")).strip().lower()
     if not worker.EMAIL_RE.match(email):
