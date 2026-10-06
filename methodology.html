@@ -105,7 +105,28 @@ footer a{color:var(--acid);text-decoration:none}
 </section>
 
 <section>
-  <h2>04 / WHAT A REPORT IS — AND ISN'T</h2>
+  <h2>04 / EMAIL FOOTPRINT (EMAIL ORDERS)</h2>
+  <p>For orders placed on an <strong>email address</strong>, the address itself is probed
+  against ~120 public registration and password-recovery endpoints using
+  <strong>holehe</strong> (open source, GPL-3.0, by
+  <a href="https://github.com/megadose/holehe" style="color:var(--ink)">megadose</a> —
+  credited here per its licence). It runs as an isolated process inside our infrastructure;
+  no account is created, no email is sent to the address, and no password is ever touched.</p>
+  <ul style="margin-top:10px">
+    <li><strong>Registered</strong> — the endpoint's public response treated the address as an
+    account. This is the same signal a "forgot password" form gives: strong, but an
+    account-existence signal, not identity proof.</li>
+    <li><strong>Inconclusive</strong> — the endpoint throttled, blocked, or failed the probe.
+    These are counted separately, <em>never</em> reported as "no account" — a site refusing
+    an automated check is not evidence either way.</li>
+  </ul>
+  <div class="callout">Where a site exposes masked recovery hints (a partially redacted
+  recovery email or phone fragment), the report shows exactly what the endpoint revealed —
+  no more, no less.</div>
+</section>
+
+<section>
+  <h2>05 / WHAT A REPORT IS — AND ISN'T</h2>
   <p class="big">A LodgeOSINT report tells you <strong>where an account exists under a
   handle</strong>. It does not, and cannot, tell you who operates that account. The same
   username on two platforms is frequently two different people.</p>
@@ -120,7 +141,7 @@ footer a{color:var(--acid);text-decoration:none}
 </section>
 
 <section style="border-bottom:none">
-  <h2>05 / DATA HANDLING</h2>
+  <h2>06 / DATA HANDLING</h2>
   <ul>
     <li>Your report lives behind a private link for <strong>90 days</strong>, then is purged.</li>
     <li>The searched handle is deleted from our records at purge time.</li>
