@@ -3,7 +3,7 @@
 Usage:
     python -m app.worker --once        # process oldest paid order (cron every 2 min)
     python -m app.worker --healthcheck # weekly control-account module check
-    python -m app.worker --purge       # 90-day target-value purge (cron monthly)
+    python -m app.worker --purge       # 90-day retention purge (cron monthly)
 
 Cron (spec section 8):
     */2 * * * *  cd /home/admin/projects/lodgeosint-report/backend && \
@@ -114,30 +114,56 @@ def process_one_order(db: DB) -> bool:
     print(f"[worker] order {order['order_uuid']} target={order['target_value']} tier={order['tier']}")
 
     # crash recovery: stale 'running' orders go back to queued on each run
-    mods = load_engine(exclude=_load_excluded())
-    if not mods:
+    try:
+        mods = load_engine(exclude=_load_excluded())
+    except SystemExit:
+        mods = {}   # engine missing — email footprint can still deliver value
+    if not mods and order["target_type"] == "username":
         db.finish_order(order["id"], "", ok=False, note="no engine modules loaded")
         return True
 
     target = order["target_value"]
     scope_note = ""
-    if order["target_type"] in ("email", "both"):
-        # Phase 1: engine is username-oriented; scan the handle portion of the
-        # address and record the scope limitation on the order note (spec
-        # section 2 full-tier email-sweep lands with the email_scan module set
-        # in Phase 2).
-        target = target.split("@")[0]
-        scope_note = ("email target scanned as local-part handle only — "
-                      "domain-side email sweep arrives in Phase 2")
-
-    if not HANDLE_RE.match(target):
+    # Email footprint (holehe, subprocess): runs for email/both orders against
+    # the full address. Failure here degrades to username-only, never fails
+    # the order by itself.
+    footprint = {"available": False, "sites_checked": 0, "found": [],
+                 "inconclusive": 0, "error": ""}
+    if order["target_type"] in ("email", "both") and "@" in target:
+        from . import email_recon
+        if email_recon.holehe_available():
+            print(f"[worker] order {order['order_uuid']}: email footprint (holehe)")
+            try:
+                footprint = email_recon.run_footprint(target)
+            except Exception as e:
+                footprint["error"] = f"{type(e).__name__}: {e}"
+        derived = target.split("@")[0]
+        if HANDLE_RE.match(derived):
+            target = derived
+        elif footprint["sites_checked"] > 0:
+            # handle portion unscannable but the paid email recon succeeded —
+            # deliver an email-only report instead of failing the order
+            mods = {}
+        else:
+            db.finish_order(order["id"], "", ok=False,
+                            note=f"unscannable target derived: {derived!r}")
+            return True
+        if not footprint["sites_checked"]:
+            scope_note = ("email target scanned as local-part handle only — "
+                          "domain-side email sweep unavailable (holehe not installed)")
+    elif not HANDLE_RE.match(target):
         db.finish_order(order["id"], "", ok=False,
-                        note=f"unscannable target derived: {target!r}")
+                        note=f"unscannable target: {target!r}")
+        return True
+
+    if not mods and not footprint["sites_checked"]:
+        db.finish_order(order["id"], "", ok=False,
+                        note="no scan possible: no engine modules and no email footprint")
         return True
 
     job_deadline = time.time() + config.JOB_TIMEOUT
     try:
-        results = asyncio.run(scan_target(mods, target))
+        results = asyncio.run(scan_target(mods, target)) if mods else []
     except Exception as e:
         db.finish_order(order["id"], "", ok=False, note=f"scan crashed: {e}")
         return True
@@ -152,6 +178,13 @@ def process_one_order(db: DB) -> bool:
         reason = "error: " + r["reason"] if r["error"] else r["reason"]
         db.add_result(order["id"], r["site"], r["category"], r["found"],
                       r["profile_url"], reason, conf)
+    for f in footprint["found"]:
+        reason = "holehe registration probe" + (f" ({f['method']})" if f["method"] else "")
+        if f["extras"]:
+            reason += "; " + f["extras"]
+        db.add_result(order["id"], f["site"], "email_footprint", True,
+                      f"https://{f['domain']}" if f["domain"] else "",
+                      reason, "unverified")
     db.conn.commit()
 
     # --- build PDF ---
@@ -160,6 +193,7 @@ def process_one_order(db: DB) -> bool:
         stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         order_dict = dict(order)
         order_dict["stamp"] = stamp
+        order_dict["email_footprint"] = footprint
         rows = [dict(x) for x in db.results_for(order["id"])]
         fname = f"report_{order['order_uuid']}.pdf"
         out = build_pdf(order_dict, rows, config.REPORTS_DIR / fname,
@@ -187,11 +221,14 @@ def run_healthcheck(db: DB):
     if not mods:
         sys.exit("no modules loaded")
 
+    async def run_all(target):
+        return await scan_target(mods, target)
+
     flags = {"checked_at": now(), "excluded": [], "details": {}}
     existing = _load_excluded()
 
     # 1) absent handle must be found NOWHERE — a hit is a false positive
-    absent = asyncio.run(scan_target(mods, modules_curated.ABSENT_HANDLE))
+    absent = asyncio.run(run_all(modules_curated.ABSENT_HANDLE))
     for r in absent:
         if r["found"]:
             flags["excluded"].append(r["site"])
