@@ -1,4 +1,4 @@
-"""SQLite layer — spec section 5 schema plus waitlist and module-health tables."""
+"""SQLite layer — spec §5 schema plus waitlist and module-health tables."""
 import json
 import sqlite3
 import uuid as uuidlib
@@ -17,7 +17,8 @@ CREATE TABLE IF NOT EXISTS orders (
     tier TEXT NOT NULL,                  -- 'basic' | 'full'
     price_usd REAL NOT NULL,
     payment_status TEXT NOT NULL DEFAULT 'pending',  -- pending | paid | manual_review | refunded
-    payment_method TEXT,                 -- btc | ltc
+    payment_method TEXT,                 -- btc | ltc | stripe
+    stripe_session_id TEXT,              -- set when paid via Stripe (refund reconciliation)
     status TEXT NOT NULL DEFAULT 'queued',           -- queued | running | done | failed | refused
     tos_accepted INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL,
@@ -66,6 +67,15 @@ class DB:
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA)
         self.conn.commit()
+        self._migrate()
+
+    def _migrate(self):
+        """Additive migrations for databases created by earlier builds."""
+        cols = [r[1] for r in self.conn.execute("PRAGMA table_info(orders)")]
+        if "stripe_session_id" not in cols:
+            self.conn.execute(
+                "ALTER TABLE orders ADD COLUMN stripe_session_id TEXT")
+            self.conn.commit()
 
     # --- orders ---
     def create_order(self, target_type, target_value, email, tier, price,
@@ -107,6 +117,24 @@ class DB:
             "UPDATE orders SET payment_status='paid', payment_method=?, paid_at=?,"
             " status='queued' WHERE order_uuid=?",
             (method, now(), order_uuid))
+        self.conn.commit()
+
+    def mark_paid_stripe(self, order_uuid: str, session_id: str) -> int:
+        """Flip pending/manual_review -> paid via verified Stripe webhook.
+
+        Idempotent: returns rows changed (0 = already paid, replay ignored).
+        """
+        cur = self.conn.execute(
+            "UPDATE orders SET payment_status='paid', payment_method='stripe',"
+            " stripe_session_id=?, paid_at=?, status='queued'"
+            " WHERE order_uuid=? AND payment_status IN ('pending','manual_review')",
+            (session_id, now(), order_uuid))
+        self.conn.commit()
+        return cur.rowcount
+
+    def note_order(self, order_uuid: str, note: str):
+        self.conn.execute(
+            "UPDATE orders SET note=? WHERE order_uuid=?", (note, order_uuid))
         self.conn.commit()
 
     def mark_manual_review(self, order_uuid: str, note: str):
@@ -156,7 +184,7 @@ class DB:
         self.conn.commit()
 
     def purge_old(self, days: int) -> int:
-        """Spec section 9.4: purge target values 90 days after completion."""
+        """Spec §9.4: purge target values 90 days after completion."""
         from datetime import timedelta
         cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
         cur = self.conn.execute(
