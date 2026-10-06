@@ -1,8 +1,9 @@
 """LodgeOSINT API — FastAPI behind OpenLiteSpeed reverse proxy (api.lodgeosint.com).
 
-Endpoints (spec section 6):
-    POST /api/order           create order -> uuid + crypto payment instructions
-    GET  /api/status          order status JSON (uuid + email combo only, spec section 9.5)
+Endpoints (spec §6):
+    POST /api/order           create order -> uuid + payment (Stripe checkout URL or crypto)
+    GET  /api/status          order status JSON (uuid + email combo only, spec §9.5)
+    POST /api/stripe-webhook  signed Stripe event -> auto-fulfill paid orders
     POST /api/payment-notify  manual crypto confirmation (admin token)
     GET  /api/download        PDF download (uuid + email combo)
     POST /api/waitlist        email capture
@@ -54,7 +55,7 @@ class OrderIn(BaseModel):
     target_value: str = Field(min_length=2, max_length=120)
     email: str = Field(min_length=5, max_length=120)
     tier: str = Field(pattern="^(basic|full)$")
-    payment_method: str = Field(pattern="^(btc|ltc)$")
+    payment_method: str = Field(pattern="^(btc|ltc|stripe)$")
     tos_accepted: bool
 
 
@@ -95,7 +96,7 @@ def create_order(body: OrderIn, request: Request):
 
     db = _db()
     try:
-        # guardrail section 9.6: harassment pattern — same target, many distinct buyers
+        # guardrail §9.6: harassment pattern — same target, many distinct buyers
         window = (datetime.now(timezone.utc)
                   - timedelta(hours=config.HARASSMENT_WINDOW_HOURS)).isoformat()
         buyers = db.recent_buyers_for_target(target, window)
@@ -107,13 +108,38 @@ def create_order(body: OrderIn, request: Request):
     finally:
         db.close()
 
-    addr = config.BTC_ADDRESS if body.payment_method == "btc" else config.LTC_ADDRESS
-    if addr.startswith("CONFIGURE"):
-        addr += "  (operator: set LODL_BTC / LODL_LTC in backend/.env)"
+    addr = ""
+    checkout_url = None
+    if body.payment_method == "stripe":
+        from . import payments
+        if not payments.stripe_available():
+            raise HTTPException(503, "card payments not configured yet — "
+                                     "use crypto or try again later")
+        try:
+            checkout_url = payments.create_checkout_session(ouuid, body.tier, email)
+        except Exception as e:
+            raise HTTPException(502, f"could not start card checkout: {e}")
+    else:
+        addr = config.BTC_ADDRESS if body.payment_method == "btc" else config.LTC_ADDRESS
+        if not addr:
+            raise HTTPException(503, f"{body.payment_method.upper()} address not "
+                                     "configured — use another method")
 
-    return {
+    out = {
         "order_uuid": ouuid,
-        "payment": {
+        "status_url": f"{config.PUBLIC_BASE_URL}/status.html?o={ouuid}",
+    }
+    if checkout_url:
+        # card: client redirects to Stripe's hosted page; webhook fulfills
+        out["payment"] = {
+            "method": "stripe",
+            "checkout_url": checkout_url,
+            "amount_usd": config.PRICES[body.tier],
+            "instructions": "Redirecting to secure card checkout — payment confirms "
+                            "instantly and your scan starts automatically.",
+        }
+    else:
+        out["payment"] = {
             "method": body.payment_method,
             "address": addr,
             "amount_usd": config.PRICES[body.tier],
@@ -124,9 +150,29 @@ def create_order(body: OrderIn, request: Request):
                 f"payment is confirmed. One address per order — quote your order ID "
                 f"{ouuid} in any message."
             ),
-        },
-        "status_url": f"{config.PUBLIC_BASE_URL}/status.html?o={ouuid}",
-    }
+        }
+    return out
+
+
+@app.post("/api/stripe-webhook")
+async def stripe_webhook(request: Request):
+    """Stripe -> order fulfillment. Raw body REQUIRED for signature verification."""
+    from . import payments
+    if not payments.stripe_available():
+        raise HTTPException(503, "stripe not configured")
+    payload = await request.body()                     # raw, unparsed — do not touch
+    sig = request.headers.get("stripe-signature", "")
+    try:
+        event = payments.verify_webhook(payload, sig)
+    except Exception:
+        raise HTTPException(400, "webhook signature verification failed")
+    db = _db()
+    try:
+        result = payments.handle_event(event, db)
+    finally:
+        db.close()
+    print(f"[stripe] {result}")
+    return {"ok": True, "detail": result}
 
 
 @app.post("/api/payment-notify")
@@ -155,7 +201,7 @@ def order_status(uuid: str, email: str):
     try:
         order = db.get_order(uuid.strip())
         if not order or order["email"] != email.strip().lower():
-            # identical response for missing order / wrong email (section 9.5)
+            # identical response for missing order / wrong email (§9.5)
             raise HTTPException(404, "no order matches that UUID + email combination")
         out = {
             "order_uuid": order["order_uuid"],
