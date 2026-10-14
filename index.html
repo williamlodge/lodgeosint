@@ -299,6 +299,13 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
 footer a:hover{border-color:var(--ink)}
 </style>
 <link rel="canonical" href="https://lodgeosint.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23d4ff00%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22monospace%22 font-size=%2216%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%230a0a0a%22%3ELO%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LodgeOSINT">
+<meta property="og:title" content="LodgeOSINT — Digital Footprint Reports">
+<meta property="og:description" content="One-time digital footprint report: where a username has live accounts across 60 curated, weekly health-checked sites. $9, PDF delivery, defensive use only.">
+<meta property="og:url" content="https://lodgeosint.com/">
+<meta name="twitter:card" content="summary">
 <script type="application/ld+json" id="cite-schema">
 {
  "@context": "https://schema.org",
@@ -574,7 +581,7 @@ footer a:hover{border-color:var(--ink)}
         <a class="btn btn-solid" href="#request">Request — $19</a>
       </div>
     </div>
-    <p class="tiers-foot reveal">Payment: crypto at launch, card processing coming online · Scan fails = full refund · Completed scan = results stand, stated up front</p>
+    <p class="tiers-foot reveal">Payment: secure card checkout via Stripe · Scan fails = full refund · Completed scan = results stand, stated up front</p>
   </div>
 </section>
 
@@ -603,7 +610,7 @@ footer a:hover{border-color:var(--ink)}
   <div class="container">
     <div class="sec-label reveal" style="justify-content:center;display:flex">Reports Open</div>
     <h2 class="reveal d1">Get the file before you <span class="u">send the money</span>.</h2>
-    <p class="reveal d2">Order a report now — payment confirmed by the operator, scan starts within minutes, PDF in your inbox. Or join the waitlist for the full sample dossier.</p>
+    <p class="reveal d2">Order a report now — pay by card, the scan starts automatically, and your PDF is ready in minutes. Or join the waitlist for the full sample dossier.</p>
     <div class="reveal d3" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px">
       <a class="btn btn-solid" style="padding:15px 34px" href="/order.html">Order a Report →</a>
       <a class="btn" style="padding:15px 34px" href="/status.html">Track an Order</a>
@@ -706,6 +713,7 @@ footer a:hover{border-color:var(--ink)}
         ? '// on the list. watch your inbox for the order window.'
         : '// recorded. (local copy — email capture syncs when the backend goes live.)';
     };
+    if (window.gtag) gtag('event', 'generate_lead', {method: 'waitlist'});
     fetch('collect.php', {
       method:'POST',
       headers:{'Content-Type':'application/x-www-form-urlencoded'},

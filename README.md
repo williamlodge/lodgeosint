@@ -10,7 +10,7 @@ One-time digital footprint reports — username scans across 60 curated, weekly 
 |---|---|
 | `index.html` | Landing page — single-file, no build step. Paper-cream editorial + acid-green design system. |
 | `collect.php` | Waitlist endpoint — appends signup emails to `waitlist.txt`. |
-| `order.html` | Order form — target, tier, crypto method, TOS acknowledgment → creates order via API. |
+| `order.html` | Order form — target, tier, TOS acknowledgment → creates order via API → redirects to Stripe Checkout. |
 | `status.html` | Order status + PDF download (order ID + delivery email required). |
 | `methodology.html` | How reports are produced — engine, curated list, weekly health-check, limitations. |
 | `terms.html` | Terms of service — authorized/defensive use, refund policy, data handling. |
@@ -27,7 +27,7 @@ One-time digital footprint reports — username scans across 60 curated, weekly 
 order.html / status.html (static, OpenLiteSpeed)
         │  fetch
         ▼
-api.lodgeosint.com — FastAPI (backend/app/main.py, uvicorn :8787)
+api.lodgeosint.com — FastAPI (backend/app/main.py, uvicorn :8788)
         │  SQLite queue
         ▼
 worker (every 2 min, backend/app/worker.py --once)
@@ -49,14 +49,14 @@ Short version:
 cd /home/admin/projects
 git clone https://github.com/williamlodge/lodgeosint.git lodgeosint-report
 cd lodgeosint-report/backend
-cp .env.example .env   # then edit: crypto addresses, admin token, SMTP
+cp .env.example .env   # then edit: Stripe key + webhook secret, admin token, SMTP
 /home/admin/projects/venv-uscan/bin/pip install -r requirements.txt
 sudo cp ../deploy/*.service ../deploy/*.timer /etc/systemd/system/
 sudo systemctl enable --now lodgeosint-api lodgeosint-worker.timer \
      lodgeosint-healthcheck.timer lodgeosint-purge.timer
 ```
 
-Then point `api.lodgeosint.com` at `127.0.0.1:8787` in the OpenLiteSpeed
+Then point `api.lodgeosint.com` at `127.0.0.1:8788` in the OpenLiteSpeed
 reverse-proxy config, and copy the four static pages into
 `/home/admin/domains/lodgeosint.com/public_html/`.
 
@@ -64,9 +64,11 @@ reverse-proxy config, and copy the four static pages into
 
 - Landing + order + status + methodology + terms pages: **built**
 - Scan pipeline (API → queue → worker → PDF → email): **built, sandbox-tested end-to-end**
-- VPS install + live test order: **next** (Phase 1 gate: test order produces correct PDF)
+- VPS install: **live** 2026-10-14 — api.lodgeosint.com → 127.0.0.1:8788 (8787 is taken by another service)
 - Tier B sites (reddit/facebook/instagram/…): Phase 2, behind proxy, per-site verified
-- Stripe: Phase 3, if a merchant account lands
+- Stripe: **live** — hosted Checkout + signed webhook (checkout.session.completed / expired). Crypto buttons hidden until wallet addresses are set
+- GA4 funnel: generate_lead (waitlist) → begin_checkout (order) → purchase (status page, deduped per order)
+- Pending: real $9 card test + refund; reports@lodgeosint.com SMTP mailbox (until then delivery email is written to reports/*.eml)
 
 ## Ground rules (non-negotiable)
 

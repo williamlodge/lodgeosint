@@ -51,6 +51,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{color:var(--acid);text-decoration:none}
 </style>
 <link rel="canonical" href="https://lodgeosint.com/status.html">
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="Check the status of a LodgeOSINT order and download your report.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23d4ff00%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22monospace%22 font-size=%2216%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%230a0a0a%22%3ELO%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LodgeOSINT">
+<meta property="og:title" content="Order Status — LodgeOSINT">
+<meta property="og:description" content="Check the status of a LodgeOSINT order and download your report.">
+<meta property="og:url" content="https://lodgeosint.com/status.html">
+<meta name="twitter:card" content="summary">
 <script type="application/ld+json" id="cite-schema">
 {
  "@context": "https://schema.org",
@@ -125,6 +134,9 @@ footer a{color:var(--acid);text-decoration:none}
   <input type="email" id="email" placeholder="you@example.com">
   <button class="btn" id="go">CHECK STATUS</button>
   <div class="err" id="err"></div>
+  <div id="paidMsg" style="display:none;margin-top:18px;border-left:3px solid #d4ff00;background:#fff;padding:12px 14px;font-size:13.5px">
+    <strong>Payment received — thank you.</strong> Your scan is queued and usually finishes within
+    a few minutes. This page refreshes on its own; keep your order ID to come back later.</div>
 
   <div class="card" id="card">
     <div class="state" id="state">QUEUED</div>
@@ -147,6 +159,22 @@ footer a{color:var(--acid);text-decoration:none}
 const API = window.LODL_API || 'https://api.lodgeosint.com';
 const qs = new URLSearchParams(location.search);
 if (qs.get('o')) document.getElementById('uuid').value = qs.get('o');
+if (qs.get('o') && qs.get('paid') === '1') {
+  const oid = qs.get('o');
+  document.getElementById('paidMsg').style.display = 'block';
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem('lodl_order_' + oid) || 'null'); } catch (_) {}
+  if (saved && saved.email) document.getElementById('email').value = saved.email;
+  let seen = false;
+  try { seen = localStorage.getItem('lodl_purchase_' + oid) === '1'; } catch (_) {}
+  if (!seen && window.gtag) {
+    const price = saved ? saved.price : 9, tier = saved ? saved.tier : 'basic';
+    gtag('event', 'purchase', {transaction_id: oid, currency: 'USD', value: price,
+      items: [{item_id: tier, item_name: tier === 'full' ? 'Full Dossier' : 'Username Report', price, quantity: 1}]});
+    try { localStorage.setItem('lodl_purchase_' + oid, '1'); } catch (_) {}
+  }
+  if (saved && saved.email) setTimeout(() => check().catch(() => {}), 300);
+}
 
 let polling = null;
 async function check(){

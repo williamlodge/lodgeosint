@@ -1,4 +1,4 @@
-# LodgeOSINT Report Service — MVP Spec v1.1
+# LodgeOSINT Report Service — MVP Spec v1.0
 
 **Status:** v1.1 — decisions 1–2 resolved, landing page live
 **Owner:** William Lodge
@@ -196,4 +196,4 @@ Break-even: 2–4 full-tier reports/month.
 
 ---
 
-*Next step: Phase 0 — clone user-scanner into a sandbox, benchmark accuracy on the curated site list. Gate: ≥80% correct on curated sites.*
+*Next step: answer the five open decisions, then we start Phase 0 — cloning user-scanner into the sandbox and benchmarking accuracy on the curated site list.*

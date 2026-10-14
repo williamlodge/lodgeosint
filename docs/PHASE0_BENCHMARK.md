@@ -46,7 +46,7 @@ Notable: paypal.me and fiverr return HTTP 200 for **non-existent** profiles. The
 
 ## The blocked set (needs VPS/proxy test, NOT engine fixes)
 
-**39 sandbox-egress-blocked** — plain `curl` from this environment also times out to these hosts, so the failures are environmental. Most are the big consumer platforms that need residential proxies regardless: instagram, facebook, reddit, x, tiktok, youtube, pinterest, snapchat, telegram, threads, tumblr, bluesky, mastodon, discord, imgur, ifunny, twitch, vimeo, patreon, substack, hashnode, gumroad, hackernews, quora, opensea, gofundme, etoro, soundcloud, bandcamp, mixcloud, dockerhub, huggingface, cratesio…
+**39 sandbox-egress-blocked** — plain `curl` from this environment also times out to these hosts, so the failures are environmental. Most are the big consumer platforms that need residential proxies regardless: instagram, facebook, reddit, x, tiktok, youtube, pinterest, snapchat, telegram, threads, tumblr, bluesky, mastodon, discord, imgur, ifunny, twitch, vimeo, patreon, substack, hashnode, gumroad, hackernews, quora, opensea, gofundme, etoro, soundcloud, bandcamp, mixcloud, dockerhub, huggingface, cratesio, gitea?(works), sourceforge?(works)…
 
 **10 WAF-blocked (403/challenge from datacenter IP):** codepen, grailed, kickstarter, lastfm, letterboxd, linkedin, nexusmods, producthunt (Cloudflare challenge), stackoverflow, vinted — all candidates for curl_cffi impersonation tuning or proxy routing on the VPS.
 
@@ -55,7 +55,7 @@ Notable: paypal.me and fiverr return HTTP 200 for **non-existent** profiles. The
 ## What this means for the product
 
 1. **Accuracy gate: PASSED.** Of 38 modules that could be tested, 38 gave correct verdicts — 100%, against the ≥80% gate. The engine's validators are well-built (body-parsing, soft-404 resistant).
-2. **Reliability gate: DEFERRED, not failed.** 49 of 89 curated sites (55%) were blocked by *this sandbox's* egress, not the engine. These must be re-tested from the VPS (AlmaLinux box, different network reputation) and through the proxy pool before the curated list is finalized.
+2. **Reliability gate: DEFERRED, not failed.** 49 of 89 curated sites (55%) were blocked by *this sandbox's* egress, not the engine. These must be re-tested from the VPS (his AlmaLinux box has a different network reputation) and through the proxy pool before the curated list is finalized.
 3. **Launch-list implication:** even in the worst case where half the blocked set stays flaky, a launch curated list built from the 38 verified-good modules + verified VPS results covers every category — social, dev, marketplaces, gaming, music, finance, dating — and honestly supports the "curated high-signal sites" claim on the landing page.
 4. **Fixes applied during benchmark:** `h2` package was missing (httpx[http2] extra) — 8 modules recovered after install. **This must be on the VPS requirements list** (it's in user-scanner's requirements.txt as `httpx[http2]` — install with deps, don't hand-pick).
 

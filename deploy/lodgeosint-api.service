@@ -8,7 +8,7 @@ User=admin
 Group=admin
 WorkingDirectory=/home/admin/projects/lodgeosint-report/backend
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/home/admin/projects/venv-uscan/bin/uvicorn app.main:app --host 127.0.0.1 --port 8787
+ExecStart=/home/admin/projects/venv-uscan/bin/uvicorn app.main:app --host 127.0.0.1 --port 8788
 Restart=always
 RestartSec=5
 
