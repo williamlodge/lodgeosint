@@ -1,1 +1,0 @@
-# LodgeOSINT backend application package.

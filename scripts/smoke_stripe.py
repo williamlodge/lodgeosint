@@ -1,13 +1,3 @@
-"""Stripe integration smoke test — 16 checks, no real Stripe calls.
-
-Run from the backend directory on any machine with the deps installed:
-    python3 /path/to/scripts/smoke_stripe.py
-
-Fakes the Checkout API with a stub, signs webhook payloads locally with the
-same HMAC scheme Stripe uses, and drives the real FastAPI app end-to-end:
-order -> webhook -> paid, replay no-op, bad signature rejected, expired
-session noted, crypto flow intact, legacy DB migration.
-"""
 import json, os, sys, time
 os.environ.update({
     "LODL_DB": "/tmp/lodl_test/lodgeosint.db",
@@ -20,9 +10,7 @@ os.environ.update({
 })
 if os.path.exists("/tmp/lodl_test/lodgeosint.db"):
     os.remove("/tmp/lodl_test/lodgeosint.db")
-
-BACKEND = os.environ.get("LODL_BACKEND", "/home/admin/projects/lodgeosint-report/backend")
-sys.path.insert(0, BACKEND)
+sys.path.insert(0, "/mnt/agents/output/app/backend")
 
 from unittest.mock import patch
 from fastapi.testclient import TestClient
