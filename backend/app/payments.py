@@ -42,11 +42,28 @@ def create_checkout_session(order_uuid: str, tier: str, email: str) -> str:
             "price_data": {
                 "currency": "usd",
                 "unit_amount": int(round(price * 100)),
-                "product_data": {"name": product},
+                "product_data": {
+                    "name": product,
+                    "description": "One-time username footprint report across 60 curated, "
+                                   "weekly health-checked sites. PDF delivery.",
+                },
             },
             "quantity": 1,
         }],
         metadata={"order_uuid": order_uuid, "tier": tier},
+        # payment methods come from the dashboard config (card, Apple/Google Pay,
+        # Link, Cash App, Amazon Pay...) — never hardcode payment_method_types
+        payment_intent_data={
+            "metadata": {"order_uuid": order_uuid, "tier": tier},
+            "description": f"{product} — order {order_uuid}",
+            # prefix WLODGE-LLC + "* " + suffix = 22 chars, the card-network max;
+            # a recognisable statement line is the cheapest chargeback defence
+            "statement_descriptor_suffix": "LODGEOSINT",
+        },
+        allow_promotion_codes=True,
+        submit_type="pay",
+        custom_text={"submit": {"message": "Your scan starts automatically once payment "
+                                           "confirms. PDF typically ready in minutes."}},
         success_url=f"{config.PUBLIC_BASE_URL}/status.html?o={order_uuid}&paid=1",
         cancel_url=f"{config.PUBLIC_BASE_URL}/order.html",
         expires_at=int(time.time()) + 3600,   # checkout hour expires -> session.expired webhook
