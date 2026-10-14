@@ -239,6 +239,17 @@ footer a{color:var(--acid);text-decoration:none}
 <script>
 /* >>> change to your API origin after the reverse proxy is up <<< */
 const API = window.LODL_API || 'https://api.lodgeosint.com';
+function apiErr(d, status){
+  const det = d && d.detail;
+  if (Array.isArray(det)) return det.map(e => {
+    const f = (e.loc || []).slice(-1)[0];
+    const name = {target_value:'Handle/email to search', email:'Delivery email', tier:'Tier',
+                  payment_method:'Payment method', tos_accepted:'Terms checkbox', uuid:'Order ID'}[f] || f;
+    return name + ': ' + (e.msg || 'invalid');
+  }).join(' · ');
+  return (typeof det === 'string' && det) || ('HTTP ' + status);
+}
+
 
 let targetType = 'username', payMethod = 'stripe', tier = 'basic';
 
@@ -269,6 +280,13 @@ document.getElementById('go').addEventListener('click', async () => {
     tier, payment_method: payMethod,
     tos_accepted: document.getElementById('tos').checked
   };
+  const emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  if (targetType === 'username' && !/^[a-zA-Z0-9][a-zA-Z0-9._-]{1,39}$/.test(payload.target_value)) {
+    err.textContent = 'Enter a handle to search: 2–40 characters, letters, digits, . _ - (no @ or spaces).'; return; }
+  if (targetType === 'email' && !emailRe.test(payload.target_value)) {
+    err.textContent = 'Enter a valid email address to search.'; return; }
+  if (!emailRe.test(payload.email)) { err.textContent = 'Enter a valid delivery email — the report link goes there.'; return; }
+  if (!payload.tos_accepted) { err.textContent = 'Please tick the terms-of-service box to continue.'; return; }
   btn.disabled = true; btn.textContent = 'CREATING ORDER…';
   try {
     const r = await fetch(API + '/api/order', {
@@ -276,7 +294,7 @@ document.getElementById('go').addEventListener('click', async () => {
       body: JSON.stringify(payload)
     });
     const d = await r.json();
-    if (!r.ok) throw new Error(d.detail || ('HTTP ' + r.status));
+    if (!r.ok) throw new Error(apiErr(d, r.status));
     const price = tier === 'full' ? 19 : 9;
     try { sessionStorage.setItem('lodl_order_' + d.order_uuid,
       JSON.stringify({tier, price, email: payload.email})); } catch (_) {}

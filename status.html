@@ -157,6 +157,17 @@ footer a{color:var(--acid);text-decoration:none}
 
 <script>
 const API = window.LODL_API || 'https://api.lodgeosint.com';
+function apiErr(d, status){
+  const det = d && d.detail;
+  if (Array.isArray(det)) return det.map(e => {
+    const f = (e.loc || []).slice(-1)[0];
+    const name = {target_value:'Handle/email to search', email:'Delivery email', tier:'Tier',
+                  payment_method:'Payment method', tos_accepted:'Terms checkbox', uuid:'Order ID'}[f] || f;
+    return name + ': ' + (e.msg || 'invalid');
+  }).join(' · ');
+  return (typeof det === 'string' && det) || ('HTTP ' + status);
+}
+
 const qs = new URLSearchParams(location.search);
 if (qs.get('o')) document.getElementById('uuid').value = qs.get('o');
 if (qs.get('o') && qs.get('paid') === '1') {
@@ -186,7 +197,7 @@ async function check(){
     const r = await fetch(API + '/api/status?uuid=' + encodeURIComponent(uuid)
       + '&email=' + encodeURIComponent(email));
     const d = await r.json();
-    if (!r.ok) throw new Error(d.detail || ('HTTP ' + r.status));
+    if (!r.ok) throw new Error(apiErr(d, r.status));
     render(d, email);
     clearInterval(polling);
     if (d.status === 'queued' || d.status === 'running') {
