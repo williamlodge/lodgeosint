@@ -33,7 +33,7 @@ def create_checkout_session(order_uuid: str, tier: str, email: str) -> str:
 
     stripe.api_key = config.STRIPE_SECRET_KEY
     price = config.PRICES[tier]
-    product = "LodgeOSINT Username Report" if tier == "basic" else "LodgeOSINT Full Dossier"
+    product = "LodgeOSINT Username Report" if tier == "basic" else "LodgeOSINT Email Report"
 
     session = stripe.checkout.Session.create(
         mode="payment",

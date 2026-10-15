@@ -161,7 +161,7 @@ footer a{color:var(--acid);text-decoration:none}
     under-promise than sell you noise.</p>
     <h2 style="margin-top:26px">DELIVERY</h2>
     <p style="font-size:13.5px;color:#3a3f3b">PDF via a private download link, emailed after payment
-    confirmation. Typical turnaround under 30 minutes. Reports are kept 90 days, then purged
+    confirmation. Usually ready within minutes; allow up to 30 minutes. Reports are kept 90 days, then purged
     (your target is deleted with them).</p>
   </div>
 
@@ -171,7 +171,7 @@ footer a{color:var(--acid);text-decoration:none}
     <label>SEARCH TARGET</label>
     <div class="seg" id="typeSeg">
       <button type="button" data-v="username" class="on">USERNAME</button>
-      <button type="button" data-v="email">EMAIL → HANDLE</button>
+      <button type="button" data-v="email">EMAIL ($19)</button>
     </div>
     <label for="target">HANDLE OR EMAIL</label>
     <input type="text" id="target" placeholder="e.g. johnsmith88" autocomplete="off">
@@ -182,20 +182,19 @@ footer a{color:var(--acid);text-decoration:none}
         <div class="name">Username Report</div>
         <div class="price">$9</div>
         <ul>
+          <li>Search by username</li>
           <li>60 curated sites</li>
-          <li>Confirmed accounts table</li>
-          <li>Caveats + methodology</li>
+          <li>Accounts found, with profile links</li>
           <li>Dated verification stamp</li>
         </ul>
       </div>
       <div class="tierbox" data-tier="full" data-price="19">
-        <div class="name">Full Dossier</div>
+        <div class="name">Email Report</div>
         <div class="price">$19</div>
         <ul>
-          <li>Everything in Basic</li>
-          <li>Email local-part sweep</li>
-          <li>Combined summary sheet</li>
-          <li>Priority queue</li>
+          <li>Everything in Username Report</li>
+          <li>Search by email address</li>
+          <li>Part before the @ checked on all 60 sites</li>
         </ul>
       </div>
     </div>
@@ -261,14 +260,17 @@ function seg(id, cb){
     b.classList.add('on'); cb(b.dataset.v);
   });
 }
-seg('typeSeg', v => { targetType = v;
+// the tier follows the search type: username = $9 basic, email = $19 full
+function setType(v){
+  targetType = v; tier = v === 'email' ? 'full' : 'basic';
+  document.querySelectorAll('#typeSeg button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
+  document.querySelectorAll('.tierbox').forEach(x => x.classList.toggle('on', x.dataset.tier === tier));
   document.getElementById('target').placeholder = v === 'email' ? 'name@example.com' : 'e.g. johnsmith88';
-});
+}
+seg('typeSeg', setType);
 seg('paySeg', v => payMethod = v);
-document.querySelectorAll('.tierbox').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tierbox').forEach(x => x.classList.remove('on'));
-  b.classList.add('on'); tier = b.dataset.tier;
-}));
+document.querySelectorAll('.tierbox').forEach(b => b.addEventListener('click', () =>
+  setType(b.dataset.tier === 'full' ? 'email' : 'username')));
 
 document.getElementById('go').addEventListener('click', async () => {
   const err = document.getElementById('err'); err.textContent = '';
@@ -302,7 +304,7 @@ document.getElementById('go').addEventListener('click', async () => {
     if (d.payment.checkout_url) {
       if (window.gtag) {
         gtag('event', 'begin_checkout', {currency: 'USD', value: price,
-          items: [{item_id: tier, item_name: tier === 'full' ? 'Full Dossier' : 'Username Report', price, quantity: 1}],
+          items: [{item_id: tier, item_name: tier === 'full' ? 'Email Report' : 'Username Report', price, quantity: 1}],
           event_callback: go});
         setTimeout(go, 1200);   // never strand the buyer if GA is blocked
       } else go();

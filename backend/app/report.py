@@ -97,7 +97,7 @@ class ReportPDF(FPDF):
         self.set_font("helvetica", "", 10)
         self.cell(0, 5, f"Order:   {self.order['order_uuid']}")
         self.ln(5.5)
-        self.cell(0, 5, f"Tier:    {'Full Dossier (LO-F)' if self.order['tier']=='full' else 'Username Report (LO-B)'}")
+        self.cell(0, 5, f"Tier:    {'Email Report (LO-F)' if self.order['tier']=='full' else 'Username Report (LO-B)'}")
         self.ln(5.5)
         n = len(self.handle_rows)
         scope = f"Scope:   {n} curated sites  /  engine v{self.scanner_version or 'n/a'}"
@@ -328,8 +328,9 @@ class ReportPDF(FPDF):
             + "QUALITY CONTROL\n"
             "The curated list is re-tested weekly against control accounts that definitely exist "
             "and a handle that exists nowhere. Any module that flips verdict is pulled from reports "
-            "automatically until reviewed. The 2026-10 test programme covered 91 modules across "
-            "three handles with zero false positives and 100% accuracy on hand-verified sites.\n\n"
+            "automatically until reviewed. Benchmark of 5 Oct 2026: 91 modules tested against "
+            "3 handles (2 with known real accounts, 1 that exists nowhere) with zero false "
+            "positives; 18 of the 60 curated sites are hand-verified.\n\n"
             "SCOPE\n"
             f"This run scanned {len(self.handle_rows)} curated sites (Tier A). A second tier covering "
             "additional platforms ships when each site passes individual verification.\n\n"

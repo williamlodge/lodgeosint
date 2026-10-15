@@ -181,7 +181,7 @@ if (qs.get('o') && qs.get('paid') === '1') {
   if (!seen && window.gtag) {
     const price = saved ? saved.price : 9, tier = saved ? saved.tier : 'basic';
     gtag('event', 'purchase', {transaction_id: oid, currency: 'USD', value: price,
-      items: [{item_id: tier, item_name: tier === 'full' ? 'Full Dossier' : 'Username Report', price, quantity: 1}]});
+      items: [{item_id: tier, item_name: tier === 'full' ? 'Email Report' : 'Username Report', price, quantity: 1}]});
     try { localStorage.setItem('lodl_purchase_' + oid, '1'); } catch (_) {}
   }
   if (saved && saved.email) setTimeout(() => check().catch(() => {}), 300);

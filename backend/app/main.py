@@ -93,6 +93,9 @@ def create_order(body: OrderIn, request: Request):
             raise HTTPException(422, "invalid target email")
     if not body.tos_accepted:
         raise HTTPException(422, "terms of service acknowledgment is required")
+    # $9 basic = username search; $19 full = email search (what the site sells)
+    if (body.tier == "full") != (body.target_type != "username"):
+        raise HTTPException(422, "username searches are the $9 tier; email searches are the $19 tier")
 
     db = _db()
     try:

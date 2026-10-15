@@ -149,18 +149,44 @@ footer a{color:var(--acid);text-decoration:none}
   platforms, marketplaces, gaming and finance profiles — not "2,700 sites" of noise. Every
   site on the list earned its place by returning correct verdicts in our test programme.</p>
   <div class="stats">
-    <div class="stat"><div class="num">91</div><div class="l">MODULES BENCHMARKED, OCT 2026</div></div>
-    <div class="stat"><div class="num">0</div><div class="l">FALSE POSITIVES ACROSS ALL HANDLES</div></div>
-    <div class="stat"><div class="num">100%</div><div class="l">ACCURACY ON HAND-VERIFIED SITES</div></div>
+    <div class="stat"><div class="num">91</div><div class="l">MODULES BENCHMARKED, OCT 5 2026</div></div>
+    <div class="stat"><div class="num">0</div><div class="l">FALSE POSITIVES ACROSS 3 TEST HANDLES</div></div>
+    <div class="stat"><div class="num">18</div><div class="l">OF THE 60 SITES HAND-VERIFIED</div></div>
   </div>
+  <p style="margin-top:12px;font-size:13.5px">Benchmark, run on our server on 5 October 2026:
+  91 site modules tested against 3 handles: two with known real accounts (torvalds, kaifcodec)
+  and one that exists nowhere. No module claimed the non-existent handle. The 60 sites below
+  are the ones that answered reliably from our server.</p>
   <p style="margin-top:16px">High-value platforms behind aggressive bot walls — reddit,
   facebook, instagram, tiktok and similar — are <strong>deliberately excluded until each one
   passes individual verification</strong>. A smaller list that is right beats a big list
   that guesses.</p>
 </section>
 
+<section id="sites">
+  <h2>03 / THE 60 SITES</h2>
+  <p>Every report checks exactly these sites. A starred site (*) is one of the 18 whose check
+  was hand-verified against known accounts in our Oct 2026 benchmark; hits there are labelled
+  <em>benchmark-verified</em> in your report, hits elsewhere <em>unverified</em>. A site pulled
+  by the weekly health-check is skipped until it passes again, and your report lists exactly
+  which sites it checked.</p>
+  <ul style="margin-top:10px">
+    <li><strong>Social</strong> (10): Bluesky*, Discord, Pinterest*, Snapchat*, Telegram*, Tumblr*, YouTube*, X (Twitter), LinkedIn*, VK</li>
+    <li><strong>Dev</strong> (14): GitHub*, GitHub Gist*, GitLab*, Bitbucket, Codeberg, Gitea, Gitee, SourceForge, Docker Hub, npm, Hugging Face, LeetCode, Codewars, HackerRank</li>
+    <li><strong>Creator</strong> (9): DEV*, Hashnode, Substack, Linktree, Patreon, Gumroad, Twitch, Vimeo*, Odysee</li>
+    <li><strong>Shopping</strong> (4): Fiverr*, Grailed, Redbubble, Amazon</li>
+    <li><strong>Community</strong> (3): Hacker News, Disqus, Wikipedia*</li>
+    <li><strong>Gaming</strong> (7): Chess.com, Lichess, FACEIT, Minecraft, Modrinth, Battle.net, Kick</li>
+    <li><strong>Music</strong> (5): Spotify*, SoundCloud*, Bandcamp*, Mixcloud, Myspace</li>
+    <li><strong>Finance</strong> (4): PayPal*, OpenSea, GoFundMe, eToro</li>
+    <li><strong>Dating</strong> (1): Tinder</li>
+    <li><strong>Learning</strong> (2): Duolingo, AnkiWeb</li>
+    <li><strong>Entertainment</strong> (1): Trakt</li>
+  </ul>
+</section>
+
 <section>
-  <h2>03 / CONTINUOUS VERIFICATION</h2>
+  <h2>04 / CONTINUOUS VERIFICATION</h2>
   <p>Sites change their defenses constantly, which is exactly how OSINT reports go stale.
   Every week, an automated health-check re-scans the full curated list against:</p>
   <ul style="margin-top:10px">
@@ -174,13 +200,18 @@ footer a{color:var(--acid);text-decoration:none}
 </section>
 
 <section>
-  <h2>04 / EMAIL FOOTPRINT (EMAIL ORDERS)</h2>
-  <p>For orders placed on an <strong>email address</strong>, the address itself is probed
-  against ~120 public registration and password-recovery endpoints using
+  <h2>05 / EMAIL ORDERS</h2>
+  <p>For a $19 order placed on an <strong>email address</strong>, the part before the @ is
+  checked as a username across the same 60 sites. That is what every email report includes
+  today.</p>
+  <p style="margin-top:12px"><strong>Not live yet:</strong> a check of the address itself
+  against public registration and password-recovery endpoints, using
   <strong>holehe</strong> (open source, GPL-3.0, by
   <a href="https://github.com/megadose/holehe" style="color:var(--ink)">megadose</a> —
-  credited here per its licence). It runs as an isolated process inside our infrastructure;
-  no account is created, no email is sent to the address, and no password is ever touched.</p>
+  credited here per its licence). It is built but not switched on; until it is, email reports
+  do not include it, and this page will say when that changes. When on, it runs as an isolated
+  process inside our infrastructure; no account is created, no email is sent to the address,
+  and no password is ever touched.</p>
   <ul style="margin-top:10px">
     <li><strong>Registered</strong> — the endpoint's public response treated the address as an
     account. This is the same signal a "forgot password" form gives: strong, but an
@@ -195,7 +226,7 @@ footer a{color:var(--acid);text-decoration:none}
 </section>
 
 <section>
-  <h2>05 / WHAT A REPORT IS — AND ISN'T</h2>
+  <h2>06 / WHAT A REPORT IS — AND ISN'T</h2>
   <p class="big">A LodgeOSINT report tells you <strong>where an account exists under a
   handle</strong>. It does not, and cannot, tell you who operates that account. The same
   username on two platforms is frequently two different people.</p>
