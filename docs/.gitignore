@@ -1,0 +1,7 @@
+# LodgeOSINT repo — never commit secrets or generated data
+backend/.env
+backend/data/
+backend/reports/
+__pycache__/
+*.pyc
+.musepool/
