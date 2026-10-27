@@ -235,6 +235,16 @@ h2 .u{box-shadow:inset 0 -0.13em 0 var(--lime)}
 .stat .cap{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;max-width:200px;line-height:1.6}
 .stats-note{margin-top:clamp(36px,4vw,56px);font-size:14px;max-width:560px;color:rgba(35,31,32,.75)}
 
+/* ---------- honest comparison ---------- */
+.cmp-scroll{overflow-x:auto}
+.cmp{width:100%;min-width:680px;border-collapse:collapse;font-size:14.5px}
+.cmp th{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;text-align:left;padding:0 16px 10px 0;border-bottom:2px solid var(--ink);vertical-align:bottom;color:var(--ink-3)}
+.cmp th.us{color:var(--ink);border-bottom:4px solid var(--lime)}
+.cmp td{padding:15px 16px 15px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-3)}
+.cmp td.k{font-weight:600;color:var(--ink);white-space:nowrap;font-size:14px}
+.cmp td.us{color:var(--ink);font-weight:500;background:linear-gradient(to right,rgba(212,255,0,.18),rgba(212,255,0,.04) 78%,transparent)}
+.cmp-note{margin-top:22px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--ink-4);text-transform:uppercase;line-height:1.9}
+
 /* ---------- pricing ---------- */
 .tiers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);max-width:1020px}
 @media(max-width:860px){.tiers{grid-template-columns:1fr}}
@@ -366,7 +376,7 @@ footer a:hover{border-color:var(--ink)}
 <nav>
   <a class="wordmark" href="#top"><span class="dot"></span>LODGEOSINT</a>
   <div class="navlinks">
-    <a href="#sample">Sample Report</a>
+    <a href="/sample.html">Sample Dossier</a>
     <a href="#process">Process</a>
     <a href="#pricing">Pricing</a>
     <a href="#guardrails">Ground Rules</a>
@@ -496,6 +506,11 @@ footer a:hover{border-color:var(--ink)}
         <span>lodgeosint.com</span>
       </div>
     </div>
+    <div class="reveal d2" style="text-align:center;margin-top:clamp(36px,5vw,56px)">
+      <div class="sec-label" style="margin-bottom:18px">This is page 1 of 7</div>
+      <a class="btn btn-solid" href="/sample.html">Open the Full Sample Dossier →</a>
+      <div class="mono" style="font-size:10.5px;letter-spacing:.14em;color:var(--ink-4);margin-top:16px;text-transform:uppercase">Public · no email · no waitlist</div>
+    </div>
   </div>
 </section>
 
@@ -545,11 +560,84 @@ footer a:hover{border-color:var(--ink)}
   </div>
 </section>
 
+<!-- ============ 04 HONEST COMPARISON ============ -->
+<section id="compare">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-num serif">04</div>
+      <div>
+        <div class="sec-label">The Honest Comparison</div>
+        <h2>You can do this for free. <span class="u">Here's the difference.</span></h2>
+      </div>
+    </div>
+    <p class="prose reveal" style="margin-bottom:clamp(32px,4vw,52px)">Free username scanners are genuinely good — our own engine is open source too, and we say so on the <a href="/methodology.html" style="color:inherit">methodology page</a>. The raw sweep was never the product. What $9 buys is everything after the sweep: curation, verification, accountability, and a document you can hand to someone else.</p>
+    <div class="cmp-scroll reveal d1">
+      <table class="cmp">
+        <tr>
+          <th></th>
+          <th>Free CLI tools</th>
+          <th>People-search brokers</th>
+          <th class="us">LodgeOSINT</th>
+        </tr>
+        <tr>
+          <td class="k">Price</td>
+          <td>$0 — self-hosted</td>
+          <td>Hidden $20–50/mo subscriptions</td>
+          <td class="us">$9 or $19, once — no account, no renewal</td>
+        </tr>
+        <tr>
+          <td class="k">Site list</td>
+          <td>Hundreds of sites, uncurated</td>
+          <td>“Billions of records,” provenance unknown</td>
+          <td class="us">60 curated sites that earned their slot</td>
+        </tr>
+        <tr>
+          <td class="k">Verdict quality</td>
+          <td>Unverified — you adjudicate every hit</td>
+          <td>Oversold identity claims</td>
+          <td class="us">Benchmark-stamped: verified, unverified, or inconclusive — never ambiguous</td>
+        </tr>
+        <tr>
+          <td class="k">Broken detections</td>
+          <td>Common, and yours to notice</td>
+          <td>Unknown</td>
+          <td class="us">Weekly health-check pulls bad modules automatically</td>
+        </tr>
+        <tr>
+          <td class="k">Blocked sites</td>
+          <td>Look identical to “not found”</td>
+          <td>Not disclosed</td>
+          <td class="us">Listed as inconclusive, never counted as evidence</td>
+        </tr>
+        <tr>
+          <td class="k">Limitations</td>
+          <td>None stated</td>
+          <td>Fine print</td>
+          <td class="us">A full caveats page, in every report</td>
+        </tr>
+        <tr>
+          <td class="k">If it goes wrong</td>
+          <td>Issue tracker</td>
+          <td>Chargeback battle</td>
+          <td class="us">Real email — scan fails, full refund</td>
+        </tr>
+        <tr>
+          <td class="k">Your target's data</td>
+          <td>Never leaves your machine</td>
+          <td>Sold onward, usually</td>
+          <td class="us">Purged after 90 days, by policy</td>
+        </tr>
+      </table>
+    </div>
+    <p class="cmp-note reveal d2">Free tools run locally and answer to no one — for a technical user checking one handle, that can be the right call. LodgeOSINT is the right call when the answer has to be right, has to be dated, and has to survive someone else reading it.</p>
+  </div>
+</section>
+
 <!-- ============ PRICING ============ -->
 <section id="pricing">
   <div class="container">
     <div class="sec-head reveal">
-      <div class="sec-num serif">04</div>
+      <div class="sec-num serif">05</div>
       <div>
         <div class="sec-label">Pricing</div>
         <h2>Pay once. Know <span class="u">once</span> — for good.</h2>
@@ -590,7 +678,7 @@ footer a:hover{border-color:var(--ink)}
 <section class="guard" id="guardrails">
   <div class="container">
     <div class="sec-head reveal" style="margin-bottom:0">
-      <div class="sec-num serif">05</div>
+      <div class="sec-num serif">06</div>
       <div>
         <div class="sec-label" style="color:var(--w1)">Ground Rules</div>
         <h2>Trust is the <span style="box-shadow:inset 0 -0.13em 0 var(--lime)">product</span>.</h2>
@@ -611,14 +699,15 @@ footer a:hover{border-color:var(--ink)}
   <div class="container">
     <div class="sec-label reveal" style="justify-content:center;display:flex">Reports Open</div>
     <h2 class="reveal d1">Get the file before you <span class="u">send the money</span>.</h2>
-    <p class="reveal d2">Order a report now — pay by card, the scan starts automatically, and your PDF is usually ready within minutes (allow up to 30). Or join the waitlist for the full sample dossier.</p>
+    <p class="reveal d2">The full sample dossier is public — <a href="/sample.html" style="color:inherit">read it before you pay</a>. When you're ready: order, pay once by card, and the scan starts automatically. Your PDF is usually ready within minutes (allow up to 30).</p>
     <div class="reveal d3" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px">
       <a class="btn btn-solid" style="padding:15px 34px" href="/order.html">Order a Report →</a>
+      <a class="btn" style="padding:15px 34px" href="/sample.html">Read the Sample Dossier</a>
       <a class="btn" style="padding:15px 34px" href="/status.html">Track an Order</a>
     </div>
     <form class="waitlist reveal d3" id="wlform" style="margin-top:26px">
-      <input type="email" id="wlemail" placeholder="your@email.com — sample dossier list" required aria-label="Email address">
-      <button type="submit">Join the List</button>
+      <input type="email" id="wlemail" placeholder="your@email.com — one email when Watchlist launches" required aria-label="Email address">
+      <button type="submit">Notify Me</button>
     </form>
     <div class="waitlist-msg" id="wlmsg"></div>
   </div>
@@ -693,7 +782,7 @@ footer a:hover{border-color:var(--ink)}
   els.forEach(function(el){ io.observe(el); });
 })();
 
-/* ---------- waitlist (local capture until backend is live) ---------- */
+/* ---------- watchlist notify (capture via collect.php) ---------- */
 (function(){
   var form = document.getElementById('wlform');
   var msg = document.getElementById('wlmsg');
@@ -704,17 +793,17 @@ footer a:hover{border-color:var(--ink)}
       msg.textContent = '// enter a valid email address';
       return;
     }
-    var list = JSON.parse(localStorage.getItem('lodgeosint_waitlist')||'[]');
+    var list = JSON.parse(localStorage.getItem('lodgeosint_watchlist_notify')||'[]');
     if(list.indexOf(email) === -1) list.push(email);
-    localStorage.setItem('lodgeosint_waitlist', JSON.stringify(list));
+    localStorage.setItem('lodgeosint_watchlist_notify', JSON.stringify(list));
     // try server-side capture first; fall back to local copy if endpoint missing
     var done = function(serverOk){
       form.classList.add('done');
       msg.textContent = serverOk
-        ? '// on the list. watch your inbox for the order window.'
+        ? '// noted. one email when Watchlist launches — nothing else.'
         : '// recorded. (local copy — email capture syncs when the backend goes live.)';
     };
-    if (window.gtag) gtag('event', 'generate_lead', {method: 'waitlist'});
+    if (window.gtag) gtag('event', 'generate_lead', {method: 'watchlist_notify'});
     fetch('collect.php', {
       method:'POST',
       headers:{'Content-Type':'application/x-www-form-urlencoded'},

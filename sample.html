@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Umami (cookie-free analytics) -->
+<script defer src="https://stats.williamlodge.com/script.js" data-website-id="f9a92383-93f5-4a4f-8992-6f5bea326b9f"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8NRM13VQM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Y8NRM13VQM');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Dossier — LodgeOSINT</title>
+<meta name="description" content="A complete redacted LodgeOSINT sample report: cover, summary, profiles, inconclusive checks, caveats and methodology — exactly what a $9 username report delivers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2f5f0;
+  --paper-2:#e9ede6;
+  --ink:#231f20;
+  --ink-3:rgba(35,31,32,.58);
+  --ink-4:rgba(35,31,32,.38);
+  --line:rgba(35,31,32,.16);
+  --lime:#d4ff00;
+  --lime-deep:#a8cc00;
+  --void:#050505;
+  --void-line:rgba(240,240,240,.12);
+  --w1:rgba(240,240,240,.52);
+  --w2:rgba(240,240,240,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Instrument Sans',-apple-system,sans-serif;
+  font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+::selection{background:var(--lime);color:var(--ink)}
+.mono{font-family:'IBM Plex Mono',monospace}
+.serif{font-family:'Antic Didone',serif}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(20px,4vw,56px);height:64px;
+  background:rgba(242,245,240,.86);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.wordmark{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;letter-spacing:.14em;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.wordmark .dot{width:8px;height:8px;border-radius:50%;background:var(--lime-deep);box-shadow:0 0 0 3px rgba(168,204,0,.22)}
+.navlinks{display:flex;gap:clamp(14px,2.5vw,34px);align-items:center}
+.navlinks a{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:1px solid transparent;transition:border-color .25s}
+.navlinks a:hover{border-color:var(--ink)}
+.navlinks a.btn-solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.navlinks a.btn-solid:hover{background:var(--lime);color:var(--ink);border-color:var(--lime-deep)}
+@media(max-width:760px){.navlinks a:not(.nav-cta){display:none}}
+
+/* ---------- header ---------- */
+header{padding:150px clamp(20px,4vw,56px) 60px;max-width:1160px;margin:0 auto}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-3);display:flex;align-items:center;gap:14px;margin-bottom:30px;
+}
+.eyebrow::before{content:"";width:44px;height:1px;background:var(--ink-3)}
+h1{font-family:'Antic Didone',serif;font-weight:400;font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1.02;letter-spacing:-.015em;margin-bottom:24px}
+h1 .u{box-shadow:inset 0 -0.14em 0 var(--lime)}
+.lede{max-width:620px;color:var(--ink-3);font-size:18px}
+.lede strong{color:var(--ink)}
+
+/* ---------- dossier sheets ---------- */
+.deck{max-width:900px;margin:0 auto;padding:0 clamp(16px,4vw,56px) 40px}
+.sheet{
+  background:#fdfdf9;border:1px solid var(--line);margin:0 auto clamp(28px,4vw,44px);
+  padding:clamp(26px,4.5vw,52px);position:relative;
+  box-shadow:0 30px 70px -34px rgba(35,31,32,.35);
+}
+.sheet::after{
+  content:"SAMPLE";position:absolute;inset:0;pointer-events:none;z-index:5;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:clamp(3rem,9vw,7rem);
+  letter-spacing:.3em;color:rgba(35,31,32,.05);transform:rotate(-24deg);
+  text-transform:uppercase;overflow:hidden;
+}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:20px;border-bottom:2px solid var(--ink);margin-bottom:24px;flex-wrap:wrap}
+.sheet-brand{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;letter-spacing:.18em}
+.sheet-brand small{display:block;font-weight:400;font-size:10px;color:var(--ink-3);letter-spacing:.14em;margin-top:5px}
+.r-stamp{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--ink);
+  border:1.5px solid var(--ink);padding:7px 12px;transform:rotate(4deg);text-transform:uppercase;white-space:nowrap;
+}
+.sheet-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--ink-4);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;text-transform:uppercase}
+h2.sheet-title{font-family:'Antic Didone',serif;font-size:clamp(1.4rem,3vw,2rem);line-height:1.1;margin-bottom:6px;font-weight:400}
+.r-sub{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-3);letter-spacing:.1em;margin-bottom:24px}
+.r-table{width:100%;border-collapse:collapse;font-size:14.5px;margin-bottom:22px}
+.r-table th{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:0 10px 10px 0;border-bottom:1px solid var(--ink)}
+.r-table td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.r-table .site{font-weight:600}
+.redact{display:inline-block;background:var(--ink);color:var(--ink);border-radius:1px;padding:1px 8px;font-size:12px;user-select:none}
+.pill{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.14em;padding:4px 9px;border:1px solid var(--ink);text-transform:uppercase;white-space:nowrap}
+.pill.hi{background:var(--ink);color:var(--lime)}
+.pill.md{border-color:var(--ink-3);color:var(--ink-3)}
+.pill.no{border-color:var(--line);color:var(--ink-4)}
+.r-note{font-size:13.5px;color:var(--ink-3);border-left:2px solid var(--lime-deep);padding-left:14px;line-height:1.55}
+.r-note strong{color:var(--ink)}
+.sheet p.body{font-size:15px;color:#2c312d;max-width:64ch}
+.sheet p.body + p.body{margin-top:12px}
+.sheet ul.tight{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:#2c312d}
+.sheet ul.tight li{margin:6px 0}
+
+/* summary grid */
+.sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 24px}
+@media(max-width:700px){.sumgrid{grid-template-columns:repeat(2,1fr)}}
+.sum{border:1.5px solid var(--ink);background:#fff;padding:16px 14px}
+.sum .n{font-family:'Antic Didone',serif;font-size:2.6rem;line-height:1}
+.sum .l{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;color:var(--ink-3);margin-top:8px;text-transform:uppercase;line-height:1.6}
+
+/* page nav */
+.pager{display:flex;justify-content:space-between;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);margin-bottom:clamp(28px,4vw,44px)}
+.pager a{color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--line)}
+.pager a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- CTA ---------- */
+.cta{background:var(--void);color:#f0f0f0;text-align:center;padding:clamp(80px,10vw,120px) clamp(20px,4vw,56px);position:relative}
+.cta::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(240,240,240,.07) 1px,transparent 1px);background-size:28px 28px}
+.cta .sec-label{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--w1);margin-bottom:18px}
+.cta h2{font-family:'Antic Didone',serif;font-weight:400;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.06;margin:0 auto 20px;max-width:720px;position:relative}
+.cta h2 .u{box-shadow:inset 0 -0.13em 0 var(--lime)}
+.cta p{color:var(--w1);max-width:520px;margin:0 auto 40px;position:relative}
+.btn{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  padding:17px 30px;text-decoration:none;display:inline-block;cursor:pointer;border:1px solid var(--ink);
+  transition:all .28s cubic-bezier(.4,0,.2,1);
+}
+.btn-solid{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.btn-solid:hover{background:transparent;color:var(--lime)}
+.btn-ghost{background:transparent;color:#f0f0f0;border-color:rgba(240,240,240,.4)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.cta .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:34px clamp(20px,4vw,56px);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;background:var(--paper)}
+footer .f{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{border-color:var(--ink)}
+
+@media(max-width:560px){
+  .sheet{padding:22px 16px}
+  .r-table{font-size:12.5px;display:block;overflow-x:auto}
+  .pill{font-size:8.5px;padding:3px 6px;white-space:normal}
+  .r-sub{font-size:9.5px;line-height:1.8}
+  .sheet::after{font-size:2.6rem;letter-spacing:.18em}
+}
+</style>
+<link rel="canonical" href="https://lodgeosint.com/sample.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23d4ff00%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22monospace%22 font-size=%2216%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%230a0a0a%22%3ELO%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LodgeOSINT">
+<meta property="og:title" content="Sample Dossier — LodgeOSINT">
+<meta property="og:description" content="A complete redacted LodgeOSINT sample report — cover, summary, profiles, caveats, methodology. This is exactly what a $9 report delivers.">
+<meta property="og:url" content="https://lodgeosint.com/sample.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json" id="cite-schema">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://williamlodge.com/#person",
+   "name": "William Lodge",
+   "url": "https://williamlodge.com/",
+   "jobTitle": "Web developer",
+   "sameAs": [
+    "https://www.linkedin.com/in/williamlodge12",
+    "https://github.com/williamlodge"
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://lodgeosint.com/#organization",
+   "name": "LodgeOSINT",
+   "url": "https://lodgeosint.com/",
+   "founder": {
+    "@id": "https://williamlodge.com/#person"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://lodgeosint.com/#website",
+   "url": "https://lodgeosint.com/",
+   "name": "LodgeOSINT",
+   "publisher": {
+    "@id": "https://lodgeosint.com/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://lodgeosint.com/sample.html#webpage",
+   "url": "https://lodgeosint.com/sample.html",
+   "name": "Sample Dossier — LodgeOSINT",
+   "isPartOf": {
+    "@id": "https://lodgeosint.com/#website"
+   },
+   "publisher": {
+    "@id": "https://lodgeosint.com/#organization"
+   },
+   "description": "A complete redacted LodgeOSINT sample report: cover, summary, profiles, inconclusive checks, caveats and methodology.",
+   "author": {
+    "@id": "https://williamlodge.com/#person"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <a class="wordmark" href="/"><span class="dot"></span>LODGEOSINT</a>
+  <div class="navlinks">
+    <a href="/">Home</a>
+    <a href="/methodology.html">Methodology</a>
+    <a href="/terms.html">Terms</a>
+    <a class="btn btn-solid nav-cta" style="padding:11px 20px" href="/order.html">Order a Report</a>
+  </div>
+</nav>
+
+<header>
+  <div class="eyebrow">Sample · Full Dossier · Redacted</div>
+  <h1>Read the whole thing <span class="u">before</span> you pay for anything.</h1>
+  <p class="lede">This is a real LodgeOSINT report, target redacted, handed over in full — every page a paying customer gets, including the caveats page most services bury. No email required. No waitlist.</p>
+</header>
+
+<div class="deck">
+
+  <!-- ============ PAGE 1 · COVER ============ -->
+  <div class="pager reveal"><span>LODGEOSINT · SAMPLE DOSSIER</span><span>page 1 / 7</span></div>
+  <section class="sheet reveal">
+    <div class="sheet-head">
+      <div class="sheet-brand">LODGEOSINT
+        <small>DIGITAL FOOTPRINT REPORT</small>
+      </div>
+      <div class="r-stamp">Verified · Oct 05, 2026</div>
+    </div>
+    <h2 class="sheet-title">Username Sweep — 6 accounts found</h2>
+    <div class="r-sub">TARGET: <span class="redact">█████████</span> &nbsp;·&nbsp; SCAN SET: 60 SITES &nbsp;·&nbsp; REF: LO-2026-SAMPLE</div>
+    <div class="sumgrid">
+      <div class="sum"><div class="n">6</div><div class="l">Accounts found</div></div>
+      <div class="sum"><div class="n">48</div><div class="l">Sites with no account</div></div>
+      <div class="sum"><div class="n">5</div><div class="l">Inconclusive — blocked</div></div>
+      <div class="sum"><div class="n">1</div><div class="l">Pulled by health-check</div></div>
+    </div>
+    <p class="body">Every one of the 60 curated sites was requested on <strong>October 5, 2026 at 14:22 UTC</strong> and its response classified by content, not just status code. The numbers above always sum to 60 — nothing is silently dropped, and nothing is silently counted.</p>
+    <p class="r-note" style="margin-top:18px">This is a sample. The target is fictional and every identifying field is redacted. Everything else — the structure, the labels, the caveats — is identical to a paid report.</p>
+    <div class="sheet-foot">
+      <span>Defensive OSINT · Authorized Use Only</span>
+      <span>lodgeosint.com</span>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 2 · SUMMARY ============ -->
+  <div class="pager reveal"><span>LODGEOSINT · SAMPLE DOSSIER</span><span>page 2 / 7</span></div>
+  <section class="sheet reveal">
+    <div class="sheet-head">
+      <div class="sheet-brand">LODGEOSINT
+        <small>DIGITAL FOOTPRINT REPORT</small>
+      </div>
+      <div class="r-stamp">Verified · Oct 05, 2026</div>
+    </div>
+    <h2 class="sheet-title">Summary</h2>
+    <div class="r-sub">WHAT THIS REPORT ESTABLISHES — AND WHAT IT DOESN'T</div>
+    <p class="body">A public account exists under the target username on <strong>6 of the 60 sites checked</strong>. Three of those hits are on sites whose detection was hand-verified against known accounts in the October 2026 benchmark and are labelled <strong>benchmark-verified</strong>. Three are real responses from sites not yet hand-verified and are labelled <strong>unverified</strong>.</p>
+    <p class="body">48 sites returned a definitive “no such profile.” 5 blocked or throttled the automated check and are listed on page 4 as <strong>inconclusive — excluded from results, never counted as evidence either way</strong>. 1 module was pulled by the weekly health-check before the scan and is listed for transparency.</p>
+    <ul class="tight">
+      <li><strong>Found ≠ yours.</strong> Same username on two platforms is frequently two different people.</li>
+      <li><strong>Not found ≠ doesn't exist.</strong> Private, renamed, or deleted accounts are invisible to any scan.</li>
+      <li><strong>Inconclusive ≠ clean.</strong> A site that blocked the check proves nothing — in either direction.</li>
+    </ul>
+    <div class="sheet-foot">
+      <span>Defensive OSINT · Authorized Use Only</span>
+      <span>lodgeosint.com</span>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 3 · PROFILES ============ -->
+  <div class="pager reveal"><span>LODGEOSINT · SAMPLE DOSSIER</span><span>page 3 / 7</span></div>
+  <section class="sheet reveal">
+    <div class="sheet-head">
+      <div class="sheet-brand">LODGEOSINT
+        <small>DIGITAL FOOTPRINT REPORT</small>
+      </div>
+      <div class="r-stamp">Verified · Oct 05, 2026</div>
+    </div>
+    <h2 class="sheet-title">Accounts found — 6</h2>
+    <div class="r-sub">EVIDENCE · MATCH CONFIDENCE · SCAN DATE OCT 05, 2026</div>
+    <table class="r-table">
+      <tr><th>Platform</th><th>Evidence</th><th>Match</th></tr>
+      <tr>
+        <td class="site">GitHub</td>
+        <td>github.com/<span class="redact">███████</span></td>
+        <td><span class="pill hi">Benchmark-verified</span></td>
+      </tr>
+      <tr>
+        <td class="site">GitLab</td>
+        <td>gitlab.com/<span class="redact">███████</span></td>
+        <td><span class="pill hi">Benchmark-verified</span></td>
+      </tr>
+      <tr>
+        <td class="site">Fiverr</td>
+        <td>fiverr.com/<span class="redact">███████</span></td>
+        <td><span class="pill hi">Benchmark-verified</span></td>
+      </tr>
+      <tr>
+        <td class="site">Spotify</td>
+        <td>open.spotify.com/user/<span class="redact">███████</span></td>
+        <td><span class="pill hi">Benchmark-verified</span></td>
+      </tr>
+      <tr>
+        <td class="site">Hashnode</td>
+        <td>hashnode.com/@<span class="redact">██████</span></td>
+        <td><span class="pill md">Unverified site</span></td>
+      </tr>
+      <tr>
+        <td class="site">Chess.com</td>
+        <td>chess.com/member/<span class="redact">███████</span></td>
+        <td><span class="pill md">Unverified site</span></td>
+      </tr>
+    </table>
+    <p class="r-note"><strong>“Benchmark-verified”</strong> means the detection rule for that site was hand-verified against known accounts in our Oct 2026 benchmark. <strong>“Unverified site”</strong> hits are real profile responses from sites we haven't hand-verified yet — treated as leads, not conclusions. Every profile link above is live and clickable in the delivered PDF.</p>
+    <div class="sheet-foot">
+      <span>Defensive OSINT · Authorized Use Only</span>
+      <span>lodgeosint.com</span>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 4 · INCONCLUSIVE ============ -->
+  <div class="pager reveal"><span>LODGEOSINT · SAMPLE DOSSIER</span><span>page 4 / 7</span></div>
+  <section class="sheet reveal">
+    <div class="sheet-head">
+      <div class="sheet-brand">LODGEOSINT
+        <small>DIGITAL FOOTPRINT REPORT</small>
+      </div>
+      <div class="r-stamp">Verified · Oct 05, 2026</div>
+    </div>
+    <h2 class="sheet-title">Inconclusive — 5 sites blocked the check</h2>
+    <div class="r-sub">EXCLUDED FROM RESULTS · LISTED BECAUSE SILENCE ISN'T EVIDENCE</div>
+    <table class="r-table">
+      <tr><th>Platform</th><th>What happened</th><th>Counted?</th></tr>
+      <tr>
+        <td class="site">X (Twitter)</td>
+        <td>Site blocked the automated check</td>
+        <td><span class="pill no">No — inconclusive</span></td>
+      </tr>
+      <tr>
+        <td class="site">LinkedIn</td>
+        <td>Throttled the request</td>
+        <td><span class="pill no">No — inconclusive</span></td>
+      </tr>
+      <tr>
+        <td class="site">Snapchat</td>
+        <td>Endpoint changed since last health-check</td>
+        <td><span class="pill no">No — inconclusive</span></td>
+      </tr>
+      <tr>
+        <td class="site">VK</td>
+        <td>Timed out from our region</td>
+        <td><span class="pill no">No — inconclusive</span></td>
+      </tr>
+      <tr>
+        <td class="site">Amazon</td>
+        <td>Served a captcha wall</td>
+        <td><span class="pill no">No — inconclusive</span></td>
+      </tr>
+    </table>
+    <p class="body" style="margin-bottom:18px"><strong>No account on 48 sites</strong> — including Pinterest, YouTube, Docker Hub, npm, Twitch, and PayPal — returned a definitive “profile does not exist” response. The full 48-site list ships in the appendix of every paid report, so you can verify the negative yourself.</p>
+    <p class="r-note"><strong>Pulled by health-check:</strong> Tumblr's module was pulled by the weekly health-check on Oct 3 after the site changed its response format. It was skipped for this scan and is listed here rather than silently dropped — that's what the health-check is for.</p>
+    <div class="sheet-foot">
+      <span>Defensive OSINT · Authorized Use Only</span>
+      <span>lodgeosint.com</span>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 5 · WHAT AN EMAIL REPORT ADDS ============ -->
+  <div class="pager reveal"><span>LODGEOSINT · SAMPLE DOSSIER</span><span>page 5 / 7</span></div>
+  <section class="sheet reveal">
+    <div class="sheet-head">
+      <div class="sheet-brand">LODGEOSINT
+        <small>DIGITAL FOOTPRINT REPORT</small>
+      </div>
+      <div class="r-stamp">Verified · Oct 05, 2026</div>
+    </div>
+    <h2 class="sheet-title">Upgrading to an email report — $19</h2>
+    <div class="r-sub">LO-F · WHAT THE EXTRA $10 BUYS TODAY — AND WHAT IT WILL BUY</div>
+    <p class="body">An email order (<strong>LO-F</strong>) includes every page in this dossier, with the part before the @ checked as a username across the same 60 sites. On top of that, we're finishing a direct check of the address itself against public registration and password-recovery endpoints, using <strong>holehe</strong> (open source, GPL-3.0) — built, isolated, and disclosed on our <a href="/methodology.html" style="color:inherit">methodology page</a>, but not switched on yet.</p>
+    <p class="body">When it goes live, an email report will add: which platforms treat the address as a registered account (with the same found / inconclusive discipline as this page), and any masked recovery hints those endpoints reveal — no more, no less. We don't flip the switch and quietly change the product; the methodology page will say so first.</p>
+    <div class="sheet-foot">
+      <span>Defensive OSINT · Authorized Use Only</span>
+      <span>lodgeosint.com</span>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 6 · CAVEATS ============ -->
+  <div class="pager reveal"><span>LODGEOSINT · SAMPLE DOSSIER</span><span>page 6 / 7</span></div>
+  <section class="sheet reveal">
+    <div class="sheet-head">
+      <div class="sheet-brand">LODGEOSINT
+        <small>DIGITAL FOOTPRINT REPORT</small>
+      </div>
+      <div class="r-stamp">Verified · Oct 05, 2026</div>
+    </div>
+    <h2 class="sheet-title">Limitations, stated loudly</h2>
+    <div class="r-sub">THE PAGE OTHER SERVICES BURY. WE PUT IT IN EVERY REPORT.</div>
+    <ul class="tight">
+      <li><strong>Existence ≠ identity.</strong> This report documents that an account exists under a handle. It does not and cannot tell you who operates it. The same username on two platforms is frequently two different people.</li>
+      <li><strong>Absence proves nothing.</strong> Private, renamed, suspended, or region-locked accounts are invisible to every scanner on earth — ours included.</li>
+      <li><strong>This is a snapshot.</strong> True at the stamp, decaying after. Sites change their defenses weekly — that's why every report carries its scan date and every module carries a health-check.</li>
+      <li><strong>Inconclusive is not “clean.”</strong> Five sites blocked this scan. Their absence from the results means “we could not check,” never “nothing there.”</li>
+      <li><strong>Corroborate before you act.</strong> Anything you plan to act on deserves an independent second signal. One report — ours or anyone's — is a lead, not a verdict.</li>
+      <li><strong>Authorized, defensive use only.</strong> Vetting a seller, a date, a hire, an applicant — fine. Harassment, stalking, or doxxing is refused and refunded, per our terms.</li>
+    </ul>
+    <div class="sheet-foot">
+      <span>Defensive OSINT · Authorized Use Only</span>
+      <span>lodgeosint.com</span>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 7 · METHODOLOGY ============ -->
+  <div class="pager reveal"><span>LODGEOSINT · SAMPLE DOSSIER</span><span>page 7 / 7</span></div>
+  <section class="sheet reveal">
+    <div class="sheet-head">
+      <div class="sheet-brand">LODGEOSINT
+        <small>DIGITAL FOOTPRINT REPORT</small>
+      </div>
+      <div class="r-stamp">Verified · Oct 05, 2026</div>
+    </div>
+    <h2 class="sheet-title">Methodology — the short version</h2>
+    <div class="r-sub">FULL VERSION: LODGEOSINT.COM/METHODOLOGY.HTML</div>
+    <p class="body">Reports are produced by <strong>user-scanner</strong>, an open-source engine (MIT) run in library mode on our own infrastructure. For each of the 60 curated sites, the engine requests the public profile URL and classifies the <strong>response content</strong> — not just the HTTP status, because sites like paypal.me and fiverr return 200 for profiles that don't exist.</p>
+    <ul class="tight">
+      <li><strong>Found</strong> — a live, public profile exists under the handle.</li>
+      <li><strong>Not found</strong> — the site definitively reports no such profile.</li>
+      <li><strong>Inconclusive</strong> — blocked, throttled, or errored. Never counted as evidence either way.</li>
+    </ul>
+    <p class="body" style="margin-top:14px">Every week, a health-check re-tests every module against a handle that exists nowhere (any module claiming it is pulled immediately) and control accounts that definitely exist (a module that misses one is flagged and pulled). Aggressive bot-walled platforms — reddit, facebook, instagram, tiktok — stay off the list until each passes individual verification. Your report link lives for 90 days, then the report and the searched handle are purged.</p>
+    <div class="sheet-foot">
+      <span>Defensive OSINT · Authorized Use Only</span>
+      <span>lodgeosint.com</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="sec-label reveal">No Waitlist · No Account</div>
+  <h2 class="reveal d1">That's the whole product. <span class="u">That's the point.</span></h2>
+  <p class="reveal d2">Order a username report for $9 or an email report for $19 — pay once by card, the scan starts automatically, and your PDF is usually ready within minutes.</p>
+  <div class="row reveal d3">
+    <a class="btn btn-solid" href="/order.html">Order a Report →</a>
+    <a class="btn btn-ghost" href="/methodology.html">Read the Methodology</a>
+  </div>
+</section>
+
+<footer>
+  <div class="f">© 2026 LodgeOSINT · William Lodge</div>
+  <div class="f">Built by <a href="https://williamlodge.com" target="_blank" rel="noopener">williamlodge.com</a></div>
+  <div class="f">Support: <a href="mailto:support@lodgeosint.com">support@lodgeosint.com</a></div>
+  <div class="f">Defensive OSINT · Authorized Use Only</div>
+</footer>
+
+<script>
+(function(){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.08, rootMargin:'0px 0px -4% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
