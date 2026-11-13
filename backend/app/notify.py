@@ -62,7 +62,23 @@ Track status: {_status_url(order['order_uuid'])}
 
 def _send(to: str, subject: str, body: str, fallback_name: str):
     if not (config.SMTP_HOST and config.SMTP_USER):
-        # honest fallback for test runs before SMTP is wired
+        # No SMTP login configured: hand the message to the server's own MTA
+        # (exim via /usr/sbin/sendmail; lodgeosint.com has SPF, DKIM and DMARC).
+        # Only if that fails, keep the honest file fallback below.
+        msg = EmailMessage()
+        msg["From"] = config.MAIL_FROM
+        msg["To"] = to
+        msg["Reply-To"] = "support@lodgeosint.com"
+        msg["Subject"] = subject
+        msg.set_content(body)
+        try:
+            import subprocess
+            subprocess.run(["/usr/sbin/sendmail", "-t", "-i", "-f", config.MAIL_FROM],
+                           input=msg.as_bytes(), check=True, timeout=30)
+            print(f"[notify] sent via sendmail -> {to}")
+            return
+        except Exception as e:  # noqa: BLE001
+            print(f"[notify] sendmail failed ({e}); writing file fallback")
         out = Path(config.REPORTS_DIR) / fallback_name
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(f"From: {config.MAIL_FROM}\nTo: {to}\nSubject: {subject}\n\n{body}")

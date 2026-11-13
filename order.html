@@ -173,30 +173,21 @@ footer a{color:var(--acid);text-decoration:none}
     <label>SEARCH TARGET</label>
     <div class="seg" id="typeSeg">
       <button type="button" data-v="username" class="on">USERNAME</button>
-      <button type="button" data-v="email">EMAIL ($19)</button>
+      <button type="button" data-v="email">EMAIL</button>
     </div>
     <label for="target">HANDLE OR EMAIL</label>
     <input type="text" id="target" placeholder="e.g. johnsmith88" autocomplete="off">
 
     <label>TIER</label>
-    <div class="tiers">
+    <div class="tiers" style="grid-template-columns:1fr">
       <div class="tierbox on" data-tier="basic" data-price="9">
         <div class="name">Username Report</div>
         <div class="price">$9</div>
         <ul>
-          <li>Search by username</li>
+          <li>Search by username or email</li>
           <li>60 curated sites</li>
           <li>Accounts found, with profile links</li>
           <li>Dated verification stamp</li>
-        </ul>
-      </div>
-      <div class="tierbox" data-tier="full" data-price="19">
-        <div class="name">Email Report</div>
-        <div class="price">$19</div>
-        <ul>
-          <li>Everything in Username Report</li>
-          <li>Search by email address</li>
-          <li>Part before the @ checked on all 60 sites</li>
         </ul>
       </div>
     </div>
@@ -262,9 +253,9 @@ function seg(id, cb){
     b.classList.add('on'); cb(b.dataset.v);
   });
 }
-// the tier follows the search type: username = $9 basic, email = $19 full
+// one $9 report: username and email searches are both the basic tier
 function setType(v){
-  targetType = v; tier = v === 'email' ? 'full' : 'basic';
+  targetType = v; tier = 'basic';
   document.querySelectorAll('#typeSeg button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
   document.querySelectorAll('.tierbox').forEach(x => x.classList.toggle('on', x.dataset.tier === tier));
   document.getElementById('target').placeholder = v === 'email' ? 'name@example.com' : 'e.g. johnsmith88';
@@ -299,7 +290,7 @@ document.getElementById('go').addEventListener('click', async () => {
     });
     const d = await r.json();
     if (!r.ok) throw new Error(apiErr(d, r.status));
-    const price = tier === 'full' ? 19 : 9;
+    const price = 9;
     try { sessionStorage.setItem('lodl_order_' + d.order_uuid,
       JSON.stringify({tier, price, email: payload.email})); } catch (_) {}
     const go = () => { window.location.href = d.payment.checkout_url; };

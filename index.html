@@ -451,7 +451,7 @@ footer a:hover{border-color:var(--ink)}
         <div class="fact"><span class="k">Search by</span><span class="v">username · email</span></div>
         <div class="fact"><span class="k">Site health-check</span><span class="v">weekly</span></div>
         <div class="fact"><span class="k">Hand-verified sites</span><span class="v">18 of 60</span></div>
-        <div class="fact"><span class="k">False positives, Oct 2026 benchmark</span><span class="v">0</span></div>
+        <div class="fact"><span class="k">False positives in our Oct 2026 test (91 modules, 3 handles)</span><span class="v">0</span></div>
         <div class="fact"><span class="k">Typical turnaround</span><span class="v">minutes · allow 30</span></div>
       </div>
     </div>
@@ -528,7 +528,7 @@ footer a:hover{border-color:var(--ink)}
       <div class="step reveal">
         <div class="n serif">1</div>
         <h3>Submit the target</h3>
-        <p>Enter a username ($9) or an email address ($19), plus the address the report link should go to. Pay once by card; the order joins the queue automatically.</p>
+        <p>Enter a username or an email address ($9 either way), plus the address the report link should go to. Pay once by card; the order joins the queue automatically.</p>
         <span class="tag">Order → queue</span>
       </div>
       <div class="step reveal d1">
@@ -582,49 +582,49 @@ footer a:hover{border-color:var(--ink)}
         <tr>
           <td class="k">Price</td>
           <td>$0 — self-hosted</td>
-          <td>Hidden $20–50/mo subscriptions</td>
-          <td class="us">$9 or $19, once — no account, no renewal</td>
+          <td>Often a monthly subscription; check the renewal terms</td>
+          <td class="us">$9, once — no account, no renewal</td>
         </tr>
         <tr>
           <td class="k">Site list</td>
-          <td>Hundreds of sites, uncurated</td>
-          <td>“Billions of records,” provenance unknown</td>
+          <td>Hundreds of sites; you pick and check them</td>
+          <td>Large record databases; sources vary by company</td>
           <td class="us">60 curated sites that earned their slot</td>
         </tr>
         <tr>
           <td class="k">Verdict quality</td>
-          <td>Unverified — you adjudicate every hit</td>
-          <td>Oversold identity claims</td>
+          <td>Found / not found; you check each hit yourself</td>
+          <td>Matches names to records; accuracy varies, so verify</td>
           <td class="us">Benchmark-stamped: verified, unverified, or inconclusive — never ambiguous</td>
         </tr>
         <tr>
           <td class="k">Broken detections</td>
-          <td>Common, and yours to notice</td>
-          <td>Unknown</td>
+          <td>Depends on how actively the project is maintained</td>
+          <td>Not usually published</td>
           <td class="us">Weekly health-check pulls bad modules automatically</td>
         </tr>
         <tr>
           <td class="k">Blocked sites</td>
-          <td>Look identical to “not found”</td>
-          <td>Not disclosed</td>
+          <td>Handling varies by tool</td>
+          <td>Not usually reported</td>
           <td class="us">Listed as inconclusive, never counted as evidence</td>
         </tr>
         <tr>
           <td class="k">Limitations</td>
-          <td>None stated</td>
-          <td>Fine print</td>
+          <td>In the project README</td>
+          <td>In the terms of service</td>
           <td class="us">A full caveats page, in every report</td>
         </tr>
         <tr>
           <td class="k">If it goes wrong</td>
-          <td>Issue tracker</td>
-          <td>Chargeback battle</td>
+          <td>The project issue tracker</td>
+          <td>The company’s support and refund policy</td>
           <td class="us">Real email — scan fails, full refund</td>
         </tr>
         <tr>
           <td class="k">Your target's data</td>
           <td>Never leaves your machine</td>
-          <td>Sold onward, usually</td>
+          <td>Their business is selling access to records</td>
           <td class="us">Purged after 90 days, by policy</td>
         </tr>
       </table>
@@ -640,14 +640,14 @@ footer a:hover{border-color:var(--ink)}
       <div class="sec-num serif">05</div>
       <div>
         <div class="sec-label">Pricing</div>
-        <h2>Pay once. Know <span class="u">once</span> — for good.</h2>
+        <h2>Pay once. Get a <span class="u">dated</span> snapshot.</h2>
       </div>
     </div>
-    <div class="tiers">
+    <div class="tiers" style="grid-template-columns:minmax(0,560px)">
       <div class="tier reveal">
         <div class="t-name">Username Report <span>LO-B</span></div>
         <div class="price">$9<small> USD</small></div>
-        <div class="t-sub">One username, checked across all 60 sites.</div>
+        <div class="t-sub">One username, or the part of an email address before the @, checked across all 60 sites.</div>
         <ul>
           <li>Username scan — 60 curated sites</li>
           <li>Accounts found, with profile links</li>
@@ -656,18 +656,6 @@ footer a:hover{border-color:var(--ink)}
           <li>Ready in minutes · 90-day re-download</li>
         </ul>
         <a class="btn btn-solid" href="#request">Request — $9</a>
-      </div>
-      <div class="tier dark reveal d1">
-        <div class="t-name">Email Report <span>LO-F</span></div>
-        <div class="price">$19<small> USD</small></div>
-        <div class="t-sub">Start from an email address instead of a username.</div>
-        <ul>
-          <li>Everything in the Username Report</li>
-          <li>Search by email address</li>
-          <li>The part before the @ checked across all 60 sites</li>
-          <li>Same dated PDF and 90-day re-download</li>
-        </ul>
-        <a class="btn btn-solid" href="#request">Request — $19</a>
       </div>
     </div>
     <p class="tiers-foot reveal">Payment: secure card checkout via Stripe · Scan fails = full refund · Completed scan = results stand, stated up front</p>

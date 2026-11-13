@@ -93,6 +93,9 @@ def create_order(body: OrderIn, request: Request):
             raise HTTPException(422, "invalid target email")
     if not body.tos_accepted:
         raise HTTPException(422, "terms of service acknowledgment is required")
+    # One $9 report (2026-11-13): username and email searches are both the basic tier.
+    # An email search runs the same 60-site scan on the part before the @.
+    body.tier = "basic"
 
     db = _db()
     try:
