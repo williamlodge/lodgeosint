@@ -128,7 +128,9 @@ def process_one_order(db: DB, adapter=None, pdf_builder=None, notifier=None) -> 
             delivery_order = dict(db.get_order_by_id(order["id"]))
             delivery_order["access_url"] = result.get("access_url", "")
             notifier(delivery_order, result["rows"])
+            db.record_delivery(order["id"], "report_ready", True)
         except Exception as exc:
+            db.record_delivery(order["id"], "report_ready", False, type(exc).__name__)
             print(f"[worker] order {order['order_uuid']} delivery failed type={type(exc).__name__}")
     return True
 

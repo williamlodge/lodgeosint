@@ -114,6 +114,15 @@ CREATE TABLE IF NOT EXISTS case_sessions (
     created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS delivery_attempts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_id INTEGER NOT NULL REFERENCES orders(id),
+    kind TEXT NOT NULL,
+    succeeded INTEGER NOT NULL,
+    error_type TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS audit_events (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     order_id INTEGER REFERENCES orders(id),
@@ -435,6 +444,54 @@ class DB:
             " VALUES (?,?,?,?,?)", (order_id, action, actor, json.dumps(metadata or {}), now()))
         self.conn.commit()
 
+    def rescan_order(self, order_uuid: str) -> bool:
+        cur = self.conn.execute(
+            "UPDATE orders SET status='queued', attempt_count=0, cancel_requested=0,"
+            " running_since=NULL, lease_until=NULL, completed_at=NULL,"
+            " note='manual rescan queued' WHERE order_uuid=? AND payment_status='paid'"
+            " AND status IN ('completed','partial','failed','cancelled')", (order_uuid,))
+        self.conn.commit()
+        return cur.rowcount == 1
+
+    def record_delivery(self, order_id: int, kind: str, succeeded: bool, error_type: str = ""):
+        self.conn.execute(
+            "INSERT INTO delivery_attempts (order_id, kind, succeeded, error_type, created_at)"
+            " VALUES (?,?,?,?,?)", (order_id, kind, 1 if succeeded else 0, error_type[:80], now()))
+        self.conn.commit()
+
+    def delivery_failures(self, limit: int = 50):
+        return self.conn.execute(
+            "SELECT id, order_id, kind, error_type, created_at FROM delivery_attempts"
+            " WHERE succeeded=0 ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+
+    def record_review(self, check_id: str, reviewer: str, decision: str, note: str = ""):
+        if not reviewer.strip() or reviewer.strip().lower() in ("automated", "system", "scanner"):
+            raise ValueError("an actual reviewer identity is required")
+        if decision not in ("found", "not_found", "inconclusive"):
+            raise ValueError("invalid review decision")
+        check = self.conn.execute("SELECT * FROM site_checks WHERE id=?", (check_id,)).fetchone()
+        if not check:
+            raise ValueError("site check not found")
+        review_id = str(uuidlib.uuid4())
+        self.conn.execute("BEGIN IMMEDIATE")
+        try:
+            self.conn.execute(
+                "INSERT INTO reviews (id, check_id, reviewer, decision, note, created_at)"
+                " VALUES (?,?,?,?,?,?)", (review_id, check_id, reviewer.strip(), decision, note[:1000], now()))
+            reason = f"Human review by {reviewer.strip()}: {note[:500]}" if note else f"Human review by {reviewer.strip()}."
+            self.conn.execute(
+                "UPDATE site_checks SET outcome=?, review_status='human_reviewed', detection_reason=?"
+                " WHERE id=?", (decision, reason, check_id))
+            self.conn.execute(
+                "INSERT INTO audit_events (order_id, action, actor, metadata_json, created_at)"
+                " VALUES (?,?,?,?,?)", (check["order_id"], "review.recorded", reviewer.strip(),
+                                      json.dumps({"check_id": check_id, "decision": decision}), now()))
+            self.conn.commit()
+        except Exception:
+            self.conn.rollback()
+            raise
+        return review_id
+
     def add_result(self, order_id: int, site: str, category: str, found: bool,
                    profile_url: str, reason: str, confidence: str):
         self.conn.execute(
@@ -511,7 +568,7 @@ class DB:
                 "DELETE FROM reviews WHERE check_id IN (SELECT id FROM site_checks WHERE order_id=?)",
                 (order_id,))
             for table in ("site_checks", "scan_runs", "scan_results", "case_sessions",
-                          "access_grants", "report_versions", "audit_events"):
+                          "access_grants", "report_versions", "delivery_attempts", "audit_events"):
                 self.conn.execute(f"DELETE FROM {table} WHERE order_id=?", (order_id,))
             self.conn.execute(
                 "UPDATE orders SET target_value='[purged]', report_path=NULL,"
