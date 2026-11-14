@@ -45,8 +45,12 @@ MAIL_FROM = os.environ.get("LODL_MAIL_FROM", SMTP_USER or "reports@lodgeosint.co
 # --- scanning ---
 PER_SITE_TIMEOUT = int(os.environ.get("LODL_SITE_TIMEOUT", "10"))     # spec §8: hard cap per site
 JOB_TIMEOUT = int(os.environ.get("LODL_JOB_TIMEOUT", "1200"))         # spec §8: 20 min total
-CONCURRENCY = int(os.environ.get("LODL_CONCURRENCY", "20"))
-PROXY_URL = os.environ.get("LODL_PROXY", "")                          # empty = direct (Tier A needs none)
+CONCURRENCY = int(os.environ.get("LODL_CONCURRENCY", "8"))
+PER_DESTINATION_CONCURRENCY = int(os.environ.get("LODL_PER_DESTINATION_CONCURRENCY", "2"))
+SCAN_PROFILE = os.environ.get("LODL_SCAN_PROFILE", "standard")
+MAIGRET_DB = os.environ.get("LODL_MAIGRET_DB", "")
+PROXY_URL = os.environ.get("LODL_PROXY", "")                          # empty = direct; never used to bypass blocks
+EMAIL_REGISTRATION_CHECKS = os.environ.get("LODL_EMAIL_REGISTRATION_CHECKS", "0") == "1"
 
 # --- guardrails (spec §9) ---
 TARGET_RETENTION_DAYS = int(os.environ.get("LODL_RETENTION_DAYS", "90"))

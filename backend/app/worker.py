@@ -104,113 +104,30 @@ async def scan_target(mods: dict, target: str):
 
 # ---------------------------------------------------------------- modes --
 
-def process_one_order(db: DB) -> bool:
-    """Claim and process the oldest paid order. Returns True if one was processed."""
+def process_one_order(db: DB, adapter=None, pdf_builder=None, notifier=None) -> bool:
+    """Claim and process one paid order without logging investigation targets."""
     _setup_proxy()
     order = db.next_pending_order()
     if not order:
         return False
-
-    print(f"[worker] order {order['order_uuid']} target={order['target_value']} tier={order['tier']}")
-
-    # crash recovery: stale 'running' orders go back to queued on each run
+    print(f"[worker] order {order['order_uuid']} attempt={order['attempt_count']} started")
     try:
-        mods = load_engine(exclude=_load_excluded())
-    except SystemExit:
-        mods = {}   # engine missing — email footprint can still deliver value
-    if not mods and order["target_type"] == "username":
-        db.finish_order(order["id"], "", ok=False, note="no engine modules loaded")
-        return True
-
-    target = order["target_value"]
-    scope_note = ""
-    # Email footprint (holehe, subprocess): runs for email/both orders against
-    # the full address. Failure here degrades to username-only, never fails
-    # the order by itself.
-    footprint = {"available": False, "sites_checked": 0, "found": [],
-                 "inconclusive": 0, "error": ""}
-    if order["target_type"] in ("email", "both") and "@" in target:
-        from . import email_recon
-        if email_recon.holehe_available():
-            print(f"[worker] order {order['order_uuid']}: email footprint (holehe)")
-            try:
-                footprint = email_recon.run_footprint(target)
-            except Exception as e:
-                footprint["error"] = f"{type(e).__name__}: {e}"
-        derived = target.split("@")[0]
-        if HANDLE_RE.match(derived):
-            target = derived
-        elif footprint["sites_checked"] > 0:
-            # handle portion unscannable but the paid email recon succeeded —
-            # deliver an email-only report instead of failing the order
-            mods = {}
-        else:
-            db.finish_order(order["id"], "", ok=False,
-                            note=f"unscannable target derived: {derived!r}")
-            return True
-        if not footprint["sites_checked"]:
-            scope_note = ("email target scanned as local-part handle only — "
-                          "domain-side email sweep unavailable (holehe not installed)")
-    elif not HANDLE_RE.match(target):
+        from .pipeline import process_order
+        result = process_order(db, order, adapter=adapter, pdf_builder=pdf_builder)
+    except Exception as exc:
         db.finish_order(order["id"], "", ok=False,
-                        note=f"unscannable target: {target!r}")
+                        note=f"processing failed ({type(exc).__name__}); support can retry")
+        print(f"[worker] order {order['order_uuid']} failed type={type(exc).__name__}")
         return True
-
-    if not mods and not footprint["sites_checked"]:
-        db.finish_order(order["id"], "", ok=False,
-                        note="no scan possible: no engine modules and no email footprint")
-        return True
-
-    job_deadline = time.time() + config.JOB_TIMEOUT
-    try:
-        results = asyncio.run(scan_target(mods, target)) if mods else []
-    except Exception as e:
-        db.finish_order(order["id"], "", ok=False, note=f"scan crashed: {e}")
-        return True
-
-    if time.time() > job_deadline:
-        db.finish_order(order["id"], "", ok=False, note="job exceeded 20min cap")
-        return True
-
-    db.clear_results(order["id"])
-    for r in results:
-        conf = "verified" if (r["found"] and r["site"] in modules_curated.BENCHMARK_VERIFIED) else "unverified"
-        reason = "error: " + r["reason"] if r["error"] else r["reason"]
-        db.add_result(order["id"], r["site"], r["category"], r["found"],
-                      r["profile_url"], reason, conf)
-    for f in footprint["found"]:
-        reason = "holehe registration probe" + (f" ({f['method']})" if f["method"] else "")
-        if f["extras"]:
-            reason += "; " + f["extras"]
-        db.add_result(order["id"], f["site"], "email_footprint", True,
-                      f"https://{f['domain']}" if f["domain"] else "",
-                      reason, "unverified")
-    db.conn.commit()
-
-    # --- build PDF ---
-    try:
-        from .report import build_pdf
-        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-        order_dict = dict(order)
-        order_dict["stamp"] = stamp
-        order_dict["email_footprint"] = footprint
-        rows = [dict(x) for x in db.results_for(order["id"])]
-        fname = f"report_{order['order_uuid']}.pdf"
-        out = build_pdf(order_dict, rows, config.REPORTS_DIR / fname,
-                        scanner_version=_scanner_version())
-    except Exception as e:
-        db.finish_order(order["id"], "", ok=False, note=f"pdf build failed: {e}")
-        return True
-
-    db.finish_order(order["id"], str(out), ok=True, note=scope_note)
-    print(f"[worker] done -> {out}")
-
-    # --- delivery email (link only, spec section 12 decision 4) ---
-    try:
-        from .notify import send_delivery
-        send_delivery(dict(db.get_order_by_id(order["id"])), rows)
-    except Exception as e:
-        print(f"[worker] delivery email failed (report still downloadable): {e}")
+    print(f"[worker] order {order['order_uuid']} state={result['state']}")
+    if result["state"] in ("completed", "partial"):
+        try:
+            if notifier is None:
+                from .notify import send_delivery
+                notifier = send_delivery
+            notifier(dict(db.get_order_by_id(order["id"])), result["rows"])
+        except Exception as exc:
+            print(f"[worker] order {order['order_uuid']} delivery failed type={type(exc).__name__}")
     return True
 
 

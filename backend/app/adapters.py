@@ -122,9 +122,11 @@ class MaigretAdapter:
 
 def fixture_adapter(results, version="fixture-1", rules=None):
     """Small deterministic adapter for benchmarks and integration fixtures."""
+    fixture_version = version
+
     class FixtureAdapter:
         name = "fixture"
-        version = version
+        version = fixture_version
         rules_hash = hashlib.sha256(
             json.dumps(rules or {}, sort_keys=True).encode()).hexdigest()
 
