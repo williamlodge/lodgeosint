@@ -4,8 +4,9 @@ from urllib.parse import urlparse
 OUTCOMES = ("found", "not_found", "blocked", "error", "inconclusive")
 
 _CHALLENGE_MARKERS = (
-    "captcha", "cf-challenge", "cloudflare", "verify you are human",
-    "unusual traffic", "too many requests", "rate limit",
+    "cf-chl", "cf_challenge", "challenge-platform", "g-recaptcha",
+    "h-captcha", "captcha-form", "complete the captcha",
+    "verify you are human", "checking your browser", "<title>just a moment",
 )
 _ABSENCE_MARKERS = (
     "page isn't available", "page not found", "user not found",
@@ -20,20 +21,40 @@ def _contains_any(value, markers):
     return any(marker in text for marker in markers)
 
 
+def _same_registrable_domain(first, second):
+    def registered(host):
+        labels = host.split(".")
+        suffixes = ("co.uk", "org.uk", "com.au", "net.au", "co.nz")
+        size = 3 if len(labels) >= 3 and ".".join(labels[-2:]) in suffixes else 2
+        return ".".join(labels[-size:])
+    return bool(first and second and registered(first) == registered(second))
+
+
 def normalize_observation(adapter_status="", reason="", http_status=None,
                           requested_url="", final_url="", body_excerpt="",
-                          positive_profile=False, response_format="expected"):
+                          positive_profile=False, response_format="expected",
+                          absence_signatures=None):
     """Convert one adapter observation without turning weak signals into negatives."""
-    combined = " ".join((str(reason or ""), str(body_excerpt or "")))
+    body = str(body_excerpt or "")
     status = str(adapter_status or "").strip().lower()
-    requested_host = urlparse(requested_url).netloc.lower()
+    requested_host = urlparse(requested_url).hostname or ""
+    final_host = urlparse(final_url).hostname or ""
+    requested_host = requested_host.lower()
+    final_host = final_host.lower()
     final_path = urlparse(final_url).path.lower() if final_url else ""
-    login_wall = bool(final_url and requested_host == urlparse(final_url).netloc.lower()
-                      and any(part in final_path for part in _LOGIN_PARTS))
+    auth_subdomain = final_host.startswith(("login.", "accounts.", "auth."))
+    login_wall = bool(final_url and _same_registrable_domain(requested_host, final_host)
+                      and (auth_subdomain or any(part in final_path for part in _LOGIN_PARTS)))
 
-    if http_status == 429 or _contains_any(combined, _CHALLENGE_MARKERS):
+    if http_status == 429 or _contains_any(body, _CHALLENGE_MARKERS):
         return {"outcome": "blocked", "reason": "Rate limit or anti-bot challenge observed."}
-    if _contains_any(body_excerpt, _ABSENCE_MARKERS):
+    if status in ("blocked", "rate limited", "rate_limited"):
+        return {"outcome": "blocked", "reason": reason or "The destination blocked the check."}
+    absence_markers = _ABSENCE_MARKERS if absence_signatures is None else absence_signatures
+    if _contains_any(body, absence_markers):
+        if positive_profile:
+            return {"outcome": "inconclusive",
+                    "reason": "Missing-account text conflicts with positive profile indicators."}
         return {"outcome": "not_found", "reason": "Explicit missing-account signature observed."}
     if login_wall:
         return {"outcome": "inconclusive", "reason": "Request redirected to an authentication wall."}
@@ -69,10 +90,12 @@ def reconcile_observations(observations):
     if "found" in outcomes and "not_found" in outcomes:
         outcome, reason, review = (
             "inconclusive", "Scanner observations disagree; human review is required.", "needs_review")
-    elif outcomes == {"found"}:
-        outcome, reason, review = "found", "Profile indicators observed.", "unreviewed"
-    elif outcomes == {"not_found"}:
-        outcome, reason, review = "not_found", "Explicit not-found responses observed.", "unreviewed"
+    elif "found" in outcomes:
+        outcome, reason, review = (
+            "found", "Profile indicators observed; unresolved secondary checks are retained.", "unreviewed")
+    elif "not_found" in outcomes:
+        outcome, reason, review = (
+            "not_found", "Explicit not-found response observed; unresolved checks are retained.", "unreviewed")
     elif "blocked" in outcomes:
         outcome, reason, review = "blocked", "At least one check was blocked or rate limited.", "unreviewed"
     elif "error" in outcomes:

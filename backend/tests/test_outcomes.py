@@ -16,9 +16,9 @@ class OutcomeNormalizationTests(unittest.TestCase):
         )
         self.assertEqual(result["outcome"], "found")
 
-    def test_soft_404_is_not_found_even_when_adapter_says_found(self):
+    def test_soft_404_without_positive_profile_is_not_found(self):
         result = normalize_observation(
-            "Found", http_status=200, positive_profile=True,
+            "Found", http_status=200, positive_profile=False,
             body_excerpt="Sorry, this page isn't available. The user may not exist.",
         )
         self.assertEqual(result["outcome"], "not_found")
@@ -56,6 +56,43 @@ class OutcomeNormalizationTests(unittest.TestCase):
         )
         self.assertEqual(result["outcome"], "inconclusive")
 
+    def test_cloudflare_brand_on_real_profile_is_not_a_challenge(self):
+        body = "Alice's profile. Performance & security by Cloudflare. Discussing rate limit design."
+        result = normalize_observation(
+            "Found", http_status=200, positive_profile=True, body_excerpt=body,
+        )
+        self.assertEqual(result["outcome"], "found")
+
+    def test_actual_cloudflare_challenge_is_blocked(self):
+        result = normalize_observation(
+            "Found", http_status=503, positive_profile=True,
+            body_excerpt="<title>Just a moment...</title><div id='cf-chl-widget'>",
+        )
+        self.assertEqual(result["outcome"], "blocked")
+
+    def test_captcha_form_is_blocked(self):
+        result = normalize_observation(
+            "Found", http_status=200, positive_profile=True,
+            body_excerpt="<form class='captcha-form'><div class='g-recaptcha'></div></form>",
+        )
+        self.assertEqual(result["outcome"], "blocked")
+
+    def test_absence_phrase_in_real_bio_conflicts_instead_of_erasing(self):
+        result = normalize_observation(
+            "Found", http_status=200, positive_profile=True,
+            body_excerpt="Bio: 404 page not found enthusiast and photographer",
+        )
+        self.assertEqual(result["outcome"], "inconclusive")
+        self.assertIn("conflicts", result["reason"])
+
+    def test_per_site_absence_signature_still_applies(self):
+        result = normalize_observation(
+            "Found", http_status=200, positive_profile=False,
+            body_excerpt="This synthetic account is absent",
+            absence_signatures=("synthetic account is absent",),
+        )
+        self.assertEqual(result["outcome"], "not_found")
+
 
 class ScannerDisagreementTests(unittest.TestCase):
     def test_disagreement_is_preserved_and_unresolved(self):
@@ -82,6 +119,24 @@ class ScannerDisagreementTests(unittest.TestCase):
             {"adapter": "two", "outcome": "error", "reason": "timeout"},
         ])
         self.assertEqual(result["outcome"], "blocked")
+
+    def test_secondary_failure_does_not_erase_found(self):
+        for unresolved in ("blocked", "error", "inconclusive"):
+            with self.subTest(unresolved=unresolved):
+                observations = [
+                    {"adapter": "one", "outcome": "found", "reason": "profile observed"},
+                    {"adapter": "two", "outcome": unresolved, "reason": "no verdict"},
+                ]
+                result = reconcile_observations(observations)
+                self.assertEqual(result["outcome"], "found")
+                self.assertEqual(result["observations"], observations)
+
+    def test_login_subdomain_is_authentication_wall(self):
+        result = normalize_observation(
+            "Found", http_status=200, positive_profile=True,
+            requested_url="https://x.test/alice", final_url="https://login.x.test/session",
+        )
+        self.assertEqual(result["outcome"], "inconclusive")
 
 
 if __name__ == "__main__":
