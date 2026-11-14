@@ -41,7 +41,7 @@ async def private_response_headers(request: Request, call_next):
     response.headers["X-Robots-Tag"] = "noindex, nofollow, noarchive"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Content-Security-Policy"] = (
-        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+        "default-src 'self'; script-src 'self'; style-src 'self'; "
         "img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
     )
     if request.url.path.startswith(("/api/case", "/case", "/api/status", "/api/download")):
@@ -284,6 +284,16 @@ def case_file_page():
     return FileResponse(path, media_type="text/html")
 
 
+@app.get("/case.css")
+def case_file_css():
+    return FileResponse(Path(__file__).parent / "static" / "case.css", media_type="text/css")
+
+
+@app.get("/case.js")
+def case_file_js():
+    return FileResponse(Path(__file__).parent / "static" / "case.js", media_type="application/javascript")
+
+
 @app.get("/api/case/access")
 def exchange_case_access(order: str, token: str, request: Request):
     ip = request.client.host if request.client else "unknown"
@@ -362,11 +372,11 @@ def compare_case(report_id: str, request: Request):
 
 
 @app.get("/api/case/export.json")
-def case_json(request: Request):
+def case_json(request: Request, version: str = None):
     db = _db()
     try:
         order = _session_order(request, db)
-        row = _case_version(db, order)
+        row = _case_version(db, order, version)
         report = json.loads(row["report_json"])
         return JSONResponse(report, headers={
             "Content-Disposition": f'attachment; filename="LodgeOSINT_{report["case"]["reference"]}_v{row["version"]}.json"'})
@@ -375,12 +385,12 @@ def case_json(request: Request):
 
 
 @app.get("/api/case/export.csv")
-def case_csv(request: Request):
+def case_csv(request: Request, version: str = None):
     from .exports import report_csv
     db = _db()
     try:
         order = _session_order(request, db)
-        row = _case_version(db, order)
+        row = _case_version(db, order, version)
         report = json.loads(row["report_json"])
         return Response(report_csv(report), media_type="text/csv; charset=utf-8", headers={
             "Content-Disposition": f'attachment; filename="LodgeOSINT_{report["case"]["reference"]}_v{row["version"]}.csv"'})
@@ -389,11 +399,11 @@ def case_csv(request: Request):
 
 
 @app.get("/api/case/export.pdf")
-def case_pdf(request: Request):
+def case_pdf(request: Request, version: str = None):
     db = _db()
     try:
         order = _session_order(request, db)
-        row = _case_version(db, order)
+        row = _case_version(db, order, version)
         report = json.loads(row["report_json"])
         path = (config.REPORTS_DIR / f"report_{row['id']}.pdf").resolve()
         if config.REPORTS_DIR.resolve() not in path.parents:

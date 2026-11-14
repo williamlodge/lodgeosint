@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Private case file — LodgeOSINT</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d4ff00'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='%230a0a0a'%3ELO%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/case.css">
+  <script src="/case.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to case file</a>
+<header class="masthead">
+  <a class="brand" href="https://lodgeosint.com/" aria-label="LodgeOSINT home">LODGEOSINT</a>
+  <span class="private-label">PRIVATE CASE FILE</span>
+  <button id="logout" class="button button-quiet" type="button">Sign out</button>
+</header>
+<nav class="section-nav" aria-label="Case sections">
+  <a href="#overview">Overview</a><a href="#findings">Findings</a><a href="#connections">Connections</a>
+  <a href="#unresolved">Unresolved</a><a href="#coverage">Coverage</a><a href="#downloads">Downloads</a><a href="#history">History</a>
+</nav>
+<main id="main" class="page">
+  <section id="loading" class="state-panel" role="status" aria-live="polite">
+    <p class="eyebrow">AUTHORIZING</p><h1>Opening your case file…</h1><p>Report content is loaded only after session verification.</p>
+  </section>
+  <section id="error" class="state-panel" hidden role="alert">
+    <p class="eyebrow">CASE UNAVAILABLE</p><h1 id="error-title">This report cannot be opened.</h1>
+    <p id="error-detail"></p><button id="retry" class="button" type="button">Try again</button>
+  </section>
+  <div id="report" hidden>
+    <section id="overview" class="section hero" aria-labelledby="case-title">
+      <p class="eyebrow">CASE <span id="case-reference"></span> / <span id="scan-state"></span></p>
+      <h1 id="case-title"></h1>
+      <p id="query-context" class="lede"></p>
+      <div id="partial-banner" class="notice" hidden></div>
+      <dl class="metadata">
+        <div><dt>Report version</dt><dd id="report-version"></dd></div>
+        <div><dt>Collected</dt><dd id="scan-date"></dd></div>
+        <div><dt>Scan profile</dt><dd id="scan-profile"></dd></div>
+        <div><dt>Query type</dt><dd id="query-type"></dd></div>
+      </dl>
+      <dl class="metrics" aria-label="Findings and coverage summary">
+        <div class="metric-primary"><dt>Profiles observed</dt><dd id="count-found"></dd></div>
+        <div><dt>Resolved checks</dt><dd id="count-resolved"></dd></div>
+        <div><dt>Unresolved checks</dt><dd id="count-unresolved"></dd></div>
+        <div><dt>Checks attempted</dt><dd id="count-attempted"></dd></div>
+      </dl>
+      <aside class="limitations" aria-labelledby="limitations-title">
+        <h2 id="limitations-title">Read before acting</h2><ul id="limitations"></ul>
+      </aside>
+    </section>
+
+    <section id="findings" class="section" aria-labelledby="findings-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / EVIDENCE</p><h2 id="findings-title">Supported findings</h2></div><p>Account observations, not identity conclusions.</p></div>
+      <div class="filters" aria-label="Finding filters">
+        <label>Search<input id="filter-search" type="search" placeholder="Platform or evidence text"></label>
+        <label>Category<select id="filter-category"><option value="">All categories</option></select></label>
+        <label>Review<select id="filter-review"><option value="">All review states</option><option value="unreviewed">Unreviewed</option><option value="needs_review">Needs review</option><option value="human_reviewed">Human reviewed</option></select></label>
+        <label>Sort<select id="filter-sort"><option value="site">Platform A–Z</option><option value="date">Newest evidence</option><option value="category">Category</option></select></label>
+      </div>
+      <div id="leads" class="leads"></div>
+      <div id="findings-list" class="cards"></div>
+      <p id="findings-empty" class="empty" hidden>No supported findings match these filters. This does not establish that the query is unused.</p>
+    </section>
+
+    <section id="connections" class="section" aria-labelledby="connections-title">
+      <p class="eyebrow">02 / RELATIONSHIPS</p><h2 id="connections-title">Connections</h2>
+      <p>Explicit links and tentative similarities stay separate. No connection here proves common ownership.</p>
+      <div id="relationships" class="records"></div><p id="relationships-empty" class="empty" hidden>No supported relationships were recorded in this report.</p>
+    </section>
+
+    <section id="unresolved" class="section" aria-labelledby="unresolved-title">
+      <p class="eyebrow">03 / OPEN CHECKS</p><h2 id="unresolved-title">Unresolved checks</h2>
+      <p>Blocked, failed, ambiguous, and unattempted checks are not counted as negative results.</p>
+      <div id="unresolved-list" class="records"></div><p id="unresolved-empty" class="empty" hidden>Every selected check produced a resolved outcome.</p>
+    </section>
+
+    <section id="coverage" class="section" aria-labelledby="coverage-title">
+      <p class="eyebrow">04 / SCOPE</p><h2 id="coverage-title">Coverage &amp; methodology</h2>
+      <p id="coverage-summary"></p>
+      <details class="method"><summary>Outcome definitions and evidence meaning</summary><dl id="outcome-definitions"></dl><p id="hash-explainer"></p></details>
+      <h3>Scanner and rules provenance</h3><div id="adapters" class="provenance"></div>
+      <h3>Exact site-check list</h3>
+      <div class="table-scroll"><table><thead><tr><th>Platform</th><th>Outcome</th><th>Attempted</th><th>Collected</th><th>Reason</th></tr></thead><tbody id="coverage-rows"></tbody></table></div>
+    </section>
+
+    <section id="downloads" class="section" aria-labelledby="downloads-title">
+      <p class="eyebrow">05 / ARTIFACTS</p><h2 id="downloads-title">Downloads</h2>
+      <p>Each artifact comes from report version <strong id="download-version"></strong>. CSV text cells are formula-injection protected; JSON preserves the canonical evidence values.</p>
+      <div class="download-grid"><a class="download" href="/api/case/export.pdf"><span>PDF</span>Matching report snapshot</a><a class="download" href="/api/case/export.csv"><span>CSV</span>Stable check-level columns</a><a class="download" href="/api/case/export.json"><span>JSON</span>Versioned evidence schema</a></div>
+    </section>
+
+    <section id="history" class="section" aria-labelledby="history-title">
+      <p class="eyebrow">06 / VERSIONS</p><h2 id="history-title">Report history</h2>
+      <div id="history-controls" class="history-controls" hidden><label for="version-select">View a dated version</label><select id="version-select"></select><button id="compare" class="button button-quiet" type="button">Compare with latest</button></div>
+      <p id="history-empty" class="empty">This is the first report version for the case.</p>
+      <div id="comparison" class="records" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+<footer><span>PUBLIC-ACCOUNT EVIDENCE / NOT IDENTITY PROOF</span><span id="footer-version"></span></footer>
+</body>
+</html>

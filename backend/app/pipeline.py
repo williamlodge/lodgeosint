@@ -1,7 +1,6 @@
 """Paid-order scan pipeline: observations -> canonical report -> rendering."""
 import asyncio
 import re
-from datetime import datetime, timezone
 from pathlib import Path
 
 from . import config
@@ -87,12 +86,8 @@ def process_order(db, order, adapter=None, pdf_builder=None):
     rows = [dict(row) for row in db.results_for(order["id"])]
     output = Path(config.REPORTS_DIR) / f"report_{version['id']}.pdf"
     if pdf_builder is None:
-        from .report import build_pdf
-        order_dict = dict(order)
-        order_dict["stamp"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-        order_dict["email_footprint"] = {"available": False, "sites_checked": 0, "found": []}
-        pdf_builder = build_pdf
-        output = build_pdf(order_dict, rows, output, scanner_version=adapter.version)
+        from .case_pdf import build_case_pdf
+        build_case_pdf(report, output)
     else:
         pdf_builder(dict(order), rows, output, scanner_version=adapter.version)
     db.finish_order(order["id"], str(output), ok=state != "failed", note=limitation, state=state)
