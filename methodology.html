@@ -1,263 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<!-- Umami (cookie-free analytics) -->
-<script defer src="https://stats.williamlodge.com/script.js" data-website-id="f9a92383-93f5-4a4f-8992-6f5bea326b9f"></script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8NRM13VQM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-Y8NRM13VQM');
-</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Methodology — LodgeOSINT</title>
-<meta name="description" content="How LodgeOSINT reports are produced: open-source engine, curated sites, weekly health-checks, dated verification stamps, and honest limitations.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#f2f5f0;--ink:#0a0a0a;--acid:#d4ff00;--grey:#6e7670;--line:#d8dcd5}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{overflow-x:clip}
-body{background:var(--paper);color:var(--ink);font-family:'Instrument Sans',sans-serif;line-height:1.6}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-.topbar{background:var(--acid);border-bottom:2px solid var(--ink)}
-.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:9px;padding-bottom:9px}
-.brand{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.14em;font-size:13px;text-decoration:none;color:var(--ink)}
-.navback{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:5px 12px}
-.navback:hover{background:var(--ink);color:var(--acid)}
-.hero{padding:56px 0 30px;border-bottom:1px solid var(--line)}
-.kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--grey);margin-bottom:14px}
-h1{font-family:'Antic Didone',serif;font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:400}
-section{padding:34px 0;border-bottom:1px solid var(--line)}
-h2{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;margin-bottom:14px}
-p,li{font-size:14.5px;color:#2c312d}
-section ul{padding-left:18px}
-section li{margin:6px 0}
-.big{font-size:17px}
-.callout{border-left:3px solid var(--acid);background:#fff;padding:14px 16px;margin-top:16px;font-size:13.5px}
-.num{font-family:'Antic Didone',serif;font-size:44px;line-height:1;margin-bottom:6px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-@media(max-width:560px){.stats{grid-template-columns:1fr}}
-.stat{border:1.5px solid var(--ink);background:#fff;padding:14px}
-.stat .l{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--grey);margin-top:8px}
-footer{border-top:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:22px 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-footer a{color:var(--acid);text-decoration:none}
-</style>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology & coverage — LodgeOSINT</title>
+<meta name="description" content="Exact LodgeOSINT scan profiles, outcome definitions, evidence handling, benchmark denominators, access controls, retention, and limitations.">
 <link rel="canonical" href="https://lodgeosint.com/methodology.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23d4ff00%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22monospace%22 font-size=%2216%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%230a0a0a%22%3ELO%3C/text%3E%3C/svg%3E">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="LodgeOSINT">
-<meta property="og:title" content="Methodology — LodgeOSINT">
-<meta property="og:description" content="How LodgeOSINT reports are produced: curated site list, weekly health-checks, dated verification stamps and stated limitations.">
-<meta property="og:url" content="https://lodgeosint.com/methodology.html">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json" id="cite-schema">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Person",
-   "@id": "https://williamlodge.com/#person",
-   "name": "William Lodge",
-   "url": "https://williamlodge.com/",
-   "jobTitle": "Web developer",
-   "sameAs": [
-    "https://www.linkedin.com/in/williamlodge12",
-    "https://github.com/williamlodge"
-   ]
-  },
-  {
-   "@type": "Organization",
-   "@id": "https://lodgeosint.com/#organization",
-   "name": "LodgeOSINT",
-   "url": "https://lodgeosint.com/",
-   "founder": {
-    "@id": "https://williamlodge.com/#person"
-   }
-  },
-  {
-   "@type": "WebSite",
-   "@id": "https://lodgeosint.com/#website",
-   "url": "https://lodgeosint.com/",
-   "name": "LodgeOSINT",
-   "publisher": {
-    "@id": "https://lodgeosint.com/#organization"
-   }
-  },
-  {
-   "@type": "WebPage",
-   "@id": "https://lodgeosint.com/methodology.html#webpage",
-   "url": "https://lodgeosint.com/methodology.html",
-   "name": "Methodology — LodgeOSINT",
-   "isPartOf": {
-    "@id": "https://lodgeosint.com/#website"
-   },
-   "publisher": {
-    "@id": "https://lodgeosint.com/#organization"
-   },
-   "description": "How LodgeOSINT reports are produced: open-source engine, curated sites, weekly health-checks, dated verification stamps, and honest limitations.",
-   "author": {
-    "@id": "https://williamlodge.com/#person"
-   }
-  }
- ]
-}
-</script>
-</head>
-<body>
-
-<div class="topbar"><div class="wrap">
-  <a class="brand" href="/">LODGEOSINT</a>
-  <a class="navback" href="/order.html">ORDER A REPORT</a>
-</div></div>
-
-<header class="hero"><div class="wrap">
-  <div class="kicker">METHOD</div>
-  <h1>Exactly how the sausage<br>gets made.</h1>
-  <p style="margin-top:14px;max-width:60ch;color:#3a3f3b;font-size:15px">
-  We publish our method because a verification product you can't audit is just
-  someone's opinion. Here is the full pipeline, the quality controls, and the limits.</p>
-</div></header>
-
-<main class="wrap">
-
-<section>
-  <h2>01 / THE ENGINE</h2>
-  <p class="big">Reports are produced by <strong>user-scanner</strong>, an open-source OSINT
-  engine (MIT licence) that we run in library mode inside our own infrastructure — never
-  as a black box. For each site on our curated list, the engine requests the public profile
-  URL for your handle and classifies the response:</p>
-  <ul style="margin-top:10px">
-    <li><strong>Found</strong> — a live, public profile page exists under the handle.</li>
-    <li><strong>Not found</strong> — the site definitively reports no such profile. Some sites
-    (paypal.me, fiverr) return HTTP 200 for non-existent profiles, so the engine parses page
-    content rather than trusting status codes.</li>
-    <li><strong>Inconclusive</strong> — the site blocked or errored on the automated check.
-    These are excluded from results, never counted as evidence either way.</li>
-  </ul>
-  <div class="callout">Only public, unauthenticated profile-existence checks are performed.
-  No logins, no private data, no scraping of profile content beyond the public URL.</div>
-</section>
-
-<section>
-  <h2>02 / THE CURATED LIST</h2>
-  <p>We scan <strong>60 sites (Tier A)</strong> — the full developer stack, major social
-  platforms, marketplaces, gaming and finance profiles — not "2,700 sites" of noise. Every
-  site on the list earned its place by returning correct verdicts in our test programme.</p>
-  <div class="stats">
-    <div class="stat"><div class="num">91</div><div class="l">MODULES BENCHMARKED, OCT 5 2026</div></div>
-    <div class="stat"><div class="num">0</div><div class="l">FALSE POSITIVES ACROSS 3 TEST HANDLES</div></div>
-    <div class="stat"><div class="num">18</div><div class="l">OF THE 60 SITES HAND-VERIFIED</div></div>
-  </div>
-  <p style="margin-top:12px;font-size:13.5px">Benchmark, run on our server on 5 October 2026:
-  91 site modules tested against 3 handles: two with known real accounts (torvalds, kaifcodec)
-  and one that exists nowhere. No module claimed the non-existent handle. The 60 sites below
-  are the ones that answered reliably from our server.</p>
-  <p style="margin-top:16px">High-value platforms behind aggressive bot walls — reddit,
-  facebook, instagram, tiktok and similar — are <strong>deliberately excluded until each one
-  passes individual verification</strong>. A smaller list that is right beats a big list
-  that guesses.</p>
-</section>
-
-<section id="sites">
-  <h2>03 / THE 60 SITES</h2>
-  <p>Every report checks exactly these sites. A starred site (*) is one of the 18 whose check
-  was hand-verified against known accounts in our Oct 2026 benchmark; hits there are labelled
-  <em>benchmark-verified</em> in your report, hits elsewhere <em>unverified</em>. A site pulled
-  by the weekly health-check is skipped until it passes again, and your report lists exactly
-  which sites it checked.</p>
-  <ul style="margin-top:10px">
-    <li><strong>Social</strong> (10): Bluesky*, Discord, Pinterest*, Snapchat*, Telegram*, Tumblr*, YouTube*, X (Twitter), LinkedIn*, VK</li>
-    <li><strong>Dev</strong> (14): GitHub*, GitHub Gist*, GitLab*, Bitbucket, Codeberg, Gitea, Gitee, SourceForge, Docker Hub, npm, Hugging Face, LeetCode, Codewars, HackerRank</li>
-    <li><strong>Creator</strong> (9): DEV*, Hashnode, Substack, Linktree, Patreon, Gumroad, Twitch, Vimeo*, Odysee</li>
-    <li><strong>Shopping</strong> (4): Fiverr*, Grailed, Redbubble, Amazon</li>
-    <li><strong>Community</strong> (3): Hacker News, Disqus, Wikipedia*</li>
-    <li><strong>Gaming</strong> (7): Chess.com, Lichess, FACEIT, Minecraft, Modrinth, Battle.net, Kick</li>
-    <li><strong>Music</strong> (5): Spotify*, SoundCloud*, Bandcamp*, Mixcloud, Myspace</li>
-    <li><strong>Finance</strong> (4): PayPal*, OpenSea, GoFundMe, eToro</li>
-    <li><strong>Dating</strong> (1): Tinder</li>
-    <li><strong>Learning</strong> (2): Duolingo, AnkiWeb</li>
-    <li><strong>Entertainment</strong> (1): Trakt</li>
-  </ul>
-</section>
-
-<section>
-  <h2>04 / CONTINUOUS VERIFICATION</h2>
-  <p>Sites change their defenses constantly, which is exactly how OSINT reports go stale.
-  Every week, an automated health-check re-scans the full curated list against:</p>
-  <ul style="margin-top:10px">
-    <li>a handle that exists <strong>nowhere</strong> — any module claiming it exists is
-    pulled from reports immediately (that would be a false positive, our only zero-tolerance failure);</li>
-    <li>control accounts that <strong>definitely exist</strong> — a module that misses one is
-    flagged and pulled until reviewed.</li>
-  </ul>
-  <p style="margin-top:12px">Flagged modules are excluded from all future reports automatically.
-  Your report lists its scan date because it is a snapshot — true at the stamp, decaying after.</p>
-</section>
-
-<section>
-  <h2>05 / EMAIL ORDERS</h2>
-  <p>For an order placed on an <strong>email address</strong> (the same $9 report), the part before the @ is
-  checked as a username across the same 60 sites. That is what every email report includes
-  today.</p>
-  <p style="margin-top:12px"><strong>Not live yet:</strong> a check of the address itself
-  against public registration and password-recovery endpoints, using
-  <strong>holehe</strong> (open source, GPL-3.0, by
-  <a href="https://github.com/megadose/holehe" style="color:var(--ink)">megadose</a> —
-  credited here per its licence). It is built but not switched on; until it is, email reports
-  do not include it, and this page will say when that changes. When on, it runs as an isolated
-  process inside our infrastructure; no account is created, no email is sent to the address,
-  and no password is ever touched.</p>
-  <ul style="margin-top:10px">
-    <li><strong>Registered</strong> — the endpoint's public response treated the address as an
-    account. This is the same signal a "forgot password" form gives: strong, but an
-    account-existence signal, not identity proof.</li>
-    <li><strong>Inconclusive</strong> — the endpoint throttled, blocked, or failed the probe.
-    These are counted separately, <em>never</em> reported as "no account" — a site refusing
-    an automated check is not evidence either way.</li>
-  </ul>
-  <div class="callout">Where a site exposes masked recovery hints (a partially redacted
-  recovery email or phone fragment), the report shows exactly what the endpoint revealed —
-  no more, no less.</div>
-</section>
-
-<section>
-  <h2>06 / WHAT A REPORT IS — AND ISN'T</h2>
-  <p class="big">A LodgeOSINT report tells you <strong>where an account exists under a
-  handle</strong>. It does not, and cannot, tell you who operates that account. The same
-  username on two platforms is frequently two different people.</p>
-  <ul style="margin-top:10px">
-    <li>Existence ≠ identity. Ever.</li>
-    <li>Absence is not proof of anything — private or renamed accounts are invisible to any scan.</li>
-    <li>Corroborate anything you act on with an independent, second signal.</li>
-  </ul>
-  <div class="callout">Built for defensive use: vetting a marketplace seller, a date, a hire,
-  a renter. Using it to stalk, harass, or discriminate is prohibited by our terms and may
-  be unlawful — and our guardrails are built to catch that pattern.</div>
-</section>
-
-<section style="border-bottom:none">
-  <h2>06 / DATA HANDLING</h2>
-  <ul>
-    <li>Your report lives behind a private link for <strong>90 days</strong>, then is purged.</li>
-    <li>The searched handle is deleted from our records at purge time.</li>
-    <li>We never require or store your own account passwords — for anything, ever.</li>
-    <li>Order status requires the order ID <em>plus</em> your delivery email; neither alone shows anything.</li>
-  </ul>
-</section>
-
-</main>
-
-<footer><div class="wrap">
-  <span>LODGEOSINT — DEFENSIVE OSINT, AUTHORIZED USE ONLY</span>
-  <span><a href="/order.html">ORDER</a> · <a href="/terms.html">TERMS</a> · <a href="/">HOME</a> · <a href="mailto:support@lodgeosint.com">SUPPORT@LODGEOSINT.COM</a></span>
-</div></footer>
-
-</body>
-</html>
+<style>
+:root{--paper:#f2f5f0;--ink:#111310;--muted:#596159;--line:#cbd1c8;--acid:#d4ff00;--mono:'Liberation Mono',monospace;--serif:'Liberation Serif',serif;--sans:'Liberation Sans',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}nav,main,footer{padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}nav{display:flex;justify-content:space-between;padding-top:14px;padding-bottom:14px;background:var(--acid);border-bottom:2px solid var(--ink)}nav a{color:var(--ink);font:12px var(--mono);letter-spacing:.1em}main{max-width:840px;margin:auto}header,section{padding:40px 0;border-bottom:1px solid var(--line)}h1,h2{font-family:var(--serif);font-weight:400}h1{font-size:clamp(38px,6vw,62px);line-height:1.05;margin:10px 0}h2{font:12px var(--mono);letter-spacing:.16em}h3{font-size:17px;margin-top:26px}.eyebrow{font:11px var(--mono);letter-spacing:.15em;color:var(--muted)}.callout{padding:16px;border-left:4px solid var(--acid);background:#fff;margin:18px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{padding:16px;border:1px solid var(--ink);background:#fff}.stat strong{display:block;font:36px var(--serif)}.stat span{font:10px var(--mono);color:var(--muted)}li{margin:7px 0}code{overflow-wrap:anywhere}a{color:inherit}footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px;background:var(--ink);color:var(--paper);font:10px var(--mono)}footer a{color:var(--acid)}@media(max-width:600px){.stats{grid-template-columns:1fr}}
+</style></head><body>
+<nav><a href="/">LODGEOSINT</a><a href="/order.html">ORDER A REPORT</a></nav>
+<main><header><p class="eyebrow">METHOD / CURRENT IMPLEMENTATION</p><h1>Evidence you can inspect.</h1><p>This page describes the scanner as it runs today: which engines check which sites, how each site earned its place, and what a result does and does not mean.</p></header>
+<section><h2>01 / DISCOVERY ENGINE</h2>
+<p>Two MIT-licensed engines run in library mode. <strong>user-scanner 1.5.2.1</strong> checks the 60 curated Tier A sites. <strong>Maigret 0.6.6</strong> checks 427 more sites, and only sites that passed LodgeOSINT's own per-site benchmark (section 09). A site is never checked by both engines, so one account is never counted twice. Every scan records adapter versions and hashes of the exact local rules used.</p>
+<p>Rules are pinned: Maigret runs from a reviewed local snapshot, not its live site list, and an engine update cannot change a paid scan until the site benchmark is re-run. No proxy rotation, CAPTCHA bypass, login, private-content access, or browser challenge-solving is used.</p></section>
+<section><h2>02 / TECHNICAL SCAN PROFILES</h2>
+<div class="stats"><div class="stat"><strong>18</strong><span>QUICK / HIGH-VALUE SUBSET</span></div><div class="stat"><strong>487</strong><span>STANDARD / EVERY PAID REPORT</span></div><div class="stat"><strong>490</strong><span>EXTENDED / 3 EXPERIMENTAL</span></div></div>
+<p>These are technical profiles, not paid tiers. Every $9 report runs Standard: the 60 Tier A sites plus the 427 benchmark-approved Maigret sites listed below. A selection is not a promise of a resolved response: the case file records every attempted, skipped, blocked, failed, and ambiguous check separately.</p>
+<p>Extended adds Reddit, Roblox, Steam as <strong>experimental</strong>. They are not included in Standard and are not presented as validated production coverage. Some large platforms — Instagram, Reddit, Quora, Behance and eBay among them — block or mislead automated username checks from our server; they failed the benchmark and are not in Standard.</p></section>
+<section id="sites"><h2>03 / STANDARD'S EXACT 487 SELECTED SITES</h2><h3>Tier A — 60 curated sites (user-scanner)</h3>
+<ul><li><strong>Social (10):</strong> Bluesky, Discord, Pinterest, Snapchat, Telegram, Tumblr, YouTube, X, LinkedIn, VK</li><li><strong>Developer (14):</strong> GitHub, GitHub Gist, GitLab, Bitbucket, Codeberg, Gitea, Gitee, SourceForge, Docker Hub, npm, Hugging Face, LeetCode, Codewars, HackerRank</li><li><strong>Creator (9):</strong> DEV, Hashnode, Substack, Linktree, Patreon, Gumroad, Twitch, Vimeo, Odysee</li><li><strong>Shopping (4):</strong> Fiverr, Grailed, Redbubble, Amazon</li><li><strong>Community (3):</strong> Hacker News, Disqus, Wikipedia</li><li><strong>Gaming (7):</strong> Chess.com, Lichess, FACEIT, Minecraft, Modrinth, Battle.net, Kick</li><li><strong>Music (5):</strong> Spotify, SoundCloud, Bandcamp, Mixcloud, Myspace</li><li><strong>Finance (4):</strong> PayPal, OpenSea, GoFundMe, eToro</li><li><strong>Dating (1):</strong> Tinder</li><li><strong>Learning (2):</strong> Duolingo, AnkiWeb</li><li><strong>Entertainment (1):</strong> Trakt</li></ul>
+<h3>Benchmark-approved — 427 sites (Maigret)</h3><details><summary>Show all 427 sites</summary><ul><li><strong>Social (79):</strong> 101010.pl, About.me, AllMyLinks, are.na, Bit.ly, Blipfoto, BuyMeACoffee, BuzzFeed, Cent, Clubhouse, Coub, Couchsurfing, DailyMotion, Empowher, Facebook, Flickr, Flickr Groups, Fragment, Genius, Gentlemint, Giphy, gloria.tv, GoodReads, GooglePlayStore, Gpodder, HSX, iFunny, Imgflip, Imgur, Imood, Instapaper, InterPals, ItemFix, Jigsawplanet, kofi, Lemmy World, lnk.bio, ManifoldMarkets, many.link, mastodon.social, Minds, Mix, mstdn.io, Mstdn.social, mynickname.com, NationStates Nation, ngl.link, oakleyforum.com, OK, Paltalk, pixelfed.social, Pronouns.page, Rappad, ResidentAdvisor, ReverbNation, shor.by, Soup, Status Cafe, Steemit, TheOdysseyOnline, TheSimsResource, Threads, TikTok, Topmate, Touristlink, Tripline, Untappd, Vivino, Warpcast, Wattpad, Weebly, Weibo, Wishlistr, Wolpy, write.as, Wykop, YouNow, YouPic, Zora</li><li><strong>Developer (73):</strong> Androidforums, appleinsider.ru, Asciinema, Atcoder, CNET, Codecademy, Codecanyon, Codechef, Codementor, Coders Rank, Coderwall, Cqham, CSSBattle, CTAN, DeepDreamGenerator, devRant, DigitalOcean, drupal.ru, Elixirforum, fediverse.party, Flightradar24, Flipboard, Framapiaf, Freecodecamp, Geeksfor Geeks, Hack MD, Hackaday, HackerNoon, HackingWithSwift, Hackster, Hpc, IBM Video, IFTTT, Iphones.ru, JSFiddle, Laracast, Launchpad, Linuxfr, Lobsters, LOR, Mac-help, Macosx, Modx_pro, MoiKrug, Nixp, Nothing Community, Office-forums, OpenSource, Overclockers, Packagist, Pastebin, phpbbguru.net, Proglib, programming.dev, Ruby-forum, RubyGems, Slashdot, Spatial, ThemeForest, Topcoder, TradingView, Trashbox.ru, Trisquel, Velog, Vjudge, W3Schools, W7forums, Wakatime, Windows10forums, Windy, Wix, WordPress, WordPressOrg</li><li><strong>Creative (31):</strong> 1x, 2d-3d, Brusheezy, Carbonmade, CGTrader, Crevado, Designs99, Designspiration, E621, Exposure, Figma, Fotki, Freepik, Illustrators, ImageShack, Instructables, iStock, lightstalking.com, Lori, MyMiniFactory, Mywed, Open Game Art, Painters-online, Pbase, Picsart, picturepush.com, Qbn, Slides, Smugmug, VideoHive, {username}.portfoliobox.net</li><li><strong>Community & forums (51):</strong> Ameblo, Arrse, Bigsoccer, Blast, Blogger, Dcinside, Eksisozluk, Ethereum-magicians, Ethresear, fanficslandia.com, FCRubin, ForumKinopoisk, forums.drom.ru, Globalvoices, Gvectors, Habr, Hardforum, Hitmanforum, homebrewtalk.com, Lesswrong, Listography, LiveJournal, Mamuli, Medium, millerovo161.ru, Mylot, Niketalk, not606.com, note, pajero4x4.ru, Paragraph, Rlocman, Rmmedia, Salon24.pl, Serveradmin, sessionize.com, smokingmeatforums.com, Snbforums, socioforum.su, svtperformance.com, swedroid.se, tfw2005.com, Tistory, trworkshop.net, Tv-games, Uvelir, Vgtimes/Games, Warrior Forum, webos-forums.ru, ww2aircraft.net, xenforo.com</li><li><strong>Gaming (43):</strong> cubecraft.net, Exophase, GamesRadar, GBAtemp.net, Gog, Itch.io, Jetpunk, Kongregate, N4g, NationStates Region, Nick-name.ru, Nitro Type, Old-games, OP.GG LoL Brazil, OP.GG LoL Europe Nordic &amp; East, OP.GG LoL Europe West, OP.GG LoL Japan, OP.GG LoL Korea, OP.GG LoL LAN, OP.GG LoL LAS, OP.GG LoL Middle East, OP.GG LoL North America, OP.GG LoL Oceania, OP.GG LoL Russia, OP.GG LoL Taiwan, OP.GG LoL Turkey, OP.GG LoL Vietnam, PCGamer, Pokemon Showdown, rec.poker, Runitonce, Shazoo, Skyblock, Star Citizen, Star Citizens Community, Thebuddyforum, Truesteamachievements, Typeracer, Vgtimes, VLR, Warframe Market, wow-game.ru, Xbox Gamertag</li><li><strong>Music (11):</strong> Audiojungle, Freesound, House-Mixes.com, Listal, NICommunityForum, nucastle.co.uk, PromoDJ, samesound.ru, Soundgym, Stereo, Ultimate-Guitar</li><li><strong>Video & entertainment (7):</strong> FilmWeb, Goldderby, goodgame.ru, Mydramalist, Oper, Play.md, Rottentomatoes</li><li><strong>Learning (10):</strong> Clozemaster, Cyber Defenders, Memrise, Platzi, Showme, Speakerdeck, Spells8, Studfile, Uchportal, Wikidot</li><li><strong>Finance (12):</strong> Ariva, CashMe, DonationsAlerts, Donorbox, Keybase, partnerkin.com, Polymarket, Rarible, Revolut.me, smart-lab.ru, Tinkoff Invest, Venmo</li><li><strong>Shopping (8):</strong> 999.md, Booth, Dealabs, Mydealz, Pepper PL, Preisjaeger, Promodescuentos, Tiendanube</li><li><strong>Dating (1):</strong> Chatujme.cz</li><li><strong>Other (101):</strong> 3dtoday, 4stor, 7dach, Acomics, Advego, Akniga, Americanthinker, Angara, Ani World, Anime-planet, Aufeminin, author.today, Autokadabra, Avtomarket, Bdoutdoors, Beerintheevening, Bikepost, Bookcrossing, Boosty, Calendly, Ccm, Chan4chan, clarity.fm, Cont, Contently, d3, DailyKos, Diigo, Dou, Douban, Drive2, eBaumsWorld, Etxt, Ficwad, Fishingsib, Football, Forest, Freelancer.com, Geocaching, Gingerbread, hi-news.ru, homsk.com, imgsrc.ru, iNaturalist, Issuu, Kosmetista, Kwejk, Kwork, Lenov, LiveInternet, Livejasmin, Mamot, mastodon.cloud, mastodon.xyz, Max, mel.fm, MercadoLivre, Mouthshut, mssg.me, MyAnimeList, Mybuilder, Naver, Nesiditsa, Newreporter, nightbot, NN.RU, Omoimot, OpenStreetMap, Pr0gramm, Prodaman, profi.ru, Prokoni, Proza.ru, Rusarmy, Samlib, SeoClerks, Shikimori, Shophelp, Snooth, Soop, SoylentNews, Spark, SportsTracker, Stihi.ru, TamTam, Teletype, Thebigboss, Thechive, Trello, Trinixy, Truelancer, TurPravda, twentysix.ru, Voicesevas, Weblancer, WebNode, WikimapiaSearch, Writercenter, Xing, yamaya.ru, {username}.tilda.ws</li></ul></details>
+<p>Quick selects the 18 sites with prior hand-checked controls: GitHub, GitHub Gist, GitLab, DEV, Wikipedia, Pinterest, Snapchat, Fiverr, PayPal, Bandcamp, Bluesky, Telegram, Tumblr, Spotify, SoundCloud, LinkedIn, YouTube, and Vimeo. Prior testing does not guarantee a successful response in every later run.</p></section>
+<section><h2>04 / OUTCOMES — NOT IDENTITY VERDICTS</h2>
+<ul><li><strong>Found:</strong> positive public-profile indicators were observed. A 200 response alone is insufficient.</li><li><strong>Not found:</strong> an explicit missing-account response was observed.</li><li><strong>Blocked:</strong> a rate limit, authentication restriction, or anti-bot challenge prevented a conclusion.</li><li><strong>Error:</strong> the check failed or timed out.</li><li><strong>Inconclusive:</strong> the response was ambiguous, a login wall appeared, signatures conflicted, or scanners disagreed.</li></ul>
+<p>Individual scanner observations are retained when they disagree. A secondary blocked or failed scanner does not erase another scanner's valid profile observation. Found plus explicit not-found remains inconclusive and needs review.</p>
+<div class="callout"><strong>Matching usernames do not establish common ownership.</strong> Shared-username relationships are tentative similarities. Human-reviewed status requires a reviewer, timestamp, and recorded decision; automation never awards it.</div></section>
+<section><h2>05 / EVIDENCE + REPORT FORMATS</h2>
+<p>Each check has a stable ID, requested and safe final URL where available, outcome, detection reason, HTTP metadata where exposed by the adapter, a minimal supporting excerpt, UTC collection time, review state, and evidence hash. Complete pages, cookies, credentials, and session tokens are not archived.</p>
+<p>The interactive case file, PDF, CSV, and JSON are generated from one immutable report version. Counts distinguish site checks from observed profiles. Evidence hashes help detect changes to stored content; they do not independently prove authenticity or collection time. Reports are not represented as certified chains of custody or legal-admissibility products.</p></section>
+<section><h2>06 / EMAIL ORDERS</h2>
+<p>An email order derives the local part before <code>@</code> and checks it as a <strong>candidate username</strong>. The report states: “Candidate username derived from the email address; no account ownership connection established.”</p>
+<p>Email registration and password-recovery probes are <strong>disabled</strong>. Holehe is not installed in the current production environment, and no adapter is enabled until side effects — including reset or verification emails — can be ruled out. Domain syntax, DNS/MX data, and prefix matches are not presented as mailbox existence or ownership proof.</p></section>
+<section><h2>07 / RELIABILITY + ACCESS</h2>
+<p>SQLite jobs are claimed atomically with leases, bounded attempts, cancellation, crash recovery, and partial-result preservation. The queue states are queued, running, rendering, completed, partial, failed, and cancelled. Payment state is separate from scan state.</p>
+<p>Reports are private by default. A high-entropy emailed token is stored only as a hash and exchanged for a short-lived Secure, HttpOnly session before redirecting to a clean case-file URL. Grants expire and can be revoked. Every report, history, comparison, and export endpoint checks object-level authorization. Access endpoints are rate-limited; private responses use no-store, no-referrer, and search-engine exclusion headers.</p></section>
+<section><h2>08 / RETENTION + DELETION</h2>
+<ul><li>Investigation content is retained for <strong>90 days</strong> after completion, then deleted: target values, checks, evidence, report JSON, PDFs, exports, sessions, grants, relationships, and delivery artifacts.</li><li>Revocation prevents access but does not erase the investigation. Deletion removes content and is a separate operation.</li><li>Minimal financial order fields — including order identifier, delivery email, price, payment state, and timestamps — can remain as a separate financial record after investigation deletion.</li><li>No target values or report access tokens are written to application logs. Report content is not sent to analytics.</li></ul></section>
+<section><h2>09 / DATED BENCHMARKS</h2>
+<h3>Fixture classification</h3><p>The reproducible fixture run covers known present/absent accounts, soft 404, login redirect, CAPTCHA, 429, timeout, DNS failure, changed signatures, and scanner disagreement. On its three labeled positive/negative controls, legacy raw classification had one soft-404 false positive; normalized classification had none. These are fixtures, not live platform coverage.</p><p><a href="/docs/benchmark-fixtures.json">Fixture benchmark JSON</a></p>
+<h3>Per-site benchmark (Maigret)</h3><p>On November 13, 2026, each of Maigret's top 800 ranked sites not already in Tier A was tested from the VPS with three checks: the site's own known-taken username had to be found, and its known-free username and a fresh random handle both had to be not found. A blocked, failed, timed-out or ambiguous answer rejected the site. The approved sites were then tested a second time and only sites passing both runs were kept: <strong>432 of 746 candidates passed twice</strong>; 427 remain after removing five that duplicate a Tier A site under another name. One known account per site does not validate the site for every account, and sites change, so the benchmark is re-run before any engine or rules update.</p><p><a href="/docs/maigret-site-benchmark.json">Maigret site benchmark JSON (run 1)</a> · <a href="/docs/maigret-site-benchmark-pass2.json">run 2</a></p><h3>Authorized live controls</h3><p>On November 13, 2026, the VPS compared legacy user-scanner, normalized user-scanner, and normalized Maigret on GitHub, GitHub Gist, GitLab, Wikipedia, Docker Hub, and DEV. Each engine had <strong>6 positive controls, 6 negative controls, and 12 supplementary random-negative checks</strong>.</p>
+<ul><li>All three detected 6 of 6 positive controls; none of the 6 labeled negative controls was called found.</li><li>Normalized user-scanner returned 5 explicit not-found outcomes and 1 error on negative controls.</li><li>Normalized Maigret returned 4 explicit not-found outcomes and 2 inconclusive outcomes on negative controls.</li></ul>
+<p>One account per platform does not validate a platform universally. Zero observed false positives in this finite sample is not a universal accuracy guarantee. Adapter attempts are counted exactly; upstream HTTP fan-out is not instrumented and is reported as unknown.</p><p><a href="/docs/benchmark-live.json">Authorized live benchmark JSON</a></p></section>
+<section><h2>10 / LIMITS</h2><p>Private, renamed, new, removed, or inaccessible accounts can be missed. Platform rules and defenses change. A result is a dated snapshot, not a permanent fact. Use independent evidence before acting, and never use a report to stalk, harass, or discriminate.</p></section>
+</main><footer><span>LODGEOSINT — DEFENSIVE OSINT, AUTHORIZED USE ONLY</span><span><a href="/sample.html">SYNTHETIC SAMPLE</a> · <a href="/terms.html">TERMS</a> · <a href="/">HOME</a></span></footer>
+</body></html>

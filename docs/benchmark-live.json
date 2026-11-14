@@ -1,0 +1,745 @@
+{
+  "type": "live-authorized-controls",
+  "started_at": "2026-11-14T01:51:13.336849+00:00",
+  "wall_seconds": 8.164,
+  "peak_memory_kib": 140720,
+  "sites": [
+    "github",
+    "githubgist",
+    "gitlab",
+    "wikipedia",
+    "dockerhub",
+    "devto"
+  ],
+  "positive_control_accounts": {
+    "github": "torvalds",
+    "githubgist": "torvalds",
+    "gitlab": "kaifcodec",
+    "wikipedia": "torvalds",
+    "dockerhub": "kaifcodec",
+    "devto": "kaifcodec"
+  },
+  "known_absent_control": "wlzqvmbrxkq93j",
+  "supplementary_random_handles": [
+    "lodl-negative-04ab2dbc1c77",
+    "lodl-negative-2170d5842321"
+  ],
+  "engines": {
+    "legacy-user-scanner": {
+      "labeled_checks": 12,
+      "positive_controls": 6,
+      "negative_controls": 6,
+      "true_positives": 6,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "true_negatives": 5,
+      "precision": 1.0,
+      "positive_detection_rate": 1.0,
+      "blocked_rate": 0.0,
+      "error_rate": 0.0833,
+      "inconclusive_rate": 0.0,
+      "supplementary_random_checks": 12,
+      "adapter_attempts": 24,
+      "http_requests": null,
+      "request_measurement": "Adapter attempts are exact; upstream HTTP fan-out is not instrumented.",
+      "per_site": [
+        {
+          "site": "github",
+          "handle_kind": "found",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.573
+        },
+        {
+          "site": "github",
+          "handle_kind": "not_found",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.068
+        },
+        {
+          "site": "github",
+          "handle_kind": "supplementary",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.072
+        },
+        {
+          "site": "github",
+          "handle_kind": "supplementary",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.097
+        },
+        {
+          "site": "githubgist",
+          "handle_kind": "found",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.017
+        },
+        {
+          "site": "githubgist",
+          "handle_kind": "not_found",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.016
+        },
+        {
+          "site": "githubgist",
+          "handle_kind": "supplementary",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.016
+        },
+        {
+          "site": "githubgist",
+          "handle_kind": "supplementary",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.017
+        },
+        {
+          "site": "gitlab",
+          "handle_kind": "found",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.161
+        },
+        {
+          "site": "gitlab",
+          "handle_kind": "not_found",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.093
+        },
+        {
+          "site": "gitlab",
+          "handle_kind": "supplementary",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.111
+        },
+        {
+          "site": "gitlab",
+          "handle_kind": "supplementary",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.13
+        },
+        {
+          "site": "wikipedia",
+          "handle_kind": "found",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.116
+        },
+        {
+          "site": "wikipedia",
+          "handle_kind": "not_found",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.051
+        },
+        {
+          "site": "wikipedia",
+          "handle_kind": "supplementary",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.045
+        },
+        {
+          "site": "wikipedia",
+          "handle_kind": "supplementary",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.056
+        },
+        {
+          "site": "dockerhub",
+          "handle_kind": "found",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.063
+        },
+        {
+          "site": "dockerhub",
+          "handle_kind": "not_found",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.046
+        },
+        {
+          "site": "dockerhub",
+          "handle_kind": "supplementary",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.043
+        },
+        {
+          "site": "dockerhub",
+          "handle_kind": "supplementary",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.043
+        },
+        {
+          "site": "devto",
+          "handle_kind": "found",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.051
+        },
+        {
+          "site": "devto",
+          "handle_kind": "not_found",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "not_found",
+          "outcome": "error",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.021
+        },
+        {
+          "site": "devto",
+          "handle_kind": "supplementary",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "error",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.03
+        },
+        {
+          "site": "devto",
+          "handle_kind": "supplementary",
+          "engine": "legacy-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.03
+        }
+      ],
+      "quarantine_recommended": []
+    },
+    "normalized-user-scanner": {
+      "labeled_checks": 12,
+      "positive_controls": 6,
+      "negative_controls": 6,
+      "true_positives": 6,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "true_negatives": 5,
+      "precision": 1.0,
+      "positive_detection_rate": 1.0,
+      "blocked_rate": 0.0,
+      "error_rate": 0.125,
+      "inconclusive_rate": 0.0,
+      "supplementary_random_checks": 12,
+      "adapter_attempts": 27,
+      "http_requests": null,
+      "request_measurement": "Adapter attempts are exact; upstream HTTP fan-out is not instrumented.",
+      "per_site": [
+        {
+          "site": "github",
+          "handle_kind": "found",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.261
+        },
+        {
+          "site": "github",
+          "handle_kind": "not_found",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.017
+        },
+        {
+          "site": "github",
+          "handle_kind": "supplementary",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.017
+        },
+        {
+          "site": "github",
+          "handle_kind": "supplementary",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.017
+        },
+        {
+          "site": "githubgist",
+          "handle_kind": "found",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.017
+        },
+        {
+          "site": "githubgist",
+          "handle_kind": "not_found",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.016
+        },
+        {
+          "site": "githubgist",
+          "handle_kind": "supplementary",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.016
+        },
+        {
+          "site": "githubgist",
+          "handle_kind": "supplementary",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.016
+        },
+        {
+          "site": "gitlab",
+          "handle_kind": "found",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.132
+        },
+        {
+          "site": "gitlab",
+          "handle_kind": "not_found",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.123
+        },
+        {
+          "site": "gitlab",
+          "handle_kind": "supplementary",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.133
+        },
+        {
+          "site": "gitlab",
+          "handle_kind": "supplementary",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.109
+        },
+        {
+          "site": "wikipedia",
+          "handle_kind": "found",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.057
+        },
+        {
+          "site": "wikipedia",
+          "handle_kind": "not_found",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.044
+        },
+        {
+          "site": "wikipedia",
+          "handle_kind": "supplementary",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.071
+        },
+        {
+          "site": "wikipedia",
+          "handle_kind": "supplementary",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "error",
+          "adapter_attempts": 2,
+          "elapsed_seconds": 0.035
+        },
+        {
+          "site": "dockerhub",
+          "handle_kind": "found",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.045
+        },
+        {
+          "site": "dockerhub",
+          "handle_kind": "not_found",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.045
+        },
+        {
+          "site": "dockerhub",
+          "handle_kind": "supplementary",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.047
+        },
+        {
+          "site": "dockerhub",
+          "handle_kind": "supplementary",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.042
+        },
+        {
+          "site": "devto",
+          "handle_kind": "found",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.033
+        },
+        {
+          "site": "devto",
+          "handle_kind": "not_found",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "not_found",
+          "outcome": "error",
+          "adapter_attempts": 2,
+          "elapsed_seconds": 0.074
+        },
+        {
+          "site": "devto",
+          "handle_kind": "supplementary",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "error",
+          "adapter_attempts": 2,
+          "elapsed_seconds": 0.075
+        },
+        {
+          "site": "devto",
+          "handle_kind": "supplementary",
+          "engine": "normalized-user-scanner",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.005
+        }
+      ],
+      "quarantine_recommended": []
+    },
+    "normalized-maigret": {
+      "labeled_checks": 12,
+      "positive_controls": 6,
+      "negative_controls": 6,
+      "true_positives": 6,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "true_negatives": 4,
+      "precision": 1.0,
+      "positive_detection_rate": 1.0,
+      "blocked_rate": 0.0417,
+      "error_rate": 0.0,
+      "inconclusive_rate": 0.2083,
+      "supplementary_random_checks": 12,
+      "adapter_attempts": 24,
+      "http_requests": null,
+      "request_measurement": "Adapter attempts are exact; upstream HTTP fan-out is not instrumented.",
+      "per_site": [
+        {
+          "site": "github",
+          "handle_kind": "found",
+          "engine": "normalized-maigret",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.203
+        },
+        {
+          "site": "github",
+          "handle_kind": "not_found",
+          "engine": "normalized-maigret",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.124
+        },
+        {
+          "site": "github",
+          "handle_kind": "supplementary",
+          "engine": "normalized-maigret",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.133
+        },
+        {
+          "site": "github",
+          "handle_kind": "supplementary",
+          "engine": "normalized-maigret",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.139
+        },
+        {
+          "site": "githubgist",
+          "handle_kind": "found",
+          "engine": "normalized-maigret",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.319
+        },
+        {
+          "site": "githubgist",
+          "handle_kind": "not_found",
+          "engine": "normalized-maigret",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.134
+        },
+        {
+          "site": "githubgist",
+          "handle_kind": "supplementary",
+          "engine": "normalized-maigret",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.128
+        },
+        {
+          "site": "githubgist",
+          "handle_kind": "supplementary",
+          "engine": "normalized-maigret",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.134
+        },
+        {
+          "site": "gitlab",
+          "handle_kind": "found",
+          "engine": "normalized-maigret",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.168
+        },
+        {
+          "site": "gitlab",
+          "handle_kind": "not_found",
+          "engine": "normalized-maigret",
+          "ground_truth": "not_found",
+          "outcome": "inconclusive",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.158
+        },
+        {
+          "site": "gitlab",
+          "handle_kind": "supplementary",
+          "engine": "normalized-maigret",
+          "ground_truth": "supplementary",
+          "outcome": "inconclusive",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.152
+        },
+        {
+          "site": "gitlab",
+          "handle_kind": "supplementary",
+          "engine": "normalized-maigret",
+          "ground_truth": "supplementary",
+          "outcome": "inconclusive",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.17
+        },
+        {
+          "site": "wikipedia",
+          "handle_kind": "found",
+          "engine": "normalized-maigret",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.091
+        },
+        {
+          "site": "wikipedia",
+          "handle_kind": "not_found",
+          "engine": "normalized-maigret",
+          "ground_truth": "not_found",
+          "outcome": "inconclusive",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.146
+        },
+        {
+          "site": "wikipedia",
+          "handle_kind": "supplementary",
+          "engine": "normalized-maigret",
+          "ground_truth": "supplementary",
+          "outcome": "inconclusive",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.145
+        },
+        {
+          "site": "wikipedia",
+          "handle_kind": "supplementary",
+          "engine": "normalized-maigret",
+          "ground_truth": "supplementary",
+          "outcome": "blocked",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.065
+        },
+        {
+          "site": "dockerhub",
+          "handle_kind": "found",
+          "engine": "normalized-maigret",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.085
+        },
+        {
+          "site": "dockerhub",
+          "handle_kind": "not_found",
+          "engine": "normalized-maigret",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.077
+        },
+        {
+          "site": "dockerhub",
+          "handle_kind": "supplementary",
+          "engine": "normalized-maigret",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.077
+        },
+        {
+          "site": "dockerhub",
+          "handle_kind": "supplementary",
+          "engine": "normalized-maigret",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.076
+        },
+        {
+          "site": "devto",
+          "handle_kind": "found",
+          "engine": "normalized-maigret",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.071
+        },
+        {
+          "site": "devto",
+          "handle_kind": "not_found",
+          "engine": "normalized-maigret",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.088
+        },
+        {
+          "site": "devto",
+          "handle_kind": "supplementary",
+          "engine": "normalized-maigret",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.31
+        },
+        {
+          "site": "devto",
+          "handle_kind": "supplementary",
+          "engine": "normalized-maigret",
+          "ground_truth": "supplementary",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.091
+        }
+      ],
+      "quarantine_recommended": []
+    }
+  },
+  "notes": [
+    "Public control accounts are existing project benchmark controls; no customer targets were used.",
+    "A single account per platform does not validate that platform universally.",
+    "Live behavior is a dated sample from this VPS, not a guarantee of future availability."
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "type": "fixture",
+  "started_at": "2026-11-14T01:50:53.583125+00:00",
+  "wall_seconds": 0.0034,
+  "peak_memory_kib": 140720,
+  "engines": {
+    "legacy-raw-fixture": {
+      "labeled_checks": 3,
+      "positive_controls": 1,
+      "negative_controls": 2,
+      "true_positives": 1,
+      "false_negatives": 0,
+      "false_positives": 1,
+      "true_negatives": 1,
+      "precision": 0.5,
+      "positive_detection_rate": 1.0,
+      "blocked_rate": 0.0,
+      "error_rate": 0.3333,
+      "inconclusive_rate": 0.0,
+      "supplementary_random_checks": 0,
+      "adapter_attempts": 9,
+      "http_requests": null,
+      "request_measurement": "Adapter attempts are exact; upstream HTTP fan-out is not instrumented.",
+      "per_site": [
+        {
+          "site": "known-present",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0
+        },
+        {
+          "site": "known-absent",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0
+        },
+        {
+          "site": "soft-404",
+          "ground_truth": "not_found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0
+        },
+        {
+          "site": "login-redirect",
+          "ground_truth": "unresolved",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0
+        },
+        {
+          "site": "captcha",
+          "ground_truth": "unresolved",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0
+        },
+        {
+          "site": "rate-limit",
+          "ground_truth": "unresolved",
+          "outcome": "error",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0
+        },
+        {
+          "site": "timeout",
+          "ground_truth": "unresolved",
+          "outcome": "error",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0
+        },
+        {
+          "site": "dns-failure",
+          "ground_truth": "unresolved",
+          "outcome": "error",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0
+        },
+        {
+          "site": "changed-signature",
+          "ground_truth": "unresolved",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0
+        }
+      ]
+    },
+    "normalized-fixture": {
+      "labeled_checks": 3,
+      "positive_controls": 1,
+      "negative_controls": 2,
+      "true_positives": 1,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "true_negatives": 2,
+      "precision": 1.0,
+      "positive_detection_rate": 1.0,
+      "blocked_rate": 0.2,
+      "error_rate": 0.2,
+      "inconclusive_rate": 0.3,
+      "supplementary_random_checks": 0,
+      "adapter_attempts": 13,
+      "http_requests": null,
+      "request_measurement": "Adapter attempts are exact; upstream HTTP fan-out is not instrumented.",
+      "per_site": [
+        {
+          "site": "known-present",
+          "ground_truth": "found",
+          "outcome": "found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.0006
+        },
+        {
+          "site": "known-absent",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.0003
+        },
+        {
+          "site": "soft-404",
+          "ground_truth": "not_found",
+          "outcome": "not_found",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.0003
+        },
+        {
+          "site": "login-redirect",
+          "ground_truth": "unresolved",
+          "outcome": "inconclusive",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.0003
+        },
+        {
+          "site": "captcha",
+          "ground_truth": "unresolved",
+          "outcome": "blocked",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.0002
+        },
+        {
+          "site": "rate-limit",
+          "ground_truth": "unresolved",
+          "outcome": "blocked",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.0002
+        },
+        {
+          "site": "timeout",
+          "ground_truth": "unresolved",
+          "outcome": "error",
+          "adapter_attempts": 2,
+          "elapsed_seconds": 0.0003
+        },
+        {
+          "site": "dns-failure",
+          "ground_truth": "unresolved",
+          "outcome": "error",
+          "adapter_attempts": 2,
+          "elapsed_seconds": 0.0003
+        },
+        {
+          "site": "changed-signature",
+          "ground_truth": "unresolved",
+          "outcome": "inconclusive",
+          "adapter_attempts": 1,
+          "elapsed_seconds": 0.0003
+        },
+        {
+          "site": "disagreement",
+          "ground_truth": "unresolved",
+          "outcome": "inconclusive",
+          "adapter_attempts": 2,
+          "elapsed_seconds": 0
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Fixtures test classification behavior, not live platform coverage.",
+    "Random handles alone do not establish absence ground truth.",
+    "Zero observed false positives in this finite set is not a universal accuracy guarantee."
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0",
+  "report_version": {
+    "id": "synthetic-report-1",
+    "version": 1,
+    "created_at": "2026-11-14T01:53:05+00:00"
+  },
+  "case": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "reference": "00000000",
+    "submitted_query": "synthetic-observer",
+    "query_type": "username"
+  },
+  "scan_run": {
+    "id": "synthetic-run-1",
+    "state": "partial",
+    "profile": "standard",
+    "query": "synthetic-observer",
+    "query_type": "username",
+    "started_at": "2026-11-13T17:59:00+00:00",
+    "completed_at": "2026-11-13T18:00:00+00:00",
+    "site_definition_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "adapters": {
+      "synthetic-fixture": {
+        "version": "1.0.0",
+        "rules_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "limitation": "Synthetic partial run: one check was not attempted."
+  },
+  "summary": {
+    "selected_checks": 6,
+    "attempted_checks": 5,
+    "skipped_checks": 1,
+    "resolved_checks": 3,
+    "unresolved_checks": 3,
+    "found_profiles": 2,
+    "not_found_checks": 1,
+    "blocked_checks": 1,
+    "error_checks": 1,
+    "inconclusive_checks": 1
+  },
+  "findings": [
+    {
+      "id": "finding-synthetic-check-1",
+      "site": "github",
+      "category": "developer",
+      "profile_url": "https://github.example/synthetic-observer",
+      "evidence_label": "Profile observed",
+      "evidence_ids": [
+        "synthetic-check-1"
+      ],
+      "review_status": "unreviewed",
+      "collected_at": "2026-11-13T18:00:00+00:00"
+    },
+    {
+      "id": "finding-synthetic-check-2",
+      "site": "gitlab",
+      "category": "developer",
+      "profile_url": "https://gitlab.example/synthetic-observer",
+      "evidence_label": "Profile observed",
+      "evidence_ids": [
+        "synthetic-check-2"
+      ],
+      "review_status": "unreviewed",
+      "collected_at": "2026-11-13T18:00:00+00:00"
+    }
+  ],
+  "leads": [],
+  "checks": [
+    {
+      "id": "synthetic-check-1",
+      "site": "github",
+      "category": "developer",
+      "outcome": "found",
+      "attempted": true,
+      "skip_reason": "",
+      "requested_url": "https://github.example/synthetic-observer",
+      "final_url": "",
+      "http_status": 200,
+      "reason": "Synthetic positive profile indicators observed.",
+      "evidence_excerpt": "Synthetic fixture only \u2014 no real person or account is represented.",
+      "collected_at": "2026-11-13T18:00:00+00:00",
+      "evidence_hash": "0000000000000000000000000000000000000000000000000000000000000001",
+      "review_status": "unreviewed",
+      "observations": [
+        {
+          "adapter": "synthetic-fixture",
+          "adapter_version": "1.0.0",
+          "rules_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "outcome": "found",
+          "reason": "Deterministic synthetic observation."
+        }
+      ],
+      "experimental": false
+    },
+    {
+      "id": "synthetic-check-2",
+      "site": "gitlab",
+      "category": "developer",
+      "outcome": "found",
+      "attempted": true,
+      "skip_reason": "",
+      "requested_url": "https://gitlab.example/synthetic-observer",
+      "final_url": "",
+      "http_status": 200,
+      "reason": "Synthetic positive profile indicators observed.",
+      "evidence_excerpt": "Synthetic fixture only \u2014 no real person or account is represented.",
+      "collected_at": "2026-11-13T18:00:00+00:00",
+      "evidence_hash": "0000000000000000000000000000000000000000000000000000000000000002",
+      "review_status": "unreviewed",
+      "observations": [
+        {
+          "adapter": "synthetic-fixture",
+          "adapter_version": "1.0.0",
+          "rules_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "outcome": "found",
+          "reason": "Deterministic synthetic observation."
+        }
+      ],
+      "experimental": false
+    },
+    {
+      "id": "synthetic-check-3",
+      "site": "wikipedia",
+      "category": "developer",
+      "outcome": "not_found",
+      "attempted": true,
+      "skip_reason": "",
+      "requested_url": "https://wikipedia.example/synthetic-observer",
+      "final_url": "",
+      "http_status": null,
+      "reason": "Synthetic explicit missing-account response.",
+      "evidence_excerpt": "Synthetic fixture only \u2014 no real person or account is represented.",
+      "collected_at": "2026-11-13T18:00:00+00:00",
+      "evidence_hash": "0000000000000000000000000000000000000000000000000000000000000003",
+      "review_status": "unreviewed",
+      "observations": [
+        {
+          "adapter": "synthetic-fixture",
+          "adapter_version": "1.0.0",
+          "rules_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "outcome": "not_found",
+          "reason": "Deterministic synthetic observation."
+        }
+      ],
+      "experimental": false
+    },
+    {
+      "id": "synthetic-check-4",
+      "site": "example-social",
+      "category": "social",
+      "outcome": "blocked",
+      "attempted": true,
+      "skip_reason": "",
+      "requested_url": "https://example-social.example/synthetic-observer",
+      "final_url": "",
+      "http_status": 429,
+      "reason": "Synthetic rate-limit response; no account conclusion.",
+      "evidence_excerpt": "Synthetic fixture only \u2014 no real person or account is represented.",
+      "collected_at": "2026-11-13T18:00:00+00:00",
+      "evidence_hash": "0000000000000000000000000000000000000000000000000000000000000004",
+      "review_status": "unreviewed",
+      "observations": [
+        {
+          "adapter": "synthetic-fixture",
+          "adapter_version": "1.0.0",
+          "rules_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "outcome": "blocked",
+          "reason": "Deterministic synthetic observation."
+        }
+      ],
+      "experimental": false
+    },
+    {
+      "id": "synthetic-check-5",
+      "site": "example-video",
+      "category": "social",
+      "outcome": "error",
+      "attempted": true,
+      "skip_reason": "",
+      "requested_url": "https://example-video.example/synthetic-observer",
+      "final_url": "",
+      "http_status": null,
+      "reason": "Synthetic timeout; no account conclusion.",
+      "evidence_excerpt": "Synthetic fixture only \u2014 no real person or account is represented.",
+      "collected_at": "2026-11-13T18:00:00+00:00",
+      "evidence_hash": "0000000000000000000000000000000000000000000000000000000000000005",
+      "review_status": "unreviewed",
+      "observations": [
+        {
+          "adapter": "synthetic-fixture",
+          "adapter_version": "1.0.0",
+          "rules_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "outcome": "error",
+          "reason": "Deterministic synthetic observation."
+        }
+      ],
+      "experimental": false
+    },
+    {
+      "id": "synthetic-check-6",
+      "site": "example-community",
+      "category": "social",
+      "outcome": "inconclusive",
+      "attempted": false,
+      "skip_reason": "job_budget_exhausted",
+      "requested_url": "",
+      "final_url": "",
+      "http_status": null,
+      "reason": "The synthetic job budget ended before this check.",
+      "evidence_excerpt": "Synthetic fixture only \u2014 no real person or account is represented.",
+      "collected_at": "2026-11-13T18:00:00+00:00",
+      "evidence_hash": "0000000000000000000000000000000000000000000000000000000000000006",
+      "review_status": "unreviewed",
+      "observations": [
+        {
+          "adapter": "synthetic-fixture",
+          "adapter_version": "1.0.0",
+          "rules_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "outcome": "inconclusive",
+          "reason": "Deterministic synthetic observation."
+        }
+      ],
+      "experimental": false
+    }
+  ],
+  "unresolved_checks": [
+    {
+      "id": "synthetic-check-4",
+      "site": "example-social",
+      "category": "social",
+      "outcome": "blocked",
+      "attempted": true,
+      "skip_reason": "",
+      "requested_url": "https://example-social.example/synthetic-observer",
+      "final_url": "",
+      "http_status": 429,
+      "reason": "Synthetic rate-limit response; no account conclusion.",
+      "evidence_excerpt": "Synthetic fixture only \u2014 no real person or account is represented.",
+      "collected_at": "2026-11-13T18:00:00+00:00",
+      "evidence_hash": "0000000000000000000000000000000000000000000000000000000000000004",
+      "review_status": "unreviewed",
+      "observations": [
+        {
+          "adapter": "synthetic-fixture",
+          "adapter_version": "1.0.0",
+          "rules_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "outcome": "blocked",
+          "reason": "Deterministic synthetic observation."
+        }
+      ],
+      "experimental": false
+    },
+    {
+      "id": "synthetic-check-5",
+      "site": "example-video",
+      "category": "social",
+      "outcome": "error",
+      "attempted": true,
+      "skip_reason": "",
+      "requested_url": "https://example-video.example/synthetic-observer",
+      "final_url": "",
+      "http_status": null,
+      "reason": "Synthetic timeout; no account conclusion.",
+      "evidence_excerpt": "Synthetic fixture only \u2014 no real person or account is represented.",
+      "collected_at": "2026-11-13T18:00:00+00:00",
+      "evidence_hash": "0000000000000000000000000000000000000000000000000000000000000005",
+      "review_status": "unreviewed",
+      "observations": [
+        {
+          "adapter": "synthetic-fixture",
+          "adapter_version": "1.0.0",
+          "rules_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "outcome": "error",
+          "reason": "Deterministic synthetic observation."
+        }
+      ],
+      "experimental": false
+    },
+    {
+      "id": "synthetic-check-6",
+      "site": "example-community",
+      "category": "social",
+      "outcome": "inconclusive",
+      "attempted": false,
+      "skip_reason": "job_budget_exhausted",
+      "requested_url": "",
+      "final_url": "",
+      "http_status": null,
+      "reason": "The synthetic job budget ended before this check.",
+      "evidence_excerpt": "Synthetic fixture only \u2014 no real person or account is represented.",
+      "collected_at": "2026-11-13T18:00:00+00:00",
+      "evidence_hash": "0000000000000000000000000000000000000000000000000000000000000006",
+      "review_status": "unreviewed",
+      "observations": [
+        {
+          "adapter": "synthetic-fixture",
+          "adapter_version": "1.0.0",
+          "rules_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "outcome": "inconclusive",
+          "reason": "Deterministic synthetic observation."
+        }
+      ],
+      "experimental": false
+    }
+  ],
+  "relationships": [
+    {
+      "id": "relationship-synthetic-check-1-synthetic-check-2",
+      "type": "shared_username",
+      "source_check_id": "synthetic-check-1",
+      "target_check_id": "synthetic-check-2",
+      "label": "Profiles share a username; this does not establish common ownership.",
+      "tentative": true,
+      "evidence_ids": [
+        "synthetic-check-1",
+        "synthetic-check-2"
+      ]
+    }
+  ],
+  "limitations": [
+    "Matching usernames do not establish that accounts belong to the same person.",
+    "Not found applies only to this exact query, site, and collection time.",
+    "Blocked, errored, inconclusive, and skipped checks are not negative results.",
+    "Evidence hashes can detect changes to stored content; they do not independently prove authenticity or collection time.",
+    "3 checks did not produce a resolved account outcome."
+  ],
+  "methodology": {
+    "outcome_definitions": {
+      "found": "Positive public-profile indicators were observed.",
+      "not_found": "An explicit missing-account response was observed.",
+      "blocked": "The destination rate-limited or challenged the check.",
+      "error": "The check failed or timed out; no account conclusion was available.",
+      "inconclusive": "The available response was ambiguous or observations disagreed."
+    },
+    "identity_notice": "Account existence is not identity attribution.",
+    "review_notice": "Human reviewed appears only after a recorded reviewer decision."
+  }
+}
