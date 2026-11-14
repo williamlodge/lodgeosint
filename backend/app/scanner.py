@@ -6,9 +6,8 @@ import time
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from urllib.parse import urlsplit, urlunsplit
-
 from .outcomes import normalize_observation, reconcile_observations
+from .security import safe_public_url
 
 
 def utc_now():
@@ -16,17 +15,8 @@ def utc_now():
 
 
 def safe_source_url(value):
-    """Keep only public-link components needed to inspect a source."""
-    try:
-        parts = urlsplit(str(value or ""))
-        if parts.scheme not in ("http", "https") or not parts.hostname:
-            return ""
-        host = parts.hostname.encode("idna").decode("ascii")
-        if parts.port:
-            host += f":{parts.port}"
-        return urlunsplit((parts.scheme, host, parts.path[:1000], "", ""))
-    except (ValueError, UnicodeError):
-        return ""
+    """Keep a public source link without credentials, query, or fragment."""
+    return safe_public_url(value)
 
 
 def evidence_hash(value):

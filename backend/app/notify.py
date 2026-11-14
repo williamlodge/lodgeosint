@@ -20,21 +20,24 @@ def _status_url(order_uuid: str) -> str:
 
 def send_delivery(order: dict, rows: list):
     found = sum(1 for r in rows if r["found"])
+    access_url = order.get("access_url") or _status_url(order["order_uuid"])
+    access_help = ("This private link exchanges the emailed token for a secure session "
+                   "and then redirects to a clean case-file URL." if order.get("access_url") else
+                   "Open the status link and enter the delivery email address on file.")
     body = f"""LodgeOSINT — report ready
 
 Order:   {order['order_uuid']}
-Target:  {order['target_value']}
-Scope:   {len(rows)} curated sites
-Result:  {found} account(s) found under this handle
+Scope:   {len(rows)} curated site checks
+Result:  {found} public profile(s) observed
 
-Download (kept for 90 days, then purged):
-{_status_url(order['order_uuid'])}
+Private case file (kept for 90 days, then purged):
+{access_url}
 
-Open the link and enter the delivery email address on file
-({order['email']}) to retrieve the PDF.
+{access_help}
 
 Remember: account existence is not identity. Same handle on two
-sites is frequently two different people.
+sites is frequently two different people. Blocked or ambiguous checks
+are not negative results.
 
 Defensive OSINT — authorized use only.
 lodgeosint.com
@@ -48,7 +51,6 @@ def send_received_notice(order: dict):
     body = f"""LodgeOSINT — payment confirmed, scan queued
 
 Order:   {order['order_uuid']}
-Target:  {order['target_value']}
 
 Your scan is in the queue. Typical turnaround is under 30 minutes.
 You'll get a second email with the download link when the report
@@ -73,16 +75,18 @@ def _send(to: str, subject: str, body: str, fallback_name: str):
         msg.set_content(body)
         try:
             import subprocess
-            subprocess.run(["/usr/sbin/sendmail", "-t", "-i", "-f", config.MAIL_FROM],
+            subprocess.run(["/usr/sbin/sendmail", "-t", "-i", "-odi", "-f", config.MAIL_FROM],
                            input=msg.as_bytes(), check=True, timeout=30)
-            print(f"[notify] sent via sendmail -> {to}")
+            print("[notify] delivery handed to sendmail")
             return
         except Exception as e:  # noqa: BLE001
             print(f"[notify] sendmail failed ({e}); writing file fallback")
         out = Path(config.REPORTS_DIR) / fallback_name
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(f"From: {config.MAIL_FROM}\nTo: {to}\nSubject: {subject}\n\n{body}")
-        print(f"[notify] SMTP not configured — wrote {out}")
+        import os
+        with os.fdopen(os.open(out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as handle:
+            handle.write(f"From: {config.MAIL_FROM}\nTo: {to}\nSubject: {subject}\n\n{body}")
+        print("[notify] delivery failed; wrote restricted-permission fallback message")
         return
 
     msg = EmailMessage()
@@ -94,4 +98,4 @@ def _send(to: str, subject: str, body: str, fallback_name: str):
         s.starttls()
         s.login(config.SMTP_USER, config.SMTP_PASS)
         s.send_message(msg)
-    print(f"[notify] sent -> {to}")
+    print("[notify] delivery sent via SMTP")

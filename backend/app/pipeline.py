@@ -96,5 +96,12 @@ def process_order(db, order, adapter=None, pdf_builder=None):
     else:
         pdf_builder(dict(order), rows, output, scanner_version=adapter.version)
     db.finish_order(order["id"], str(output), ok=state != "failed", note=limitation, state=state)
+    grant_id, access_token = db.create_access_grant(
+        order["id"], version["id"], days=config.TARGET_RETENTION_DAYS)
+    access_url = (f"{config.API_BASE_URL}/api/case/access?order={order['order_uuid']}"
+                  f"&token={access_token}")
+    db.audit("report.created", "worker", order["id"],
+             {"report_id": version["id"], "grant_id": grant_id, "state": state})
     return {"state": state, "checks": checks, "run_id": run_id,
-            "report_id": version["id"], "report_path": str(output), "rows": rows}
+            "report_id": version["id"], "report_path": str(output), "rows": rows,
+            "access_url": access_url}

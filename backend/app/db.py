@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import config
+from .security import hash_token, new_token
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS orders (
@@ -92,6 +93,44 @@ BEFORE UPDATE ON report_versions
 BEGIN
     SELECT RAISE(ABORT, 'report versions are immutable');
 END;
+
+CREATE TABLE IF NOT EXISTS access_grants (
+    id TEXT PRIMARY KEY,
+    order_id INTEGER NOT NULL REFERENCES orders(id),
+    report_id TEXT NOT NULL REFERENCES report_versions(id),
+    token_hash TEXT UNIQUE NOT NULL,
+    expires_at TEXT NOT NULL,
+    revoked_at TEXT,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS case_sessions (
+    id TEXT PRIMARY KEY,
+    order_id INTEGER NOT NULL REFERENCES orders(id),
+    grant_id TEXT NOT NULL REFERENCES access_grants(id),
+    token_hash TEXT UNIQUE NOT NULL,
+    expires_at TEXT NOT NULL,
+    revoked_at TEXT,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS audit_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_id INTEGER REFERENCES orders(id),
+    action TEXT NOT NULL,
+    actor TEXT NOT NULL,
+    metadata_json TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS reviews (
+    id TEXT PRIMARY KEY,
+    check_id TEXT NOT NULL REFERENCES site_checks(id),
+    reviewer TEXT NOT NULL,
+    decision TEXT NOT NULL,
+    note TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+);
 
 CREATE TABLE IF NOT EXISTS waitlist (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -335,6 +374,67 @@ class DB:
             "SELECT id, run_id, version, schema_version, state, created_at"
             " FROM report_versions WHERE order_id=? ORDER BY version DESC", (order_id,)).fetchall()
 
+    def create_access_grant(self, order_id: int, report_id: str, days: int = 90):
+        raw = new_token()
+        grant_id = str(uuidlib.uuid4())
+        created = datetime.now(timezone.utc)
+        expires = created + timedelta(days=days)
+        self.conn.execute(
+            "INSERT INTO access_grants (id, order_id, report_id, token_hash, expires_at, created_at)"
+            " VALUES (?,?,?,?,?,?)",
+            (grant_id, order_id, report_id, hash_token(raw),
+             expires.isoformat(timespec="seconds"), created.isoformat(timespec="seconds")))
+        self.conn.commit()
+        return grant_id, raw
+
+    def exchange_access_token(self, order_uuid: str, token: str, hours: int = 12):
+        order = self.get_order(order_uuid)
+        current = now()
+        if not order:
+            return None, "invalid"
+        grant = self.conn.execute(
+            "SELECT * FROM access_grants WHERE order_id=? AND token_hash=?",
+            (order["id"], hash_token(token))).fetchone()
+        if not grant:
+            return None, "invalid"
+        if grant["revoked_at"] or grant["expires_at"] <= current:
+            return None, "expired"
+        raw_session = new_token()
+        session_id = str(uuidlib.uuid4())
+        expires = (datetime.now(timezone.utc) + timedelta(hours=hours)).isoformat(timespec="seconds")
+        self.conn.execute(
+            "INSERT INTO case_sessions (id, order_id, grant_id, token_hash, expires_at, created_at)"
+            " VALUES (?,?,?,?,?,?)",
+            (session_id, order["id"], grant["id"], hash_token(raw_session), expires, current))
+        self.conn.commit()
+        return raw_session, "ok"
+
+    def order_for_session(self, token: str):
+        if not token:
+            return None
+        return self.conn.execute(
+            "SELECT o.* FROM case_sessions s JOIN orders o ON o.id=s.order_id"
+            " JOIN access_grants g ON g.id=s.grant_id"
+            " WHERE s.token_hash=? AND s.revoked_at IS NULL AND g.revoked_at IS NULL"
+            " AND s.expires_at>? AND g.expires_at>?", (hash_token(token), now(), now())).fetchone()
+
+    def revoke_order_access(self, order_id: int):
+        current = now()
+        self.conn.execute("UPDATE access_grants SET revoked_at=? WHERE order_id=?", (current, order_id))
+        self.conn.execute("UPDATE case_sessions SET revoked_at=? WHERE order_id=?", (current, order_id))
+        self.conn.commit()
+
+    def revoke_session(self, token: str):
+        self.conn.execute("UPDATE case_sessions SET revoked_at=? WHERE token_hash=?",
+                          (now(), hash_token(token)))
+        self.conn.commit()
+
+    def audit(self, action: str, actor: str, order_id: int = None, metadata: dict = None):
+        self.conn.execute(
+            "INSERT INTO audit_events (order_id, action, actor, metadata_json, created_at)"
+            " VALUES (?,?,?,?,?)", (order_id, action, actor, json.dumps(metadata or {}), now()))
+        self.conn.commit()
+
     def add_result(self, order_id: int, site: str, category: str, found: bool,
                    profile_url: str, reason: str, confidence: str):
         self.conn.execute(
@@ -400,24 +500,37 @@ class DB:
             " AND completed_at<? AND target_value!='[purged]'",
             (cutoff,)).fetchall()
 
-    def purge_old(self, days: int) -> int:
-        """Spec §9.4: purge target values 90 days after completion.
+    def report_artifact_ids(self, order_id: int):
+        return [row["id"] for row in self.conn.execute(
+            "SELECT id FROM report_versions WHERE order_id=?", (order_id,)).fetchall()]
 
-        Also removes the order's scan_results rows (profile URLs are
-        target-derived data) and clears report_path — the caller is
-        responsible for deleting the PDF file itself before calling this.
-        """
-        cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
-        self.conn.execute(
-            "DELETE FROM scan_results WHERE order_id IN ("
-            " SELECT id FROM orders WHERE completed_at IS NOT NULL"
-            "  AND completed_at<? AND target_value!='[purged]')", (cutoff,))
-        cur = self.conn.execute(
-            "UPDATE orders SET target_value='[purged]', report_path=NULL"
-            " WHERE completed_at IS NOT NULL"
-            " AND completed_at<? AND target_value!='[purged]'", (cutoff,))
-        self.conn.commit()
-        return cur.rowcount
+    def delete_investigation(self, order_id: int):
+        self.conn.execute("BEGIN IMMEDIATE")
+        try:
+            self.conn.execute(
+                "DELETE FROM reviews WHERE check_id IN (SELECT id FROM site_checks WHERE order_id=?)",
+                (order_id,))
+            for table in ("site_checks", "scan_runs", "scan_results", "case_sessions",
+                          "access_grants", "report_versions", "audit_events"):
+                self.conn.execute(f"DELETE FROM {table} WHERE order_id=?", (order_id,))
+            self.conn.execute(
+                "UPDATE orders SET target_value='[purged]', report_path=NULL,"
+                " note='investigation content deleted; financial order record retained' WHERE id=?",
+                (order_id,))
+            self.conn.execute(
+                "INSERT INTO audit_events (order_id, action, actor, created_at)"
+                " VALUES (?,?,?,?)", (order_id, "investigation.deleted", "retention", now()))
+            self.conn.commit()
+        except Exception:
+            self.conn.rollback()
+            raise
+
+    def purge_old(self, days: int) -> int:
+        """Delete all investigation content while retaining separate financial fields."""
+        orders = self.orders_past_retention(days)
+        for order in orders:
+            self.delete_investigation(order["id"])
+        return len(orders)
 
     # --- waitlist ---
     def add_waitlist(self, email: str):

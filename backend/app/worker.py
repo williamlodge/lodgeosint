@@ -125,7 +125,9 @@ def process_one_order(db: DB, adapter=None, pdf_builder=None, notifier=None) -> 
             if notifier is None:
                 from .notify import send_delivery
                 notifier = send_delivery
-            notifier(dict(db.get_order_by_id(order["id"])), result["rows"])
+            delivery_order = dict(db.get_order_by_id(order["id"]))
+            delivery_order["access_url"] = result.get("access_url", "")
+            notifier(delivery_order, result["rows"])
         except Exception as exc:
             print(f"[worker] order {order['order_uuid']} delivery failed type={type(exc).__name__}")
     return True
@@ -178,10 +180,18 @@ def run_purge(db: DB):
     days = config.TARGET_RETENTION_DAYS
     removed = 0
     for order in db.orders_past_retention(days):
-        rp = order["report_path"]
-        if rp:
-            Path(rp).unlink(missing_ok=True)   # download now 410s ("expired")
-            removed += 1
+        artifacts = [Path(order["report_path"])] if order["report_path"] else []
+        artifacts.extend(config.REPORTS_DIR / f"report_{report_id}.pdf"
+                         for report_id in db.report_artifact_ids(order["id"]))
+        artifacts.extend(config.REPORTS_DIR / f"{prefix}_{order['order_uuid']}.eml"
+                         for prefix in ("delivery", "received"))
+        for artifact in artifacts:
+            try:
+                if artifact.resolve().parent == config.REPORTS_DIR.resolve():
+                    artifact.unlink(missing_ok=True)
+                    removed += 1
+            except OSError:
+                pass
     n = db.purge_old(days)
     print(f"[purge] {n} order target(s) purged (>{days}d), {removed} report file(s) deleted")
     return n
