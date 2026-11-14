@@ -222,7 +222,14 @@ class CasePDF(FPDF):
         for outcome, definition in self.report["methodology"]["outcome_definitions"].items():
             self._body(f"{outcome}: {definition}", 9, 5)
         self._label("Exact site-check list")
+        not_found = [check for check in self.report["checks"] if check["outcome"] == "not_found"]
+        if not_found:
+            self._body(f"Explicit not-found ({len(not_found)}): "
+                       + ", ".join(sorted((check["site"] for check in not_found), key=str.lower)), 8, 4)
+            self.ln(2)
         for check in self.report["checks"]:
+            if check["outcome"] == "not_found":
+                continue
             self._need(20)
             self.set_font("CaseSans", "B", 9)
             self.cell(45, 5, _text(check["site"]), new_x="RIGHT", new_y="TOP")
@@ -233,7 +240,11 @@ class CasePDF(FPDF):
     def evidence_index(self):
         self._section("06", "Evidence index")
         self._body("Hashes help detect changes to stored evidence. They do not independently prove authenticity or collection time.", 9, 5)
-        for check in self.report["checks"]:
+        listed = [check for check in self.report["checks"] if check["outcome"] != "not_found"]
+        omitted = len(self.report["checks"]) - len(listed)
+        if omitted:
+            self._body(f"Listed below: found and unresolved checks. The {omitted} explicit not-found checks keep their hashes in the JSON and CSV exports of this case file.", 9, 5)
+        for check in listed:
             self._need(28)
             self._label(f"{check['site']} / {check['id']}")
             self._body(f"Collected: {check['collected_at']} / review: {check['review_status']}", 8, 4)

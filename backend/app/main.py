@@ -95,6 +95,9 @@ def healthz():
 
 @app.post("/api/order")
 def create_order(body: OrderIn, request: Request):
+    # Sales pause switch: while this file exists, no new orders are taken.
+    if (config.DATA_DIR / "SALES_PAUSED").exists():
+        raise HTTPException(503, "Orders are paused right now. Please check back soon, or email support@lodgeosint.com.")
     if _limited(request.client.host if request.client else "unknown"):
         raise HTTPException(429, "rate limited — try again in a few minutes")
 
@@ -112,7 +115,7 @@ def create_order(body: OrderIn, request: Request):
     if not body.tos_accepted:
         raise HTTPException(422, "terms of service acknowledgment is required")
     # One $9 report (2026-11-13): username and email searches are both the basic tier.
-    # An email search runs the same 60-site scan on the part before the @.
+    # An email search runs the same Standard scan on the part before the @.
     body.tier = "basic"
 
     db = _db()

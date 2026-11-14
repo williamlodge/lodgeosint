@@ -64,7 +64,9 @@ def build_case_file(order, run, checks, report_id, version):
             "evidence_ids": [],
         })
     relationships = []
-    if len(found) <= 25:
+    # Every found profile shares the queried username, so pairs add nothing past a
+    # handful; with hundreds of sites they would fill pages (n*(n-1)/2 entries).
+    if len(found) <= 6:
         for left, right in itertools.combinations(found, 2):
             relationships.append({
                 "id": f"relationship-{left['id']}-{right['id']}",

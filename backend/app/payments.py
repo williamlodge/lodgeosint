@@ -44,8 +44,8 @@ def create_checkout_session(order_uuid: str, tier: str, email: str) -> str:
                 "unit_amount": int(round(price * 100)),
                 "product_data": {
                     "name": product,
-                    "description": "One-time username footprint report across 60 curated, "
-                                   "weekly health-checked sites. PDF delivery.",
+                    "description": "One-time username footprint report across 487 "
+                                   "benchmark-tested sites. PDF delivery.",
                 },
             },
             "quantity": 1,

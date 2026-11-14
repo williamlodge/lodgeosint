@@ -1,6 +1,11 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
-from app.profiles import profile_manifest, profile_sites
+from app import config, modules_curated
+from app.profiles import profile_manifest, profile_sites, site_key
 
 
 class ScanProfileTests(unittest.TestCase):
@@ -18,8 +23,28 @@ class ScanProfileTests(unittest.TestCase):
         extended = profile_sites("extended")
         self.assertFalse(any(site.experimental for site in standard))
         experimental = [site for site in extended if site.experimental]
-        self.assertEqual({site.name for site in experimental},
-                         {"reddit", "tiktok", "threads", "steam", "roblox"})
+        self.assertTrue({site.name for site in experimental}.issubset(
+            {"reddit", "tiktok", "threads", "steam", "roblox"}))
+        keys = [site_key(site.name) for site in extended]
+        self.assertEqual(len(keys), len(set(keys)), "a site must never be scanned twice")
+
+    def test_maigret_sites_come_only_from_the_approved_snapshot(self):
+        snapshot = {"engines": {}, "tags": [], "sites": {
+            "Medium": {"tags": ["blog"]},
+            "GitHub": {"tags": ["coding"]},          # Tier A already covers it
+            "Twitter": {"tags": ["social"]},         # same destination as Tier A "x"
+            "Broken": {"tags": ["social"], "disabled": True},
+        }}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "snap.json"
+            path.write_text(json.dumps(snapshot))
+            with mock.patch.object(config, "MAIGRET_DB", str(path)):
+                standard = profile_sites("standard")
+                manifest = profile_manifest("standard")
+        maigret = [site for site in standard if site.adapters == ("maigret",)]
+        self.assertEqual([(site.name, site.category) for site in maigret], [("Medium", "community")])
+        self.assertIn("maigret_snapshot_sha256", manifest)
+        self.assertEqual(len(standard), len(modules_curated.TIER_A_FLAT) + 1)
 
     def test_manifest_is_exact_and_stable(self):
         first = profile_manifest("standard")

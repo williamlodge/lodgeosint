@@ -4,9 +4,9 @@ import re
 from pathlib import Path
 
 from . import config
-from .adapters import UserScannerAdapter
+from .adapters import MaigretAdapter, UserScannerAdapter
 from .casefile import EMAIL_DERIVATION_LABEL, build_case_file
-from .profiles import profile_manifest, profile_sites
+from .profiles import maigret_snapshot_path, profile_manifest, profile_sites
 from .scanner import ScanBudget, ScanRunner
 
 HANDLE_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9._-]{1,39}$")
@@ -23,6 +23,18 @@ def _load_excluded():
         return set()
 
 
+def build_adapters(sites):
+    """One adapter per engine the selected sites name; Maigret loads the approved snapshot."""
+    engines = {name for site in sites for name in site.adapters}
+    adapters = {}
+    if "user-scanner" in engines:
+        adapters["user-scanner"] = UserScannerAdapter(
+            [site for site in sites if "user-scanner" in site.adapters], exclude=_load_excluded())
+    if "maigret" in engines:
+        adapters["maigret"] = MaigretAdapter(maigret_snapshot_path())
+    return adapters
+
+
 def process_order(db, order, adapter=None, pdf_builder=None):
     original_target = order["target_value"]
     target = original_target
@@ -37,7 +49,8 @@ def process_order(db, order, adapter=None, pdf_builder=None):
     profile = order["scan_profile"] or config.SCAN_PROFILE
     sites = profile_sites(profile)
     manifest = profile_manifest(profile)
-    adapter = adapter or UserScannerAdapter(sites, exclude=_load_excluded())
+    if adapter is None:
+        adapter = build_adapters(sites)
     run_id = db.create_scan_run(order, profile, manifest, query=target, query_type="username")
     adapter_map = adapter if isinstance(adapter, dict) else {
         name: adapter for name in {name for site in sites for name in site.adapters}
@@ -47,7 +60,7 @@ def process_order(db, order, adapter=None, pdf_builder=None):
     budget = ScanBudget(config.JOB_TIMEOUT, max(1, len(sites) * 2),
                         should_cancel=lambda: db.is_cancelled(order["order_uuid"]))
     checks = asyncio.run(runner.run(sites, target, budget))
-    missing = getattr(adapter, "missing", [])
+    missing = [name for item in adapter_map.values() for name in getattr(item, "missing", [])]
     if missing:
         by_site = {check["site"]: check for check in checks}
         for name in missing:
@@ -89,7 +102,8 @@ def process_order(db, order, adapter=None, pdf_builder=None):
         from .case_pdf import build_case_pdf
         build_case_pdf(report, output)
     else:
-        pdf_builder(dict(order), rows, output, scanner_version=adapter.version)
+        pdf_builder(dict(order), rows, output, scanner_version=", ".join(
+            sorted({f"{item.name} {item.version}" for item in adapter_map.values()})))
     db.finish_order(order["id"], str(output), ok=state != "failed", note=limitation, state=state)
     grant_id, access_token = db.create_access_grant(
         order["id"], version["id"], days=config.TARGET_RETENTION_DAYS)

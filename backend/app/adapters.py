@@ -68,11 +68,37 @@ class UserScannerAdapter:
         }
 
 
+def _quiet_logger():
+    """Maigret's warnings can carry the profile URL, which contains the searched
+    username; keep them out of service logs, which must not record targets."""
+    import logging
+    logger = logging.getLogger("lodgeosint.maigret")
+    if not logger.handlers:
+        logger.addHandler(logging.NullHandler())
+        logger.propagate = False
+    return logger
+
+
+def maigret_status(status):
+    """Map Maigret's check status onto the adapter vocabulary normalize_observation knows.
+
+    Claimed -> Found, Available -> Not Found. Unknown means the check itself failed and
+    Illegal means the site rejects the username format; neither says anything about an
+    account, so they stay unresolved instead of becoming negatives.
+    """
+    value = str(getattr(status, "value", status)).lower()
+    return {"claimed": "Found", "available": "Not Found",
+            "unknown": "error"}.get(value, "inconclusive")
+
+
 class MaigretAdapter:
     name = "maigret"
 
-    def __init__(self, database_path):
+    def __init__(self, database_path, per_site_timeout=None):
         from maigret.sites import MaigretDatabase
+        from . import config
+
+        self.per_site_timeout = per_site_timeout or config.PER_SITE_TIMEOUT
 
         self.database_path = Path(database_path).resolve()
         if not self.database_path.is_file():
@@ -93,25 +119,28 @@ class MaigretAdapter:
         results = await search(
             username=username,
             site_dict=selected,
-            logger=logging.getLogger("lodgeosint.maigret"),
-            timeout=max(1, int(timeout)),
+            logger=_quiet_logger(),
+            timeout=max(1, int(min(timeout, self.per_site_timeout))),
             is_parsing_enabled=True,
             max_connections=1,
             no_progressbar=True,
             retries=0,
         )
         result = next(iter(results.values()))
-        found = result["status"].is_found()
-        status = "Found" if found else str(result["status"])
+        check = result["status"]
+        found = check.is_found()
+        status = maigret_status(check.status)
         public_ids = result.get("ids_data") or {}
         enrichment = {
             key: str(public_ids[key])[:1000]
             for key in ("fullname", "bio", "website", "links")
             if key in public_ids
         }
+        error = getattr(check, "error", None)
+        reason = f"Maigret: {check.status}" + (f" ({error})" if error else "")
         return {
             "adapter_status": status,
-            "reason": str(result["status"])[:300],
+            "reason": reason[:300],
             "positive_profile": found,
             "requested_url": result.get("url_user") or "",
             "final_url": result.get("response_url") or result.get("url_user") or "",
