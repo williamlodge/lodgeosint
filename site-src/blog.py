@@ -25,6 +25,74 @@ def cta(service, title, text, sample=None):
 # ---------------------------------------------------------------------------------------------- posts ----
 POSTS = [
 dict(
+    slug="who-owns-an-llc",
+    title="Who owns an LLC? How to find the people behind a company",
+    seo_title="Who owns an LLC? How to find the owner of a company | LodgeOSINT",
+    description="How to find out who owns an LLC: state filings, the person who formed it, property and court records, licenses, SEC filings, and why some LLCs stay anonymous.",
+    keywords=["who owns an llc", "llc owner lookup", "find owner of llc", "how to find out who owns a company",
+              "how to find the owner of an llc", "anonymous llc"],
+    date="2026-12-15",
+    service="company-history",
+    lede="State business searches often show a registered agent and nothing else. The people behind an LLC usually do appear somewhere in the public record, just not where most people look first.",
+    faq=[
+        ("Is there a free LLC owner lookup?",
+         "There’s no single database of LLC owners. The free sources are the state business registry and its filed documents, county property records, court records, license lookups and SEC filings. Paid “LLC owner lookup” sites mostly combine those same records, and they’re sometimes out of date."),
+        ("Can an LLC be completely anonymous?",
+         "In its public filings, often yes. States such as Delaware, Wyoming and New Mexico generally don’t require members’ names in public records, and a filing service can act as organizer and registered agent. But an LLC that owns property, signs contracts, gets sued or holds licenses tends to leave a trail."),
+        ("Is the registered agent the owner?",
+         "Not necessarily. A registered agent is whoever accepts legal papers for the company. It’s often a commercial agent service or a lawyer. Sometimes it is the owner, but you need another record to confirm that."),
+    ],
+    body=lambda: f"""
+<p>“Who owns this LLC?” comes up when a company is behind a lease, a lawsuit, a property next door, a contractor dispute or a website. The answer is rarely in one record. It’s usually a chain: an LLC, a filing signed by a person, a deed signed by a manager, a lawsuit naming a member. Here is where I look, in order.</p>
+
+<h2>1. Read the filed documents, not just the search result</h2>
+<p>The business search page is a summary. Open the filing history and read the documents themselves: the articles of organization, annual or periodic reports, amendments and any statement of change.</p>
+<ul>
+  <li><strong>Who formed it.</strong> Colorado’s articles must give the true name and mailing address of each person forming the LLC. That person may be the owner, or a lawyer or filing service, and doesn’t have to stay a member. Either way, it’s a lead. Search in the <a href="https://www.sos.state.co.us/biz/BusinessEntityCriteriaExt.do" rel="noopener">Colorado Secretary of State business database</a>.</li>
+  <li><strong>Who signs later filings.</strong> Periodic reports and amendments are often filed by a member or manager, and that name may appear on the document.</li>
+  <li><strong>Managers and members.</strong> Some states require managers or managing members in their annual reports. Nevada is the best-known example.</li>
+  <li><strong>The registered agent.</strong> If it’s a person rather than an agent service, it may be the owner, but treat that as a lead, not an answer.</li>
+</ul>
+<p>Some states make anonymity easy. Delaware, Wyoming and New Mexico generally don’t require members’ names in public filings. An LLC formed there to do business in Colorado will still register here as a foreign entity, so check both states.</p>
+
+<h2>2. Follow the chain of companies</h2>
+<p>An LLC is often owned by another LLC. If the filing names a company as manager or organizer, look that company up too, in its own state. Write the chain down as you go: <em>Example Rentals LLC (CO), managed by Example Holdings LLC (WY), registered agent: a commercial agent.</em> The chain itself is a finding, even when it ends in an anonymous state.</p>
+
+<h2>3. Check property records</h2>
+<p>When an LLC buys, sells or borrows against real estate, a person has to sign. Search the county assessor and the clerk and recorder for the LLC’s name:</p>
+<ul>
+  <li>deeds and deeds of trust are signed by a manager or member, with a printed name and title;</li>
+  <li>in Colorado, entities often record a <em>statement of authority</em> naming who can sign for them;</li>
+  <li>the tax-bill mailing address can point to an owner’s home or office.</li>
+</ul>
+
+<h2>4. Search court records</h2>
+<p>Lawsuits are where anonymity tends to break down. Search the state courts and, for federal cases and bankruptcies, PACER. Look for cases where the LLC is a party, filings verified by a member, and judgments that name individuals as well. Even an old small-claims case can show who appeared for the company.</p>
+
+<h2>5. Check licenses and permits</h2>
+<p>Many licenses list the people behind a business. Look at contractor and trade licenses (the qualifying person), liquor licenses (owners and officers), professional licenses and local business licenses. In Colorado, state-licensed trades are in the <a href="https://apps2.colorado.gov/dora/licensing/lookup/licenselookup.aspx" rel="noopener">DORA license lookup</a>.</p>
+
+<h2>6. Check federal filings</h2>
+<ul>
+  <li><strong>SEC filings.</strong> If the company raised money from investors, it may have filed a Form D, which lists executive officers, directors and promoters. Search <a href="https://www.sec.gov/edgar/search/" rel="noopener">SEC EDGAR</a>.</li>
+  <li><strong>Nonprofits.</strong> Tax-exempt organizations file a Form 990 listing officers and directors. <a href="https://projects.propublica.org/nonprofits/" rel="noopener">ProPublica’s Nonprofit Explorer</a> makes them searchable.</li>
+  <li><strong>Not available:</strong> beneficial-ownership reports. US companies are no longer required to report their owners to FinCEN, and those reports were never public.</li>
+</ul>
+
+<h2>7. Look at what the company says about itself</h2>
+<p>Owners often name themselves: on the company website, in press releases, in interviews, on LinkedIn, and in trade-association member lists. Look at older versions of the company website in the <a href="https://web.archive.org/" rel="noopener">Wayback Machine</a> too. Early “About us” pages are often more personal. (<a href="/blog/who-owns-this-website/">How to trace who runs a website</a>.)</p>
+
+{cta("company-history", "Need the ownership trail documented?",
+     "I trace an entity’s filing history across states, its name changes, transfers and the people who appear in public records, and deliver a dated chronology. Each link is labeled documented, supported inference or unresolved.",
+     ("/services.html#businesses-vendors", "See business & vendor checks"))}
+
+<h2>What you can and can’t conclude</h2>
+<p>Be precise about what each record shows. A deed signed by “Jane Doe, Manager” documents that Jane Doe signed as manager on that date. It doesn’t prove she owns the LLC, because managers can be hired. Someone who formed an LLC in 2019 may have sold out by 2022. Write each finding with its source and date, and keep “owner” for records that actually say so.</p>
+<p>If public records run out, the remaining answer usually sits in the company’s operating agreement or bank records. Those are private, and in a dispute your attorney can tell you whether there’s a way to get them.</p>
+<p>A note on purpose: this guide is for understanding a business you’re dealing with. It isn’t for locating or targeting a private person, and LodgeOSINT doesn’t take on that kind of work.</p>
+"""),
+
+dict(
     slug="vendor-due-diligence-checklist",
     title="Vendor due diligence checklist for small businesses",
     seo_title="Vendor due diligence checklist for small businesses | LodgeOSINT",
@@ -64,7 +132,7 @@ dict(
   <li>Look the legal name up in the <strong>secretary of state</strong> registry where the vendor is formed. Check status, formation date, trade names and recent changes. In Colorado, use the <a href="https://www.sos.state.co.us/biz/BusinessEntityCriteriaExt.do" rel="noopener">Secretary of State business database</a>.</li>
   <li>Confirm the name on the W-9, the contract and the bank account all match.</li>
 </ul>
-<p>Don’t expect a public list of owners. US companies are not required to report their beneficial owners to FinCEN, and state filings often name only an agent. (<a href="/blog/who-owns-this-website/">What public records can show about who runs a business</a>.)</p>
+<p>Don’t expect a public list of owners. US companies are not required to report their beneficial owners to FinCEN, and state filings often name only an agent. (<a href="/blog/who-owns-an-llc/">How to find the people behind an LLC</a>.)</p>
 
 <h3 class="q">2. Sanctions and exclusions</h3>
 <ul>
@@ -265,7 +333,7 @@ dict(
 
 <h2>4. Search official business records</h2>
 <p>If the site names a business, look it up with the secretary of state where it claims to be based. In Colorado that is the <a href="https://www.sos.state.co.us/biz/BusinessEntityCriteriaExt.do" rel="noopener">Secretary of State business database</a>. Filings show the entity’s status, formation date, registered agent, and sometimes trade names and the person who filed the documents.</p>
-<p>Keep two limits in mind. A registered agent is a service address, not necessarily the owner. And some states let LLCs form without naming their members in public filings.</p>
+<p>Keep two limits in mind. A registered agent is a service address, not necessarily the owner. And some states let LLCs form without naming their members in public filings. (<a href="/blog/who-owns-an-llc/">How to find the people behind an LLC</a>.)</p>
 
 <h2>5. Compare technical fingerprints, carefully</h2>
 <p>Websites run by the same operator often share technical details:</p>

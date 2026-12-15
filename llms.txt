@@ -11,6 +11,7 @@
 - [Privacy & Trust](https://lodgeosint.com/privacy.html)
 
 ## Guides
+- [Who owns an LLC? How to find the people behind a company](https://lodgeosint.com/blog/who-owns-an-llc/): How to find out who owns an LLC: state filings, the person who formed it, property and court records, licenses, SEC filings, and why some LLCs stay anonymous.
 - [Vendor due diligence checklist for small businesses](https://lodgeosint.com/blog/vendor-due-diligence-checklist/): A practical vendor due diligence checklist: identity, tax ID, sanctions, licenses, insurance, payment controls, data access and reputation, scaled to the risk.
 - [Is this company legit? How to check a business before you pay a deposit](https://lodgeosint.com/blog/is-this-company-legit/): How to check if a company is legit before you pay: who you are paying, state business filings, licenses, insurance, complaints and payment-change scams.
 - [How to find out who owns a website, even when WHOIS is private](https://lodgeosint.com/blog/who-owns-this-website/): Find out who owns a website: what the site discloses, WHOIS and RDAP, domain history, business records and technical clues, and what each can prove.
