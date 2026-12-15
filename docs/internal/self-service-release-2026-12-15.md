@@ -1,5 +1,16 @@
 # First paid self-service release: staging record (2026-12-15)
 
+**LIVE on lodgeosint.com since 2026-12-15 (evening).** Domain Record Report at $5 with live Stripe Checkout;
+three-question menu on the homepage and services page; Chat & help on every page; Compass box on
+osintcompass.com/questions/is-this-website-legit/. Stripe webhook `we_1Un4cwI4LPBKWKtN0Md4sywb`
+→ https://api.lodgeosint.com/api/domain/stripe-webhook (checkout.session.completed, checkout.session.expired,
+payment_intent.payment_failed); its secret is only in the production engine `.env`. Worker:
+`lodgeosint-domain-worker.timer` (every 2 min). Backups: path in /root/backups/.last-live-release.
+Live checks: order → Stripe Checkout "$5.00" → cancel back ("Nothing was charged"); a session expired through
+Stripe produced a real signed event that verified and was recorded; a Chat & help message reached hello@.
+Not done: no real paid order. Known issue: outbound mail to Gmail is delayed (IPv4 connections to Gmail's
+mail servers time out; Exim has IPv6 off), which delays the hello@ → Gmail forward and customer emails to Gmail.
+
 Internal. Not published (docs/ is not deployed). Prices and claims here are drafts unless marked live.
 
 ## What is on staging
