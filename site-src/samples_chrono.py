@@ -82,7 +82,7 @@ def _page():
 </article>
 <div class="callout no-print" style="max-width:880px;margin:28px auto 0">
   <h3>Need your own file put in order?</h3>
-  <div class="ctas"><a class="btn btn-solid" href="/request.html?service=claim-chronology">Ask about a chronology</a><button class="btn btn-ghost" type="button" onclick="window.print()">Print this sample</button></div>
+  <div class="ctas"><a class="btn btn-solid" href="/request.html?service=claim-chronology">Get a private quote</a><button class="btn btn-ghost" type="button" onclick="window.print()">Print this sample</button></div>
 </div>
 </div>
 """

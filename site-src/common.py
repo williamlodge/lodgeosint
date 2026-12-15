@@ -3,7 +3,7 @@ from html import escape
 
 SITE = "https://lodgeosint.com"
 UPDATED = "2026-12-15"
-ASSET_V = "2026-12-15f"   # bump when lodge.css / lodge.js change
+ASSET_V = "2026-12-15g"   # bump when lodge.css / lodge.js change
 CONTACT = "hello@lodgeosint.com"
 NINE_DOLLAR_OPEN = True   # 2026-12-15: $5 report reopened (William). Set False and create backend/data/SALES_PAUSED to pause.
 NINE_SUB = "Automated, $5 PDF" if NINE_DOLLAR_OPEN else "Coming soon"

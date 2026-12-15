@@ -14,7 +14,7 @@ from pathlib import Path
 
 from common import CONTACT, COMPASS, LINKEDIN, NINE_DOLLAR_OPEN, SITE, UPDATED, footer, head, nav
 import blog
-from services import BY_ID, CATEGORIES, LEGACY, ROWS
+from services import BY_ID, CATEGORIES, LEGACY, ROWS, TIERS
 import samples
 import samples_two
 import samples_chrono
@@ -64,6 +64,8 @@ CAREER = [
      "I also build and run my own websites and servers."),
 ]
 
+QUOTE_NOTE = "Send your question for free. You’ll receive a written quote first and a private link to pay by card after you approve."
+
 PRIVATE_NOTE = """<div class="callout" style="margin:0 0 18px;padding:16px 18px">
       <h3 style="margin-bottom:6px">Your inquiry stays private</h3>
       <p style="font-size:15.5px;color:var(--ink-3)">We keep inquiries and reports private. We don’t sell your information or ask for Google reviews. <a href="/privacy.html">Privacy &amp; Trust</a></p>
@@ -101,7 +103,7 @@ def intake_form(form_id="inq"):
   <div class="field">
     <label for="{form_id}-question">Your research question</label>
     <textarea id="{form_id}-question" name="question" required maxlength="4000" aria-describedby="{form_id}-question-hint {form_id}-question-err" placeholder="Example: My order was placed on April 2. Did the returns page say 60 days back then?"></textarea>
-    <span class="hint" id="{form_id}-question-hint">A few sentences is plenty. Please save sensitive files, confidential evidence and passwords for a delivery channel we agree on later.</span>
+    <span class="hint" id="{form_id}-question-hint">A few sentences is plenty, and you can describe several related needs in one request. Please save sensitive files, confidential evidence and passwords for a delivery channel we agree on later.</span>
     <span class="err" id="{form_id}-question-err"></span>
   </div>
   <div class="field">
@@ -127,7 +129,8 @@ def intake_form(form_id="inq"):
   <div class="submit-row">
     {PRIVATE_NOTE}
     <p class="expect"><strong>What happens next:</strong> William reads your question, checks whether it can be answered, and replies by email with a proposed scope, price and turnaround estimate. Sending this costs nothing and commits you to nothing.</p>
-    <button class="btn btn-solid" type="submit">Send research request</button>
+    <button class="btn btn-solid" type="submit">Get a private quote</button>
+    <p class="quote-note">{QUOTE_NOTE}</p>
     <span class="err" id="{form_id}-form-err"></span>
   </div>
   <noscript><p class="callout">This form needs JavaScript. You can email your question to <a href="mailto:{CONTACT}">{CONTACT}</a> instead.</p></noscript>
@@ -145,7 +148,7 @@ def nine_card():
     if NINE_DOLLAR_OPEN:
         return """<div class="price-strip"><div><span class="pn">Automated · Username Report · $5</span>
         <p>One username checked across 60 curated sites and emailed as a dated PDF. Software only, no human review. Pay once at checkout.</p></div>
-        <a class="btn" href="/username-report.html">See the $5 report</a></div>"""
+        <div class="strip-acts"><a class="btn btn-lime" href="/order.html">Buy report · $5</a><a class="strip-link" href="/username-report.html">What’s in it</a></div></div>"""
     return """<div class="price-strip"><div><span class="pn">Automated · Username Report · $5 · coming soon</span>
         <p>One username checked across 60 curated sites, delivered as a dated PDF, without a person reviewing it. Not open for orders yet.</p></div>
         <a class="btn" href="/username-report.html">What it will include</a></div>"""
@@ -240,23 +243,23 @@ def home():
         <div class="pn">Focused Research Check</div>
         <div class="pv"><small>from</small> $95</div>
         <p>One narrow question, such as “What did this warranty page say when I bought the product?” A concise written answer with dated sources and any gaps.</p>
-        <a class="btn btn-lime" href="/request.html">Ask for a quote</a>
+        <a class="btn btn-lime" href="/request.html">Get a private quote</a>
       </div>
       <div class="price-card">
         <div class="pn">Documented Assessment</div>
         <div class="pv"><small>from</small> $295</div>
         <p>One defined issue that needs several sources compared, such as “What connects these two websites?” A written report with a chronology, exhibits, findings and what remains uncertain. <a href="/samples/two-websites.html" style="color:inherit">See a fictional example</a>.</p>
-        <a class="btn" href="/request.html">Request an assessment</a>
+        <a class="btn" href="/request.html?service=two-websites">Get a private quote</a>
       </div>
       <div class="price-card">
         <div class="pn">Extended Research Project</div>
         <div class="pv">Custom <small>fixed quote</small></div>
         <p>A larger record set, several entities, or follow-up research with counsel. We agree on the questions, deliverables, fee and turnaround before work begins.</p>
-        <a class="btn" href="/request.html?service=other">Describe the project</a>
+        <a class="btn" href="/request.html?service=other">Get a private quote</a>
       </div>
     </div>
     {nine_card()}
-    <p class="price-note">Custom work is paid by a Stripe invoice after you approve the scope. I never ask for card details on this site.</p>
+    <p class="price-note">{QUOTE_NOTE} William confirms one fixed fee for the whole engagement before billing, and research starts once payment is confirmed. Card details are never entered on this site.</p>
   </div>
 </section>
 
@@ -298,12 +301,16 @@ def services_page():
             extra = ""
             if r.get("sample"):
                 extra += f' · <a href="{r["sample"]}">See a fictional demonstration</a>'
+            tier_name, tier_price = TIERS[r["tier"]]
+            buy = ""
             if r.get("extra"):
-                extra += f' · <a href="{r["extra"][0]}">{r["extra"][1]}</a>'
+                buy = f'<a class="btn" href="{r["extra"][0]}">{escape(r["extra"][1])}</a>'
             rows.append(f"""<li class="svc-row" id="{r['id']}">
       <p class="ask" style="margin-bottom:8px">“{escape(r['ask'])}”</p>
       <p><strong>What you get:</strong> {escape(r['deliver'])}</p>
-      <p class="acts" style="margin-top:12px"><a class="btn btn-solid" href="/request.html?service={r['id']}">Ask this question</a></p>
+      <p class="tier"><span class="tier-p">{escape(tier_price)}</span> {escape(tier_name)}</p>
+      <div class="acts" style="margin-top:12px"><a class="btn btn-solid" href="/request.html?service={r['id']}">Get a private quote</a>
+        <p class="quote-note">{escape(QUOTE_NOTE)}</p>{buy}</div>
       <p class="meta" style="margin-top:8px">{escape(r['name'])}{extra}</p>
     </li>""")
         trail = ""
@@ -517,8 +524,8 @@ def username_report():
     s = s.replace("Vetting a seller, a date, a hire, an applicant — fine.",
                   "Checking a seller, a business or your own handle — fine. Screening people for jobs, housing or credit — not offered.")
     if NINE_DOLLAR_OPEN:
-        s = s.replace('<a class="btn btn-solid" href="#request">Request a Report</a>', '<a class="btn btn-solid" href="/order.html">Order the $5 report</a>')
-        s = s.replace('<a class="btn btn-solid" href="#request">Request — $5</a>', '<a class="btn btn-solid" href="/order.html">Order — $5</a>')
+        s = s.replace('<a class="btn btn-solid" href="#request">Request a Report</a>', '<a class="btn btn-solid" href="/order.html">Buy report · $5</a>')
+        s = s.replace('<a class="btn btn-solid" href="#request">Request — $5</a>', '<a class="btn btn-solid" href="/order.html">Buy report · $5</a>')
         s = s.replace('<div class="eyebrow">Case File №001 — Digital Footprint Reports</div>', '<div class="eyebrow">$5 Username Report — automated, fixed price</div>')
     else:
         s = s.replace('<div class="eyebrow">Case File №001 — Digital Footprint Reports</div>',

@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/lodge.css?v=2026-12-15f">
+<link rel="stylesheet" href="/assets/lodge.css?v=2026-12-15g">
 <script>document.documentElement.classList.add('js')</script>
 <script>
 /* Old homepage fragments belonged to the $5 Username Report, which moved to /username-report.html. */
@@ -153,25 +153,25 @@ if(old[h]){location.replace('/username-report.html#'+h);}})();
         <div class="pn">Focused Research Check</div>
         <div class="pv"><small>from</small> $95</div>
         <p>One narrow question, such as “What did this warranty page say when I bought the product?” A concise written answer with dated sources and any gaps.</p>
-        <a class="btn btn-lime" href="/request.html">Ask for a quote</a>
+        <a class="btn btn-lime" href="/request.html">Get a private quote</a>
       </div>
       <div class="price-card">
         <div class="pn">Documented Assessment</div>
         <div class="pv"><small>from</small> $295</div>
         <p>One defined issue that needs several sources compared, such as “What connects these two websites?” A written report with a chronology, exhibits, findings and what remains uncertain. <a href="/samples/two-websites.html" style="color:inherit">See a fictional example</a>.</p>
-        <a class="btn" href="/request.html">Request an assessment</a>
+        <a class="btn" href="/request.html?service=two-websites">Get a private quote</a>
       </div>
       <div class="price-card">
         <div class="pn">Extended Research Project</div>
         <div class="pv">Custom <small>fixed quote</small></div>
         <p>A larger record set, several entities, or follow-up research with counsel. We agree on the questions, deliverables, fee and turnaround before work begins.</p>
-        <a class="btn" href="/request.html?service=other">Describe the project</a>
+        <a class="btn" href="/request.html?service=other">Get a private quote</a>
       </div>
     </div>
     <div class="price-strip"><div><span class="pn">Automated · Username Report · $5</span>
         <p>One username checked across 60 curated sites and emailed as a dated PDF. Software only, no human review. Pay once at checkout.</p></div>
-        <a class="btn" href="/username-report.html">See the $5 report</a></div>
-    <p class="price-note">Custom work is paid by a Stripe invoice after you approve the scope. I never ask for card details on this site.</p>
+        <div class="strip-acts"><a class="btn btn-lime" href="/order.html">Buy report · $5</a><a class="strip-link" href="/username-report.html">What’s in it</a></div></div>
+    <p class="price-note">Send your question for free. You’ll receive a written quote first and a private link to pay by card after you approve. William confirms one fixed fee for the whole engagement before billing, and research starts once payment is confirmed. Card details are never entered on this site.</p>
   </div>
 </section>
 
@@ -190,7 +190,7 @@ if(old[h]){location.replace('/username-report.html#'+h);}})();
   <div class="field">
     <label for="home-question">Your research question</label>
     <textarea id="home-question" name="question" required maxlength="4000" aria-describedby="home-question-hint home-question-err" placeholder="Example: My order was placed on April 2. Did the returns page say 60 days back then?"></textarea>
-    <span class="hint" id="home-question-hint">A few sentences is plenty. Please save sensitive files, confidential evidence and passwords for a delivery channel we agree on later.</span>
+    <span class="hint" id="home-question-hint">A few sentences is plenty, and you can describe several related needs in one request. Please save sensitive files, confidential evidence and passwords for a delivery channel we agree on later.</span>
     <span class="err" id="home-question-err"></span>
   </div>
   <div class="field">
@@ -219,7 +219,8 @@ if(old[h]){location.replace('/username-report.html#'+h);}})();
       <p style="font-size:15.5px;color:var(--ink-3)">We keep inquiries and reports private. We don’t sell your information or ask for Google reviews. <a href="/privacy.html">Privacy &amp; Trust</a></p>
     </div>
     <p class="expect"><strong>What happens next:</strong> William reads your question, checks whether it can be answered, and replies by email with a proposed scope, price and turnaround estimate. Sending this costs nothing and commits you to nothing.</p>
-    <button class="btn btn-solid" type="submit">Send research request</button>
+    <button class="btn btn-solid" type="submit">Get a private quote</button>
+    <p class="quote-note">Send your question for free. You’ll receive a written quote first and a private link to pay by card after you approve.</p>
     <span class="err" id="home-form-err"></span>
   </div>
   <noscript><p class="callout">This form needs JavaScript. You can email your question to <a href="mailto:hello@lodgeosint.com">hello@lodgeosint.com</a> instead.</p></noscript>
@@ -274,6 +275,6 @@ if(old[h]){location.replace('/username-report.html#'+h);}})();
     </div>
   </div>
 </footer>
-<script src="/assets/lodge.js?v=2026-12-15f" defer></script>
+<script src="/assets/lodge.js?v=2026-12-15g" defer></script>
 </body>
 </html>

@@ -133,7 +133,7 @@
           fail(d && d.message ? d.message : 'The server could not accept it right now (error ' + res.code + ').');
         })
         .catch(function () { fail('The connection failed or timed out before the server confirmed it.'); })
-        .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Send research request'; });
+        .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Get a private quote'; });
     });
   });
 })();

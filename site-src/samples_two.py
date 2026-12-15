@@ -201,7 +201,7 @@ def _report():
 <div class="callout no-print" style="max-width:880px;margin:28px auto 0">
   <h3>Wondering who is behind a website?</h3>
   <p style="margin-bottom:16px">Send the sites and your question. I’ll say what public sources can and can’t show, and quote the work before you pay.</p>
-  <div class="ctas"><a class="btn btn-solid" href="/request.html?service=storefront-connections">Ask about this kind of work</a><button class="btn btn-ghost" type="button" onclick="window.print()">Print this sample</button></div>
+  <div class="ctas"><a class="btn btn-solid" href="/request.html?service=two-websites">Get a private quote</a><button class="btn btn-ghost" type="button" onclick="window.print()">Print this sample</button></div>
 </div>
 </div>
 """

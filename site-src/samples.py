@@ -143,7 +143,7 @@ def _report():
 <div class="callout no-print" style="max-width:880px;margin:28px auto 0">
   <h3>Have a page that changed?</h3>
   <p style="margin-bottom:16px">Send the link and the date that matters to you. I’ll tell you what the archives can show and what it would cost before any work starts.</p>
-  <div class="ctas"><a class="btn btn-solid" href="/request.html?service=website-history">Ask about website history</a><button class="btn btn-ghost" type="button" onclick="window.print()">Print this sample</button></div>
+  <div class="ctas"><a class="btn btn-solid" href="/request.html?service=website-history">Get a private quote</a><button class="btn btn-ghost" type="button" onclick="window.print()">Print this sample</button></div>
 </div>
 </div>
 """

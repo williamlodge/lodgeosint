@@ -56,7 +56,7 @@ CATEGORIES = [
         dict(id="footprint-review", name="Where my own handle or brand appears",
              ask="Where is my own handle or brand visible online?",
              deliver="The existing $5 automated footprint report, or a scoped manual review explaining ambiguous matches.",
-             extra=("/username-report.html", "$5 Username Report")),
+             extra=("/order.html", "Buy report · $5")),
         dict(id="directory-removal", name="Removing my details from directories",
              ask="My personal details are appearing in directories. How do I request removal?",
              deliver="A private inventory of located listings, official opt-out links and a tracking sheet for you."),
@@ -127,5 +127,29 @@ OTHER = dict(id="other", name="Something else", ask="", deliver="")
 # ids published before 2026-12-15 v2 -> current row (old links keep working)
 LEGACY = {"records-timeline": "records-request", "legal-media-support": "reproducible-finding"}
 
+# Starting price shown beside each service (brief, 2026-12-15). William confirms one fixed fee per
+# engagement before billing; these only say where a typical job starts. Edit freely.
+TIERS = {
+    "check": ("Focused Research Check", "From $95"),
+    "assess": ("Documented Assessment", "From $295"),
+    "free": ("Feasibility reply", "Free"),
+}
+ROW_TIER = {
+    "two-websites": "assess", "website-history": "check", "removed-page": "check", "first-appearance": "assess",
+    "capture-today": "check",
+    "vendor-verification": "check", "company-history": "check", "contact-verification": "check",
+    "storefront-connections": "assess", "offer-verification": "check",
+    "image-provenance": "check", "brand-impersonation": "assess", "impersonating-account": "check",
+    "screenshot-check": "check", "footprint-review": "check", "directory-removal": "check",
+    "backlink-review": "check", "site-migration": "assess", "domain-redirect": "check", "listing-audit": "check",
+    "placement-check": "assess",
+    "claim-chronology": "assess", "inventory-reconcile": "assess", "billing-sequence": "assess",
+    "records-request": "check", "records-response": "assess", "account-export": "check",
+    "attorney-chronology": "assess", "reproducible-finding": "assess", "statement-comparison": "assess",
+    "missing-records": "assess", "counsel-records-review": "assess", "feasibility": "free",
+}
+for _c in CATEGORIES:
+    for _r in _c["rows"]:
+        _r["tier"] = ROW_TIER[_r["id"]]          # KeyError = a new row needs a tier
 ROWS = [r | {"cat": c["id"], "cat_name": c["name"]} for c in CATEGORIES for r in c["rows"]]
 BY_ID = {r["id"]: r for r in ROWS}

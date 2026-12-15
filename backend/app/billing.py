@@ -96,6 +96,12 @@ def _conn():
     if "stripe_customer_id" not in cols:
         c.execute("ALTER TABLE inquiries ADD COLUMN stripe_customer_id TEXT")
         c.commit()
+    # Brief (2026-12-15): record the client's approval of scope and price before any invoice.
+    bcols = [r[1] for r in c.execute("PRAGMA table_info(billing)")]
+    for col in ("approved_at", "approval_note"):
+        if col not in bcols:
+            c.execute(f"ALTER TABLE billing ADD COLUMN {col} TEXT")
+            c.commit()
     return c
 
 
@@ -274,6 +280,8 @@ def run_send(bid, api=None):
             b = _row(c, bid)
             if b["sent_at"]:
                 return b, "already_sent"
+            if not b["approved_at"]:
+                raise BillingConfigError("Record the client's approval of the scope and price before sending an invoice.")
             cfg_mode = api.cfg["mode"]
             if b["mode"] != cfg_mode:
                 raise BillingConfigError(f"This invoice was prepared in {b['mode']} mode but the server is in {cfg_mode} mode.")
@@ -366,7 +374,7 @@ def billing_state(b):
         return "none"
     s = b["stripe_status"]
     if s == "paid":
-        return "paid"
+        return "paid · ready to start"
     if s in ("void", "uncollectible"):
         return s
     if b["sent_at"] and s == "open":
@@ -561,6 +569,9 @@ def ops_inquiry(ref: str, request: Request):
 <div class="field"><label for="sc">Approved scope summary <span class="opt">(private, not on the invoice)</span></label><textarea id="sc" name="scope" style="min-height:90px">{_e(pre.get('scope'))}</textarea></div>
 <div class="field"><label for="ds">Invoice line description <span class="opt">(client sees this; keep case details out)</span></label><input id="ds" name="description" required maxlength="200" value="{_e(desc)}"></div>
 <div class="field"><label for="am">Agreed amount (USD)</label><input id="am" name="amount" inputmode="decimal" required value="{amount}" placeholder="295.00"></div>
+<fieldset class="card" style="margin:14px 0"><legend>Client approval</legend>
+<label style="display:block;padding:4px 0"><input type="checkbox" name="approved" value="yes" required{' checked' if pre.get('approved_at') else ''}> The client approved this scope and price in writing</label>
+<div class="field" style="margin-top:8px"><label for="ap">How they approved <span class="opt">(private)</span></label><input id="ap" name="approval_note" maxlength="300" value="{_e(pre.get('approval_note'))}" placeholder="Email reply, Dec 16"></div></fieldset>
 <div class="field"><label for="du">Due date</label><input id="du" name="due" type="date" required value="{_e(due)}"><span class="hint">Default: 5 business days (America/Denver, skipping weekends and federal holidays).</span></div>
 <button class="btn btn-solid" type="submit">Review invoice</button></form>"""
     return _page(ref, body)
@@ -571,6 +582,7 @@ async def ops_review(ref: str, request: Request):
     f = await _form(request)
     sess = _require(request, f.get("t", ""))
     email, name, scope = f.get("email", ""), f.get("name", ""), f.get("scope", "")
+    approved, approval_note = f.get("approved", "") == "yes", f.get("approval_note", "").strip()[:300]
     description, amount, due = f.get("description", ""), f.get("amount", ""), f.get("due", "")
     try:
         rev = int(f.get("rev", "1"))
@@ -578,6 +590,8 @@ async def ops_review(ref: str, request: Request):
         rev = 1
     if not inquiries_email_ok(email) or not description.strip():
         return _page("Fix", '<div class="warn">Recipient email and line description are required.</div>', 422)
+    if not approved:
+        return _page("Fix", '<div class="warn">Record the client’s approval first. Send the written quote, wait for the client to accept the scope and price, then tick the approval box.</div>', 422)
     try:
         cents = int(round(float(amount.replace("$", "").replace(",", "")) * 100))
         due_d = date.fromisoformat(due)
@@ -596,7 +610,8 @@ async def ops_review(ref: str, request: Request):
         if ex and ex["invoice_id"]:
             return RedirectResponse(f"/ops/b/{ex['id']}", status_code=303, headers=HEADERS)
         vals = dict(recipient_email=email.strip(), recipient_name=name.strip(), scope=scope.strip()[:2000],
-                    description=description.strip()[:200], amount_cents=cents, due_date=due_d.isoformat(), mode=mode)
+                    description=description.strip()[:200], amount_cents=cents, due_date=due_d.isoformat(), mode=mode,
+                    approved_at=(ex["approved_at"] if ex and ex["approved_at"] else _now()), approval_note=approval_note)
         if ex:
             _upd(c, ex["id"], **vals)
             bid = ex["id"]
@@ -631,7 +646,8 @@ async def ops_review(ref: str, request: Request):
 <tr><th>Line item</th><td>{_e(description)}</td></tr>
 <tr><th>Amount</th><td><strong>{_money(cents)} USD</strong></td></tr>
 <tr><th>Due</th><td>{due_d.strftime('%A %B %-d, %Y')} (end of day, Denver)</td></tr>
-<tr><th>Payment</th><td>Card, on Stripe’s hosted invoice page</td></tr></table>
+<tr><th>Payment</th><td>Card, on Stripe’s hosted invoice page</td></tr>
+<tr><th>Client approval</th><td>Recorded{(': ' + _e(approval_note)) if approval_note else ''}</td></tr></table>
 <form method="post" action="/ops/b/{bid}/send"><input type="hidden" name="t" value="{_csrf(sess)}">{cust_html}
 <p class="row" style="margin-top:16px"><button class="btn btn-solid" type="submit" onclick="this.disabled=true;this.textContent='Sending…';this.form.submit()">Send invoice</button>
 <a class="btn" href="/ops/i/{_e(ref)}">Back and edit</a></p></form>"""
@@ -684,7 +700,8 @@ def ops_billing(bid: int, request: Request):
     actions = ""
     if b["sent_at"]:
         reply = (f"Hi {_first_name(b['recipient_name'])}, I sent your Stripe invoice for {_money(b['amount_cents'])}. "
-                 f"You can also pay it by card here: {b['hosted_url']}. Thank you for your business. — William")
+                 f"You can also pay it by card here: {b['hosted_url']}. Research starts once Stripe confirms payment, and I’ll confirm "
+                 f"the delivery date then. Thank you for your business. — William")
         actions = f"""<div class="ok"><strong>Invoice sent by Stripe</strong> to {_e(b['recipient_email'])} at {_e(b['sent_at'][:16])} UTC.</div>
 <p class="row"><button class="btn btn-solid" type="button" data-copy="{_e(b['hosted_url'])}">Copy payment link</button></p>
 <div class="field" style="margin-top:16px"><label for="rp">Optional personal email (edit, then copy)</label><textarea id="rp" style="min-height:120px">{_e(reply)}</textarea>
@@ -697,6 +714,7 @@ def ops_billing(bid: int, request: Request):
     body = f"""<h1>{_money(b['amount_cents'])} · <span class="pill {st.split()[0]}">{_e(st)}</span></h1>
 <p><a href="/ops/i/{_e(b['inquiry_ref'])}">{_e(b['inquiry_ref'])}</a> · quote rev {b['quote_rev']} · {_e(b['mode'])} mode</p>{err}
 <table><tr><th>Billing status</th><td>{_e(st)}{' · paid ' + _e(b['paid_at'][:16]) + ' UTC' if b['paid_at'] else ''}</td></tr>
+<tr><th>Client approval</th><td>{_e((b['approved_at'] or '')[:16]) + ' UTC' if b['approved_at'] else 'not recorded'}{(' · ' + _e(b['approval_note'])) if b['approval_note'] else ''}</td></tr>
 <tr><th>Due</th><td>{_e(b['due_date'])}</td></tr><tr><th>Line item</th><td>{_e(b['description'])}</td></tr>
 <tr><th>Recipient</th><td>{_e(b['recipient_email'])}</td></tr><tr><th>Stripe</th><td class="mono" style="font-size:13px">{_e(b['customer_id'] or '—')}<br>{_e(b['invoice_id'] or '—')} {_e(b['invoice_number'] or '')}</td></tr></table>
 {actions}

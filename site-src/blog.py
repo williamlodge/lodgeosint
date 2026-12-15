@@ -18,7 +18,7 @@ def cta(service, title, text, sample=None):
     return f"""<aside class="callout lime post-cta">
   <h3>{escape(title)}</h3>
   <p>{text}</p>
-  <p class="ctas" style="margin-top:14px"><a class="btn btn-solid" href="/request.html?service={service}">Ask me to research it</a>{s}</p>
+  <p class="ctas" style="margin-top:14px"><a class="btn btn-solid" href="/request.html?service={service}">Get a private quote</a>{s}</p>
 </aside>"""
 
 

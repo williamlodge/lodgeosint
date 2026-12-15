@@ -116,12 +116,13 @@ def new_inquiry(email="client@example.com"):
     return ref
 
 
-def new_billing(ref, cents=29500, due="2026-12-28"):
+def new_billing(ref, cents=29500, due="2026-12-28", approved=True):
     c = billing._conn()
     cur = c.execute("INSERT INTO billing (inquiry_ref, quote_rev, idem, mode, recipient_email, recipient_name, description,"
-                    " amount_cents, due_date, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    " amount_cents, due_date, created_at, updated_at, approved_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                     (ref, 1, f"lo-{ref}-r1-test", "test", "client@example.com", "Pat Example",
-                     "Two-website public-source assessment", cents, due, billing._now(), billing._now()))
+                     "Two-website public-source assessment", cents, due, billing._now(), billing._now(),
+                     billing._now() if approved else None))
     c.commit()
     bid = cur.lastrowid
     c.close()
@@ -137,6 +138,29 @@ def test_due_date_skips_weekend_and_holidays():
     assert date(2026, 7, 3) in billing.federal_holidays(2026)                          # July 4 on Sat -> Fri
     assert date(2027, 12, 31) in billing.federal_holidays(2027)                       # Jan 1 2028 is Sat -> Dec 31
     assert date(2026, 11, 26) in billing.federal_holidays(2026)                       # Thanksgiving
+
+
+def test_free_inquiry_creates_no_invoice_until_approved():
+    api = FakeStripe()
+    ref = new_inquiry()
+    c = billing._conn()
+    assert c.execute("SELECT COUNT(*) FROM billing WHERE inquiry_ref=?", (ref,)).fetchone()[0] == 0
+    c.close()
+    bid = new_billing(ref, approved=False)
+    b, res = billing.run_send(bid, api)
+    assert res == "error" and "approval" in b["last_error"] and not b["invoice_id"]
+    assert not api.customers and not api.invoices and not api.sends
+    c = billing._conn()
+    billing._upd(c, bid, approved_at=billing._now(), last_error=None)
+    c.close()
+    b, res = billing.run_send(bid, api)
+    assert res == "sent" and len(api.invoices) == 1
+    b["stripe_status"]                      # sent and open, not ready to start yet
+    assert billing.billing_state(b) == "open"
+    c = billing._conn()
+    billing._upd(c, bid, stripe_status="paid", paid_at=billing._now())
+    assert billing.billing_state(billing._row(c, bid)) == "paid · ready to start"
+    c.close()
 
 
 def test_double_submit_one_customer_one_invoice():
@@ -205,7 +229,7 @@ def test_webhook_dedupe_and_out_of_order():
     billing._apply_invoice(c, api.get_invoice(inv1))
     b = billing._row(c, bid)
     c.close()
-    assert b["stripe_status"] == "paid" and b["paid_at"] and billing.billing_state(b) == "paid"
+    assert b["stripe_status"] == "paid" and b["paid_at"] and billing.billing_state(b) == "paid · ready to start"
 
 
 def test_ops_pages_require_login_and_csrf():
@@ -225,9 +249,12 @@ def test_ops_pages_require_login_and_csrf():
     tok = page.split('name="t" value="')[1].split('"')[0]
     assert cl.post(f"/ops/i/{ref}/review", data={"t": "bad", "rev": 1, "email": "a@b.co", "description": "x",
                                                  "amount": "295", "due": "2027-01-05"}).status_code == 403
-    r = cl.post(f"/ops/i/{ref}/review", data={"t": tok, "rev": 1, "email": "client@example.com", "name": "Pat Example",
-                                              "description": "Two-website public-source assessment",
-                                              "amount": "295.00", "due": "2027-01-05"})
+    quote = {"t": tok, "rev": 1, "email": "client@example.com", "name": "Pat Example",
+             "description": "Two-website public-source assessment", "amount": "295.00", "due": "2027-01-05"}
+    r = cl.post(f"/ops/i/{ref}/review", data=quote)                       # no approval recorded yet
+    assert r.status_code == 422 and "approval" in r.text
+    r = cl.post(f"/ops/i/{ref}/review", data=quote | {"approved": "yes", "approval_note": "Email reply"})
+    assert "Client approval" in r.text and "Email reply" in r.text
     assert "$295.00 USD" in r.text and "Create a new customer" in r.text, r.text[:500]
     bid = int(r.text.split('action="/ops/b/')[1].split("/")[0])
     r = cl.post(f"/ops/b/{bid}/send", data={"t": tok, "use_customer": ""})
