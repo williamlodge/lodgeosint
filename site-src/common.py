@@ -1,0 +1,132 @@
+"""Shared head, nav and footer for the LodgeOSINT research-services pages."""
+from html import escape
+
+SITE = "https://lodgeosint.com"
+UPDATED = "2026-12-15"
+CONTACT = "hello@lodgeosint.com"
+COMPASS = "https://osintcompass.com/"
+
+ANALYTICS = """<!-- Umami (cookie-free analytics) -->
+<script defer src="https://stats.williamlodge.com/script.js" data-website-id="f9a92383-93f5-4a4f-8992-6f5bea326b9f"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8NRM13VQM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y8NRM13VQM');
+</script>"""
+
+FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">"""
+
+FAVICON = ('<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 '
+           'viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23d4ff00%22/%3E%3Ctext '
+           'x=%2216%22 y=%2222%22 font-family=%22monospace%22 font-size=%2216%22 font-weight=%22700%22 '
+           'text-anchor=%22middle%22 fill=%22%230a0a0a%22%3ELO%3C/text%3E%3C/svg%3E">')
+
+NAV = [
+    ("/services.html", "Services"),
+    ("/samples/", "Samples"),
+    ("/#how", "Pricing"),
+    ("/username-report.html", "$9 Username Report"),
+]
+
+
+def head(title, description, path, *, noindex=False, extra="", ld=""):
+    robots = '<meta name="robots" content="noindex,follow">\n' if noindex else ""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+{ANALYTICS}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(description)}">
+{robots}<link rel="canonical" href="{SITE}{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LodgeOSINT">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(description)}">
+<meta property="og:url" content="{SITE}{path}">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f2f5f0">
+{FAVICON}
+{FONTS}
+<link rel="stylesheet" href="/assets/lodge.css?v={UPDATED}">
+<script>document.documentElement.classList.add('js')</script>
+{extra}{ld}</head>
+"""
+
+
+def nav(current=""):
+    cur = ' aria-current="page"'
+    links = "".join(f'<a href="{h}"{cur if h == current else ""}>{t}</a>' for h, t in NAV)
+    return f"""<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main">
+  <a class="wordmark" href="/"><span class="dot" aria-hidden="true"></span>LODGEOSINT</a>
+  <div class="navlinks">
+    {links}
+    <a class="btn btn-solid" href="/request.html">Start a request</a>
+  </div>
+  <details class="menu">
+    <summary aria-label="Menu">Menu</summary>
+    <div class="menu-panel">
+      <a class="hot" href="/request.html">Start a research request<small>William replies with scope and price</small></a>
+      <a href="/services.html">Services<small>What I research and what you get</small></a>
+      <a href="/samples/">Sample reports</a>
+      <a href="/#how">How hiring works &amp; pricing</a>
+      <a href="/username-report.html">$9 Username Report<small>Automated, fixed price</small></a>
+      <a href="/status.html">Track a $9 order</a>
+      <a href="{COMPASS}">Free OSINT tools &amp; guides<small>osintcompass.com</small></a>
+    </div>
+  </details>
+</nav>
+<main id="main">
+"""
+
+
+def footer():
+    return f"""</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>LodgeOSINT</h3>
+        <p>Open-source research by William Lodge. LodgeOSINT is operated by William Lodge LLC, Denver, Colorado.</p>
+        <p style="margin-top:10px">Research requests: <a style="display:inline" href="mailto:{CONTACT}">{CONTACT}</a></p>
+      </div>
+      <div>
+        <h3>Hire research</h3>
+        <a href="/request.html">Start a research request</a>
+        <a href="/services.html">Services</a>
+        <a href="/samples/website-history.html">Sample: website history</a>
+        <a href="/#how">How it works &amp; pricing</a>
+      </div>
+      <div>
+        <h3>$9 Username Report</h3>
+        <a href="/username-report.html">About the report</a>
+        <a href="/order.html">Order — $9</a>
+        <a href="/sample.html">Sample dossier</a>
+        <a href="/status.html">Track an order</a>
+        <a href="/methodology.html">Methodology</a>
+      </div>
+      <div>
+        <h3>More</h3>
+        <a href="{COMPASS}">Explore free OSINT tools and guides</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://williamlodge.com">williamlodge.com</a>
+      </div>
+    </div>
+    <div class="foot-base meta">
+      <span>© 2026 William Lodge LLC</span>
+      <span>Public sources · client-authorized material · no private-account access</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/lodge.js?v={UPDATED}" defer></script>
+</body>
+</html>
+"""

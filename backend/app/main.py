@@ -22,15 +22,17 @@ from pydantic import BaseModel, Field
 
 from . import config, worker
 from .db import DB
+from .inquiries import router as inquiry_router
 
 app = FastAPI(title="LodgeOSINT API", docs_url=None, redoc_url=None)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[config.PUBLIC_BASE_URL, "http://localhost", "http://127.0.0.1"],
+    allow_origins=[config.PUBLIC_BASE_URL, "https://www.lodgeosint.com", "http://localhost", "http://127.0.0.1"],
     allow_methods=["POST", "GET"],
     allow_headers=["*"],
 )
+app.include_router(inquiry_router)   # POST /api/inquiry (research requests)
 
 # --- naive rate limit: 10 POSTs / 10 min / IP on order + notify ---
 _buckets: dict[str, list[float]] = {}

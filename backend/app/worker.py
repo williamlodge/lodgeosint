@@ -291,6 +291,12 @@ def main():
         elif args.purge:
             run_purge(db)
         else:
+            # retry any research-request email that failed to reach the operator
+            try:
+                from .inquiries import resend_pending
+                resend_pending()
+            except Exception as e:  # noqa: BLE001
+                print(f"[worker] inquiry resend skipped: {type(e).__name__}")
             processed = process_one_order(db)
             if not processed:
                 print("[worker] queue empty")

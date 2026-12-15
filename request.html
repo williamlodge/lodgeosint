@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Umami (cookie-free analytics) -->
+<script defer src="https://stats.williamlodge.com/script.js" data-website-id="f9a92383-93f5-4a4f-8992-6f5bea326b9f"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8NRM13VQM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y8NRM13VQM');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start a research request | LodgeOSINT</title>
+<meta name="description" content="Send William Lodge your research question. He replies with a scope and price before any work starts.">
+<link rel="canonical" href="https://lodgeosint.com/request.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LodgeOSINT">
+<meta property="og:title" content="Start a research request | LodgeOSINT">
+<meta property="og:description" content="Send William Lodge your research question. He replies with a scope and price before any work starts.">
+<meta property="og:url" content="https://lodgeosint.com/request.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f2f5f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23d4ff00%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22monospace%22 font-size=%2216%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%230a0a0a%22%3ELO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/lodge.css?v=2026-12-15">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main">
+  <a class="wordmark" href="/"><span class="dot" aria-hidden="true"></span>LODGEOSINT</a>
+  <div class="navlinks">
+    <a href="/services.html">Services</a><a href="/samples/">Samples</a><a href="/#how">Pricing</a><a href="/username-report.html">$9 Username Report</a>
+    <a class="btn btn-solid" href="/request.html">Start a request</a>
+  </div>
+  <details class="menu">
+    <summary aria-label="Menu">Menu</summary>
+    <div class="menu-panel">
+      <a class="hot" href="/request.html">Start a research request<small>William replies with scope and price</small></a>
+      <a href="/services.html">Services<small>What I research and what you get</small></a>
+      <a href="/samples/">Sample reports</a>
+      <a href="/#how">How hiring works &amp; pricing</a>
+      <a href="/username-report.html">$9 Username Report<small>Automated, fixed price</small></a>
+      <a href="/status.html">Track a $9 order</a>
+      <a href="https://osintcompass.com/">Free OSINT tools &amp; guides<small>osintcompass.com</small></a>
+    </div>
+  </details>
+</nav>
+<main id="main">
+<div class="wrap">
+<section class="band" style="padding-top:clamp(36px,6vw,72px)" aria-labelledby="r-h">
+  <div class="form-grid">
+    <div>
+      <div class="eyebrow">Research request</div>
+      <h1 id="r-h" style="font-size:clamp(2.4rem,5vw,4.4rem)">Start a <span class="u">research request</span>.</h1>
+      <p class="lede" style="margin-bottom:12px">Five short fields. William replies by email with a scope and a price. Nothing is charged until you approve.</p>
+      <p class="svc-chosen" data-svc-note hidden></p>
+      <form class="inquiry" id="req" novalidate data-inquiry>
+  <div class="form-status" role="alert" aria-live="assertive" tabindex="-1"></div>
+  <div class="field">
+    <label for="req-email">Your email</label>
+    <input id="req-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="req-email-err">
+    <span class="err" id="req-email-err"></span>
+  </div>
+  <div class="field">
+    <label for="req-question">Your research question</label>
+    <textarea id="req-question" name="question" required maxlength="4000" aria-describedby="req-question-hint req-question-err" placeholder="Example: My order was placed on April 2. Did the returns page say 60 days back then?"></textarea>
+    <span class="hint" id="req-question-hint">A few sentences is plenty. Please leave out confidential evidence, account passwords and anything you wouldn't put in an email. William will ask for what he needs.</span>
+    <span class="err" id="req-question-err"></span>
+  </div>
+  <div class="field">
+    <label for="req-service">Service <span class="opt">(if you know it)</span></label>
+    <select id="req-service" name="service" aria-describedby="req-service-err">
+      <option value="other" selected>Not sure yet</option>
+      <option value="website-history">Website history and evidence</option><option value="storefront-connections">Domain and storefront connections</option><option value="image-provenance">Image and listing provenance</option><option value="vendor-verification">Vendor and business verification</option><option value="brand-impersonation">Brand impersonation and copied content</option><option value="backlink-review">SEO and backlink review</option><option value="records-timeline">Public records and event timelines</option><option value="legal-media-support">Research support for attorneys and journalists</option><option value="footprint-review">Authorized digital footprint review</option><option value="other">Unusual or mixed requests</option>
+    </select>
+    <span class="err" id="req-service-err"></span>
+  </div>
+  <div class="field">
+    <label for="req-links">Public links <span class="opt">(optional)</span></label>
+    <textarea id="req-links" name="links" rows="3" style="min-height:96px" inputmode="url" aria-describedby="req-links-hint req-links-err" placeholder="https://example.com/returns"></textarea>
+    <span class="hint" id="req-links-hint">Web pages that are already public. One per line, up to 10.</span>
+    <span class="err" id="req-links-err"></span>
+  </div>
+  <div class="field">
+    <label for="req-deadline">Deadline <span class="opt">(optional)</span></label>
+    <input id="req-deadline" name="deadline" type="text" maxlength="80" placeholder="e.g. before January 10" aria-describedby="req-deadline-err">
+    <span class="err" id="req-deadline-err"></span>
+  </div>
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="submit-row">
+    <p class="expect"><strong>What happens next:</strong> William reads your question, checks whether public sources can answer it, and replies by email with a proposed scope and price. Sending this costs nothing and commits you to nothing.</p>
+    <button class="btn btn-solid" type="submit">Send research request</button>
+    <span class="err" id="req-form-err"></span>
+  </div>
+  <noscript><p class="callout">This form needs JavaScript. You can email your question to <a href="mailto:hello@lodgeosint.com">hello@lodgeosint.com</a> instead.</p></noscript>
+</form>
+    </div>
+    <aside>
+      <div class="aside-box"><h3>How it works</h3><ul><li>William checks whether public sources can answer the question.</li><li>He replies with a scope, a price and a delivery date. Focused questions start at $95.</li><li>If you go ahead, you pay a Stripe invoice by card. No card details are collected on this site.</li></ul></div>
+      <div class="aside-box"><h3>Want a fixed-price report instead?</h3><p>The automated <a href="/username-report.html">$9 Username Report</a> checks one username across 60 sites and doesn’t involve a person.</p></div>
+      <div class="aside-box"><h3>Not on the menu</h3><p>No home addresses of private people, no access to private accounts, no location tracking and no screening for jobs, housing or credit.</p></div>
+      <div class="aside-box"><h3>Prefer email?</h3><p><a href="mailto:hello@lodgeosint.com">hello@lodgeosint.com</a></p></div>
+    </aside>
+  </div>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>LodgeOSINT</h3>
+        <p>Open-source research by William Lodge. LodgeOSINT is operated by William Lodge LLC, Denver, Colorado.</p>
+        <p style="margin-top:10px">Research requests: <a style="display:inline" href="mailto:hello@lodgeosint.com">hello@lodgeosint.com</a></p>
+      </div>
+      <div>
+        <h3>Hire research</h3>
+        <a href="/request.html">Start a research request</a>
+        <a href="/services.html">Services</a>
+        <a href="/samples/website-history.html">Sample: website history</a>
+        <a href="/#how">How it works &amp; pricing</a>
+      </div>
+      <div>
+        <h3>$9 Username Report</h3>
+        <a href="/username-report.html">About the report</a>
+        <a href="/order.html">Order — $9</a>
+        <a href="/sample.html">Sample dossier</a>
+        <a href="/status.html">Track an order</a>
+        <a href="/methodology.html">Methodology</a>
+      </div>
+      <div>
+        <h3>More</h3>
+        <a href="https://osintcompass.com/">Explore free OSINT tools and guides</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://williamlodge.com">williamlodge.com</a>
+      </div>
+    </div>
+    <div class="foot-base meta">
+      <span>© 2026 William Lodge LLC</span>
+      <span>Public sources · client-authorized material · no private-account access</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/lodge.js?v=2026-12-15" defer></script>
+</body>
+</html>
