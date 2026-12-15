@@ -11,7 +11,7 @@
 - [Privacy & Trust](https://lodgeosint.com/privacy.html)
 
 ## Automated report
-- [$9 Username Report](https://lodgeosint.com/username-report.html): software checks one username across about 60 curated sites and emails a dated PDF of accounts found; no person reviews it. Not for employment, housing, credit or insurance decisions.
+- [$5 Username Report](https://lodgeosint.com/username-report.html): software checks one username across about 60 curated sites and emails a dated PDF of accounts found; no person reviews it. Not for employment, housing, credit or insurance decisions.
 - [Sample username report](https://lodgeosint.com/sample.html)
 - [Report methodology](https://lodgeosint.com/methodology.html)
 

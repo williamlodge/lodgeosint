@@ -4,9 +4,9 @@
     python3 site-src/build.py
 writes index, services, request, about, privacy, method, username-report, samples/*, sitemap.xml
 and backend/app/service_catalog.py (the service ids the API accepts).
-The $9 product pages (order, sample, methodology, status, terms) are hand-maintained;
+The $5 product pages (order, sample, methodology, status, terms) are hand-maintained;
 username-report.html is generated from the pre-launch homepage (site-src/legacy-home.html).
-Brief v2 (2026-12-15): the $9 report was shown as COMING SOON, then reopened the same day (NINE_DOLLAR_OPEN in common.py).
+Brief v2 (2026-12-15): the $5 report was shown as COMING SOON, then reopened the same day (NINE_DOLLAR_OPEN in common.py).
 """
 import json
 from html import escape
@@ -142,10 +142,10 @@ def examples_json():
 
 def nine_card():
     if NINE_DOLLAR_OPEN:
-        return """<div class="price-card"><div class="pn">Username Report (automated)</div><div class="pv">$9 <small>fixed</small></div>
+        return """<div class="price-card"><div class="pn">Username Report (automated)</div><div class="pv">$5 <small>fixed</small></div>
         <p>One username checked across 60 curated sites, delivered as a dated PDF. No human review. Pay once at checkout.</p>
-        <a class="btn" href="/username-report.html">See the $9 Username Report</a></div>"""
-    return """<div class="price-card"><div class="pn">Username Report (automated) · coming soon</div><div class="pv">$9 <small>soon</small></div>
+        <a class="btn" href="/username-report.html">See the $5 Username Report</a></div>"""
+    return """<div class="price-card"><div class="pn">Username Report (automated) · coming soon</div><div class="pv">$5 <small>soon</small></div>
         <p>One username checked across 60 curated sites, delivered as a dated PDF, without a person reviewing it. Not open for orders yet.</p>
         <a class="btn" href="/username-report.html">What it will include</a></div>"""
 
@@ -269,7 +269,7 @@ def home():
 </section>
 """
     legacy = """<script>
-/* Old homepage fragments belonged to the $9 Username Report, which moved to /username-report.html. */
+/* Old homepage fragments belonged to the $5 Username Report, which moved to /username-report.html. */
 (function(){var h=location.hash.slice(1);var old={request:1,pricing:1,process:1,compare:1,guardrails:1,what:1,sample:1};
 if(old[h]){location.replace('/username-report.html#'+h);}})();
 </script>
@@ -442,7 +442,7 @@ def privacy_page():
   <ul>
     <li>Custom reports go to the recipients you name, through a delivery channel we agree on. We follow any handling restrictions you or your attorney set.</li>
     <li>Reports and client files are never posted on this website and are kept out of search engines.</li>
-    <li>The $9 automated report can be downloaded only with its order ID plus the delivery email on the order.</li>
+    <li>The $5 automated report can be downloaded only with its order ID plus the delivery email on the order.</li>
   </ul>
 
   <h2>Payments</h2>
@@ -455,7 +455,7 @@ def privacy_page():
   <ul>
     <li><strong>Research requests that don’t become paid work:</strong> deleted from our database 12 months after they arrive.</li>
     <li><strong>Requests that become paid work:</strong> kept with the billing record.</li>
-    <li><strong>$9 report orders:</strong> the name searched and the PDF are deleted about 90 days after delivery (a monthly cleanup).</li>
+    <li><strong>$5 report orders:</strong> the name searched and the PDF are deleted about 90 days after delivery (a monthly cleanup).</li>
     <li><strong>Email:</strong> copies of request emails stay in William’s inbox until he deletes them.</li>
     <li><strong>Backups:</strong> copies of the website and database are taken before site changes and kept on the same server. If you ask us to delete your data, we remove it from those copies too.</li>
   </ul>
@@ -481,7 +481,7 @@ def privacy_page():
                  "/privacy.html") + nav("/privacy.html") + body + footer())
 
 
-# ------------------------------------------------------------- legacy $9 homepage ----
+# ------------------------------------------------------------- legacy $5 homepage ----
 def username_report():
     s = (Path(__file__).resolve().parent / "legacy-home.html").read_text()
     s = s.replace('<link rel="canonical" href="https://lodgeosint.com/">',
@@ -489,8 +489,8 @@ def username_report():
     s = s.replace('<meta property="og:url" content="https://lodgeosint.com/">',
                   '<meta property="og:url" content="https://lodgeosint.com/username-report.html">')
     s = s.replace("<title>LodgeOSINT — Digital Footprint Reports</title>",
-                  "<title>$9 Username Report — Digital Footprint Reports | LodgeOSINT</title>" if NINE_DOLLAR_OPEN else
-                  "<title>$9 Username Report (coming soon) | LodgeOSINT</title>")
+                  "<title>$5 Username Report — Digital Footprint Reports | LodgeOSINT</title>" if NINE_DOLLAR_OPEN else
+                  "<title>$5 Username Report (coming soon) | LodgeOSINT</title>")
     s = s.replace('"@id": "https://lodgeosint.com/#webpage",\n   "url": "https://lodgeosint.com/",',
                   '"@id": "https://lodgeosint.com/username-report.html#webpage",\n   "url": "https://lodgeosint.com/username-report.html",')
     s = s.replace('"name": "LodgeOSINT",\n   "url": "https://lodgeosint.com/",\n   "founder"',
@@ -509,14 +509,14 @@ def username_report():
     s = s.replace("Vetting a seller, a date, a hire, an applicant — fine.",
                   "Checking a seller, a business or your own handle — fine. Screening people for jobs, housing or credit — not offered.")
     if NINE_DOLLAR_OPEN:
-        s = s.replace('<a class="btn btn-solid" href="#request">Request a Report</a>', '<a class="btn btn-solid" href="/order.html">Order the $9 report</a>')
-        s = s.replace('<a class="btn btn-solid" href="#request">Request — $9</a>', '<a class="btn btn-solid" href="/order.html">Order — $9</a>')
-        s = s.replace('<div class="eyebrow">Case File №001 — Digital Footprint Reports</div>', '<div class="eyebrow">$9 Username Report — automated, fixed price</div>')
+        s = s.replace('<a class="btn btn-solid" href="#request">Request a Report</a>', '<a class="btn btn-solid" href="/order.html">Order the $5 report</a>')
+        s = s.replace('<a class="btn btn-solid" href="#request">Request — $5</a>', '<a class="btn btn-solid" href="/order.html">Order — $5</a>')
+        s = s.replace('<div class="eyebrow">Case File №001 — Digital Footprint Reports</div>', '<div class="eyebrow">$5 Username Report — automated, fixed price</div>')
     else:
         s = s.replace('<div class="eyebrow">Case File №001 — Digital Footprint Reports</div>',
-                      '<div class="eyebrow">$9 Username Report — coming soon</div>')
+                      '<div class="eyebrow">$5 Username Report — coming soon</div>')
         s = s.replace('REPORTS · OPEN', 'REPORTS · COMING SOON')
-        s = s.replace('<main>\n', '<main>\n<div class="soon-bar" style="background:#d4ff00;border-bottom:1px solid #0a0a0a;padding:12px 20px;margin-top:64px;text-align:center;font-family:\'IBM Plex Mono\',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:5">The $9 Username Report is coming soon. Orders aren’t open yet. · <a href="/request.html" style="color:inherit">Hire a researcher instead</a></div>\n', 1)
+        s = s.replace('<main>\n', '<main>\n<div class="soon-bar" style="background:#d4ff00;border-bottom:1px solid #0a0a0a;padding:12px 20px;margin-top:64px;text-align:center;font-family:\'IBM Plex Mono\',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:5">The $5 Username Report is coming soon. Orders aren’t open yet. · <a href="/request.html" style="color:inherit">Hire a researcher instead</a></div>\n', 1)
         s = s.replace("</body>", NINE_SOON_JS + "</body>", 1)
     for needle in ['username-report.html#webpage', 'William Lodge LLC · operator', 'Screening people for jobs']:
         assert needle in s, needle
@@ -524,7 +524,7 @@ def username_report():
     return s
 
 
-# Turns every order link/button on the legacy $9 page into a disabled "Coming soon" label at load time,
+# Turns every order link/button on the legacy $5 page into a disabled "Coming soon" label at load time,
 # so it stays correct even where the legacy markup varies. Hrefs it catches: /order.html and #request.
 NINE_SOON_JS = """<script>
 (function(){
@@ -564,7 +564,7 @@ def llms_txt():
              f"- [Privacy & Trust]({SITE}/privacy.html)", ""]
     if NINE_DOLLAR_OPEN:
         lines += ["## Automated report",
-                  f"- [$9 Username Report]({SITE}/username-report.html): software checks one username across about 60 curated sites "
+                  f"- [$5 Username Report]({SITE}/username-report.html): software checks one username across about 60 curated sites "
                   "and emails a dated PDF of accounts found; no person reviews it. Not for employment, housing, credit or insurance decisions.",
                   f"- [Sample username report]({SITE}/sample.html)", f"- [Report methodology]({SITE}/methodology.html)", ""]
     lines += ["## Guides"]

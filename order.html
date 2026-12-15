@@ -142,7 +142,7 @@ footer a{color:var(--acid);text-decoration:none}
 </script>
 </head>
 <body>
-<!-- 2026-12-15: $9 report reopened (William). To pause again: create backend/data/SALES_PAUSED (the API then refuses orders) and set NINE_DOLLAR_OPEN = False in site-src/common.py. -->
+<!-- 2026-12-15: $5 report reopened (William). To pause again: create backend/data/SALES_PAUSED (the API then refuses orders) and set NINE_DOLLAR_OPEN = False in site-src/common.py. -->
 
 <div class="topbar"><div class="wrap">
   <a class="brand" href="/">LODGEOSINT</a>
@@ -188,9 +188,9 @@ footer a{color:var(--acid);text-decoration:none}
 
     <label>TIER</label>
     <div class="tiers" style="grid-template-columns:1fr">
-      <div class="tierbox on" data-tier="basic" data-price="9">
+      <div class="tierbox on" data-tier="basic" data-price="5">
         <div class="name">Username Report</div>
-        <div class="price">$9</div>
+        <div class="price">$5</div>
         <ul>
           <li>Search by username or email</li>
           <li>60 curated sites</li>
@@ -261,7 +261,7 @@ function seg(id, cb){
     b.classList.add('on'); cb(b.dataset.v);
   });
 }
-// one $9 report: username and email searches are both the basic tier
+// one $5 report: username and email searches are both the basic tier
 function setType(v){
   targetType = v; tier = 'basic';
   document.querySelectorAll('#typeSeg button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
@@ -298,7 +298,7 @@ document.getElementById('go').addEventListener('click', async () => {
     });
     const d = await r.json();
     if (!r.ok) throw new Error(apiErr(d, r.status));
-    const price = 9;
+    const price = 5;
     try { sessionStorage.setItem('lodl_order_' + d.order_uuid,
       JSON.stringify({tier, price, email: payload.email})); } catch (_) {}
     const go = () => { window.location.href = d.payment.checkout_url; };

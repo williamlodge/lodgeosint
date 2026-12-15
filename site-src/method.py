@@ -67,8 +67,8 @@ def page():
 </div>
 
 <div class="callout" style="margin-top:clamp(40px,6vw,64px)">
-  <h3>Looking for the $9 report’s methodology?</h3>
-  <p>The automated username report works differently: software checks 60 sites without a person reviewing the results. Its site list, benchmarks and limits are on <a href="/methodology.html">How the $9 Username Report works (technical methodology)</a>.</p>
+  <h3>Looking for the $5 report’s methodology?</h3>
+  <p>The automated username report works differently: software checks 60 sites without a person reviewing the results. Its site list, benchmarks and limits are on <a href="/methodology.html">How the $5 Username Report works (technical methodology)</a>.</p>
 </div>
 </div>
 """

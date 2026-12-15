@@ -213,7 +213,7 @@ def _index():
     <a class="btn" href="/samples/chronology.html">Open the sample chronology</a>
   </div>
   <div class="price-card">
-    <div class="pn">Automated · $9 Username Report dossier@@NINE_SOON@@</div>
+    <div class="pn">Automated · $5 Username Report dossier@@NINE_SOON@@</div>
     <p>The seven-page PDF format of the automated username check: accounts found across 60 sites, verification marks, blocked sites and limitations.</p>
     <a class="btn" href="/sample.html">Open the username report sample</a>
   </div>

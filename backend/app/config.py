@@ -33,7 +33,7 @@ STRIPE_SECRET_KEY = os.environ.get("LODL_STRIPE_SECRET", "")
 STRIPE_WEBHOOK_SECRET = os.environ.get("LODL_STRIPE_WEBHOOK", "")
 ADMIN_TOKEN = os.environ.get("LODL_ADMIN_TOKEN", "change-me-in-env")
 
-PRICES = {"basic": 9.0, "full": 19.0}
+PRICES = {"basic": 5.0, "full": 19.0}   # basic cut from $9 to $5 on 2026-12-15 (William)
 
 # --- delivery email (DirectAdmin SMTP account) ---
 SMTP_HOST = os.environ.get("LODL_SMTP_HOST", "")

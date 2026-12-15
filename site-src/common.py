@@ -5,8 +5,8 @@ SITE = "https://lodgeosint.com"
 UPDATED = "2026-12-15"
 ASSET_V = "2026-12-15e"   # bump when lodge.css / lodge.js change
 CONTACT = "hello@lodgeosint.com"
-NINE_DOLLAR_OPEN = True   # 2026-12-15: $9 report reopened (William). Set False and create backend/data/SALES_PAUSED to pause.
-NINE_SUB = "Automated, $9 PDF" if NINE_DOLLAR_OPEN else "Coming soon"
+NINE_DOLLAR_OPEN = True   # 2026-12-15: $5 report reopened (William). Set False and create backend/data/SALES_PAUSED to pause.
+NINE_SUB = "Automated, $5 PDF" if NINE_DOLLAR_OPEN else "Coming soon"
 NINE_FOOT = "Order a report" if NINE_DOLLAR_OPEN else "Coming soon"
 COMPASS = "https://osintcompass.com/"
 LINKEDIN = "https://www.linkedin.com/in/williamlodge12"
@@ -97,7 +97,7 @@ def nav(current=""):
       <a href="/about.html">About William</a>
       <a href="/#how">How hiring works &amp; pricing</a>
       <a href="/privacy.html">Privacy &amp; Trust</a>
-      <a href="/username-report.html">$9 Username Report<small>{NINE_SUB}</small></a>
+      <a href="/username-report.html">$5 Username Report<small>{NINE_SUB}</small></a>
       <a href="{COMPASS}">Free OSINT tools &amp; guides<small>osintcompass.com</small></a>
     </div>
   </details>
@@ -126,7 +126,7 @@ def footer():
         <a href="/#how">How it works &amp; pricing</a>
       </div>
       <div>
-        <h3>$9 Username Report</h3>
+        <h3>$5 Username Report</h3>
         <a href="/username-report.html">{NINE_FOOT}</a>
         <a href="/sample.html">Sample dossier</a>
         <a href="/status.html">Track an earlier order</a>
