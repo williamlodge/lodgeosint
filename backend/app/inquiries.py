@@ -203,9 +203,9 @@ Public links:
 {links}
 
 ---
-Next step: reply with scope and price. For paid work, send a Stripe invoice
-from the William Lodge LLC dashboard (Invoices > Create invoice, card payment).
-Stored on the server: python -m app.inquiries show {inq['ref']}
+Next step: reply with scope and price. When the client agrees, open
+https://api.lodgeosint.com/ops/i/{inq['ref']}
+and press Send invoice (Stripe emails the invoice; card payment).
 """
     msg = EmailMessage()
     msg["From"] = config.MAIL_FROM

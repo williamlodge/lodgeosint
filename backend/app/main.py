@@ -23,6 +23,7 @@ from pydantic import BaseModel, Field
 from . import config, worker
 from .db import DB
 from .inquiries import router as inquiry_router
+from .billing import router as billing_router
 
 app = FastAPI(title="LodgeOSINT API", docs_url=None, redoc_url=None)
 
@@ -33,6 +34,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(inquiry_router)   # POST /api/inquiry (research requests)
+app.include_router(billing_router)   # /ops operator billing + /api/stripe-billing-webhook
 
 # --- naive rate limit: 10 POSTs / 10 min / IP on order + notify ---
 _buckets: dict[str, list[float]] = {}
