@@ -53,8 +53,9 @@ CAREER = [
      "Built my first web pages and helped maintain an independent music website: hand-coded pages, encoded audio and a guestbook."),
     ("Production", "Live sound, theatre and broadcast",
      "Years behind the scenes, where problems get solved under pressure and the technology has to work for the people using it."),
-    ("Cox Enterprises", "Corporate audiovisual project management",
-     "Technical operations, logistics and responsibility for delivering complex corporate events. It taught me to plan in writing, "
+    ("Cox Enterprises", "12 years managing audiovisual technology",
+     "I spent 12 years managing audiovisual technology at Cox Enterprises. I managed large budgets and evaluated and introduced "
+     "new audio and video technology for meetings and conferences on the corporate campus. It taught me to plan in writing, "
      "track every moving part and who owns it, and leave a record the next person can follow."),
     ("Insurance", "Co-owner, independent insurance agency",
      "Held a property and casualty license and worked directly with claims adjusters. That license is career history; I don’t hold one now."),
@@ -191,7 +192,8 @@ def home():
     </div>
     <div>
       <blockquote style="font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.6;color:rgba(240,240,240,.9);border-left:3px solid var(--lime);padding-left:18px">{escape(EXPERIENCE)}</blockquote>
-      <p style="margin-top:18px"><a href="/about.html" style="color:var(--lime)">More about William →</a></p>
+      <p style="margin-top:18px;color:rgba(240,240,240,.8)">Before research, I spent 12 years managing audiovisual technology at Cox Enterprises, where I managed large budgets and evaluated and introduced new audio and video technology for corporate meetings and conferences.</p>
+      <p style="margin-top:18px"><a href="{LINKEDIN}" rel="me noopener" style="color:var(--lime)">William Lodge on LinkedIn</a> · <a href="/about.html" style="color:var(--lime)">More about William →</a></p>
     </div>
   </div>
 </section>
@@ -415,7 +417,7 @@ def about_page():
     profile = {"@type": "ProfilePage", "@id": f"{SITE}/about.html#webpage", "url": f"{SITE}/about.html",
                "name": "About William Lodge", "mainEntity": {"@id": "https://williamlodge.com/#person"}}
     return (head("About William Lodge, OSINT researcher | LodgeOSINT",
-                 "William Lodge: OSINT researcher in Denver. Corporate AV project management at Cox Enterprises, an insurance agency co-owner, now research with dated sources.",
+                 "William Lodge: OSINT researcher in Denver. 12 years managing AV technology at Cox Enterprises, insurance agency co-owner, now research with dated sources.",
                  "/about.html", ld=ld({"@context": "https://schema.org", "@graph": [ORG, PERSON, profile]}))
             + nav("/about.html") + body + footer())
 
@@ -560,7 +562,7 @@ def llms_txt():
              f"- [Start a research request]({SITE}/request.html): scope and price are confirmed in writing before work starts; focused questions from $95",
              f"- [The Lodge OSINT Method]({SITE}/method.html): five stages; every claim labeled documented, supported inference or unresolved",
              f"- [Sample reports]({SITE}/samples/): fictional, labeled examples",
-             f"- [About William Lodge]({SITE}/about.html): career including corporate AV project management at Cox Enterprises; LinkedIn {LINKEDIN}",
+             f"- [About William Lodge]({SITE}/about.html): career including 12 years managing audiovisual technology at Cox Enterprises; LinkedIn {LINKEDIN}",
              f"- [Privacy & Trust]({SITE}/privacy.html)", ""]
     if NINE_DOLLAR_OPEN:
         lines += ["## Automated report",
