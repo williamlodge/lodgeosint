@@ -74,7 +74,7 @@ def three_questions(h="h2"):
     <div><dt>Price</dt><dd>{c['price']}</dd></div>
   </dl>
   <a class="btn btn-solid q3-act" href="{c['act'][0]}">{escape(c['act'][1])}</a>
-  <p class="meta q3-more">{escape(c['more'])}</p>
+  <p class="q3-more">{escape(c['more'])}</p>
 </article>""")
     return f"""<section class="q3" aria-labelledby="q3-h">
   <div class="sec-label">Start here</div>

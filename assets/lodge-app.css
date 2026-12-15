@@ -17,7 +17,7 @@
 .q3-dl dt{font:600 11px/1.6 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .q3-dl dd{font-size:15.5px}
 .q3-act{margin-top:auto;width:100%}
-.q3-more{font-size:13.5px}
+.q3-more{font-size:15px;line-height:1.55;color:var(--ink-3);margin-top:14px;text-transform:none;letter-spacing:normal}
 
 /* order page */
 .dr-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:start;padding-bottom:20px}
