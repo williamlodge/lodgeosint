@@ -9,6 +9,9 @@ ASSET_V = "2026-12-15h"   # bump when lodge.css / lodge.js change
 # noindex and points the forms at the staging API. The production build output is unchanged.
 import os as _os
 STAGING = _os.environ.get("LODGE_BUILD") == "staging"
+# Self-service features (domain report, three-question menu, Chat & help): live since 2026-12-15.
+# LODGE_FEATURES=0 builds the site without them.
+FEATURES = STAGING or _os.environ.get("LODGE_FEATURES", "1") != "0"
 API_BASE = _os.environ.get("LODGE_API", "https://staging.lodgeosint.com" if STAGING else "https://api.lodgeosint.com")
 APP_V = "2026-12-15s5"     # bump when lodge-app.css / lodge-help.js / domain-report.js change
 CONTACT = "hello@lodgeosint.com"
@@ -52,6 +55,8 @@ NAV = [
 def head(title, description, path, *, noindex=False, extra="", ld="", og_type="website", image=OG_IMAGE,
          image_alt="Lodge OSINT. Research by William Lodge."):
     robots = '<meta name="robots" content="noindex,follow">\n' if noindex else ""
+    if FEATURES:
+        robots += f'<link rel="stylesheet" href="/assets/lodge-app.css?v={APP_V}">\n'
     if STAGING:
         robots = ('<meta name="robots" content="noindex,nofollow">\n'
                   f'<meta name="lodge-api" content="{API_BASE}">\n'
@@ -166,6 +171,6 @@ def footer():
   </div>
 </footer>
 <script src="/assets/lodge.js?v={ASSET_V}" defer></script>
-{HELP_TAG if STAGING else ""}</body>
+{HELP_TAG if FEATURES else ""}</body>
 </html>
 """

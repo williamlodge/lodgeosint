@@ -12,7 +12,7 @@ import json
 from html import escape
 from pathlib import Path
 
-from common import CONTACT, COMPASS, LINKEDIN, NINE_DOLLAR_OPEN, SITE, STAGING, UPDATED, footer, head, nav
+from common import CONTACT, COMPASS, FEATURES, LINKEDIN, NINE_DOLLAR_OPEN, SITE, STAGING, UPDATED, footer, head, nav
 import os
 import blog
 from services import BY_ID, CATEGORIES, EXTRA_SERVICES, LEGACY, ROWS, TIERS
@@ -96,7 +96,7 @@ def intake_form(form_id="inq"):
             f'<option value="{r["id"]}">{escape(r["name"])}</option>' for r in c["rows"]) + "</optgroup>"
         for c in CATEGORIES)
     consent = ""
-    if STAGING:
+    if FEATURES:
         groups = ('<optgroup label="Three-question menu">' + "".join(
             f'<option value="{k}">{escape(v.split(": ", 1)[1])}</option>' for k, v in EXTRA_SERVICES.items()) + "</optgroup>") + groups
         consent = f"""<fieldset class="field consent" data-consent hidden>
@@ -307,14 +307,14 @@ if(old[h]){location.replace('/username-report.html#'+h);}})();
 
 # ---------------------------------------------------------------------- services ----
 def shop_menu(h="h3"):
-    if not STAGING:
+    if not FEATURES:
         return ""
     import shop
     return shop.three_questions(h) + "\n"
 
 
 def home_menu():
-    return ('<div style="padding-bottom:clamp(40px,6vw,72px)">' + shop_menu("h3") + "</div>\n") if STAGING else ""
+    return ('<div style="padding-bottom:clamp(40px,6vw,72px)">' + shop_menu("h3") + "</div>\n") if FEATURES else ""
 
 
 def services_page():
@@ -585,7 +585,10 @@ def sitemap():
             ("/samples/two-websites.html", UPDATED), ("/samples/chronology.html", UPDATED),
             ("/samples/website-history.html", UPDATED), ("/username-report.html", UPDATED),
             ("/sample.html", "2026-11-13"), ("/methodology.html", UPDATED), ("/terms.html", "2026-10-14"),
-            ("/blog/", UPDATED)] + [(f"/blog/{p['slug']}/", p.get("updated", p["date"])) for p in blog.POSTS]
+            ("/blog/", UPDATED)]
+    if FEATURES:
+        urls += [("/domain-report.html", UPDATED), ("/samples/domain-report-example.html", UPDATED)]
+    urls = urls + [(f"/blog/{p['slug']}/", p.get("updated", p["date"])) for p in blog.POSTS]
     rows = "\n".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n'
 
@@ -696,7 +699,7 @@ if __name__ == "__main__":
     write("404.html", not_found())
     if not STAGING:
         write("backend/app/service_catalog.py", backend_catalog())
-    else:
-        import shop   # staging-only pages: domain report, example report, three-question menu
+    if FEATURES:
+        import shop   # self-service pages: domain report, example report, report view
         for rel, html in shop.pages():
             write(rel, html)

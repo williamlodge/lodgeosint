@@ -1,6 +1,6 @@
-"""Staging-only pages for the first paid self-service release (2026-12-15).
+"""Self-service pages, first paid release (staging 2026-12-15, then live).
 
-Built only when LODGE_BUILD=staging:
+Built unless LODGE_FEATURES=0:
   /domain-report.html                    the automated Domain Record Report: what it is, example, order form
   /domain-report/view.html               order status, the finished report, PDF, help and the human upgrade
   /samples/domain-report-example.html    a clearly labeled example rendered from a real saved result
@@ -15,7 +15,7 @@ import sys
 from html import escape
 from pathlib import Path
 
-from common import APP_V, CONTACT, footer, head, nav
+from common import APP_V, CONTACT, STAGING, footer, head, nav
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "backend"))
@@ -122,7 +122,7 @@ def _domain_page():
       <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="submit-row" data-help-avoid>
         <button class="btn btn-solid" type="submit">Continue to payment</button>
-        <p class="quote-note" data-dr-paynote>Card payment through Stripe Checkout. On this staging site payment is simulated and no money moves.</p>
+        <p class="quote-note" data-dr-paynote>{'Card payment through Stripe Checkout. On this staging site payment is simulated and no money moves.' if STAGING else 'Card payment through Stripe Checkout. Card details go to Stripe, not this site.'}</p>
         <p class="quote-note">Questions before you buy? <button type="button" class="linkish" data-help-open="presale">Chat &amp; help</button></p>
       </div>
     </form>
@@ -147,7 +147,7 @@ def _domain_page():
 """
     return (head("Domain record report: check a website before you pay | LodgeOSINT",
                  "An automated, dated report on what public records say about a website: registration, DNS, certificates, archive history and phishing lists. No verdicts.",
-                 "/domain-report.html", noindex=True) + nav("/services.html") + body + footer())
+                 "/domain-report.html") + nav("/services.html") + body + footer())
 
 
 def _view_page():
@@ -196,7 +196,7 @@ def _example_page():
 """
     return (head("Example domain record report | LodgeOSINT",
                  "A labeled example of the automated domain record report, rendered from a real saved result for a domain William Lodge owns.",
-                 "/samples/domain-report-example.html", noindex=True) + nav("/samples/") + body + footer())
+                 "/samples/domain-report-example.html") + nav("/samples/") + body + footer())
 
 
 def pages():
