@@ -14,7 +14,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Order a Report — LodgeOSINT</title>
+<title>Coming soon — Order a Report — LodgeOSINT</title>
 <meta name="description" content="Order a LodgeOSINT footprint report: username scan across 60 curated, benchmark-verified sites. One-time payment, PDF delivery.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +135,9 @@ footer a{color:var(--acid);text-decoration:none}
 </script>
 </head>
 <body>
+<!-- 2026-12-15: $9 report shown as coming soon (William). Remove this block + backend/data/SALES_PAUSED to reopen. -->
+<div id="soon" style="background:#d4ff00;border-bottom:1px solid #0a0a0a;padding:16px 20px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase">The $9 Username Report is coming soon. Orders aren’t open yet. · <a href="/request.html" style="color:inherit">Hire a researcher instead</a> · <a href="/" style="color:inherit">Home</a></div>
+<style>#soon ~ * form button[type=submit],#soon ~ * form input,#soon ~ * form select{pointer-events:none;opacity:.5}</style>
 
 <div class="topbar"><div class="wrap">
   <a class="brand" href="/">LODGEOSINT</a>
@@ -318,5 +321,6 @@ document.getElementById('go').addEventListener('click', async () => {
   }
 });
 </script>
+<script>document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();},true);f.querySelectorAll('button,input,select').forEach(function(x){x.disabled=true;});});</script>
 </body>
 </html>

@@ -49,11 +49,17 @@
     var draftKey = 'lo-inq-draft-' + id;
     var fields = ['email', 'question', 'service', 'links', 'deadline'];
 
-    /* preselect the service from ?service= (OSINTCompass and the services page link here) */
+    /* preselect the service from ?service= (OSINTCompass and the services page link here) and
+       pre-fill its example question, which the visitor edits. Only the service id is in the URL. */
+    var ex = {};
+    try { ex = JSON.parse((document.getElementById('svc-examples') || {}).textContent || '{}'); } catch (e) {}
+    if (wanted && ex._legacy && ex._legacy[wanted]) wanted = ex._legacy[wanted];
+    var prefill = '';
     if (wanted && sel.querySelector('option[value="' + wanted + '"]')) {
       sel.value = wanted;
+      if (ex[wanted] && ex[wanted].ask) prefill = ex[wanted].ask;
       var note = document.querySelector('[data-svc-note]');
-      if (note) { note.textContent = 'Service selected: ' + sel.options[sel.selectedIndex].text + '. You can change it below.'; note.hidden = false; }
+      if (note) { note.textContent = 'Service selected: ' + sel.options[sel.selectedIndex].text + '. The question below is an example; edit it to fit.'; note.hidden = false; }
     }
 
     /* keep a draft for this tab so a reload or failed send never loses the text */
@@ -61,6 +67,7 @@
       var d = JSON.parse(load(draftKey) || 'null');
       if (d) fields.forEach(function (f) { if (d[f] && !form.elements[f].value && !(f === 'service' && wanted)) form.elements[f].value = d[f]; });
     } catch (e) {}
+    if (prefill && !form.elements.question.value) form.elements.question.value = prefill;
     form.addEventListener('input', function () {
       var o = {}; fields.forEach(function (f) { o[f] = form.elements[f].value; });
       store(draftKey, JSON.stringify(o));
@@ -116,7 +123,7 @@
             show('good', '<h2>Request received.</h2><p>Your reference is <strong class="mono">' + String(res.j.ref).replace(/[^A-Z0-9-]/g, '') +
               '</strong>. William will reply to <strong>' + email.replace(/[<>&"]/g, '') + '</strong> with a scope and price. ' +
               'If nothing arrives, check your spam folder or write to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a> and quote the reference.</p>' +
-              '<p style="margin-top:12px"><a href="/samples/website-history.html">Read the sample report</a> · <a href="/services.html">Browse services</a></p>');
+              '<p style="margin-top:12px"><a href="/samples/two-websites.html">Read a sample report</a> · <a href="/services.html">Browse services</a></p>');
             if (window.umami && umami.track) { try { umami.track('research_request_sent', { service: sel.value, source: source }); } catch (e) {} }
             return;
           }

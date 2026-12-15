@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
 """Build the LodgeOSINT research-services pages into the repo root (= public_html).
 
-    python3 site-src/build.py            # writes index.html, services.html, request.html,
-                                         # samples/*, username-report.html, sitemap.xml
+    python3 site-src/build.py
+writes index, services, request, about, privacy, method, username-report, samples/*, sitemap.xml
+and backend/app/service_catalog.py (the service ids the API accepts).
 The $9 product pages (order, sample, methodology, status, terms) are hand-maintained;
 username-report.html is generated from the pre-launch homepage (site-src/legacy-home.html).
+Brief v2 (2026-12-15): the $9 report is shown as COMING SOON (NINE_DOLLAR_OPEN = False).
 """
 import json
-import re
 from html import escape
 from pathlib import Path
 
 from common import CONTACT, COMPASS, SITE, UPDATED, footer, head, nav
-from services import SERVICES
+from services import BY_ID, CATEGORIES, LEGACY, ROWS
 import samples
 import samples_two
+import samples_chrono
 import method
 
 ROOT = Path(__file__).resolve().parent.parent
+NINE_DOLLAR_OPEN = False   # flip to True (and remove backend/data/SALES_PAUSED) when the $9 report reopens
 
 
 def write(rel, text):
@@ -37,12 +40,33 @@ ORG = {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "LodgeOS
 PERSON = {"@type": "Person", "@id": "https://williamlodge.com/#person", "name": "William Lodge",
           "url": "https://williamlodge.com/", "worksFor": {"@id": f"{SITE}/#organization"}}
 
+PRIVATE_NOTE = """<div class="callout" style="margin:0 0 18px;padding:16px 18px">
+      <h3 style="margin-bottom:6px">Your inquiry stays private</h3>
+      <p style="font-size:15.5px;color:var(--ink-3)">We keep inquiries and reports private. We don’t sell your information or ask for Google reviews. <a href="/privacy.html">Privacy &amp; Trust</a></p>
+    </div>"""
+
+EXPERIENCE = ("I’ve prepared my own filings, from an administrative discrimination complaint to a formal objection when a "
+              "complaint was closed. I also co-owned an independent insurance agency, held a property and casualty insurance "
+              "license, and worked directly with claims adjusters. Those experiences shape how I prepare a file: put events "
+              "in order, connect each point to a record, and identify what still needs an answer.")
+
+RECENT = ("A former professional athlete asked me to trace the history of two websites and find out what public records "
+          "could establish about who ran them. I delivered a written assessment for his attorneys, with dated sources and "
+          "an explanation of which connections I could verify and which questions remained open.")
+
+TRAIL_ENDS = ("If the answer is in a public filing, I’ll identify the office and show you how to request it. If it is in your "
+              "own account, I’ll guide you through the provider’s export or support process. If the remaining question depends "
+              "on another party’s private records, I can give your attorney a short memo explaining what is missing, who may "
+              "hold it, which dates matter, and how it could change the finding. Counsel decides whether and how to seek it. "
+              "With your authorization, I can organize the records you or your attorney receive and update the report.")
+
 
 # ------------------------------------------------------------------ intake form ----
-def intake_form(form_id="inq", heading_level="h2", preselect=""):
-    opts = "".join(
-        f'<option value="{s["id"]}"{" selected" if s["id"] == preselect else ""}>{escape(s["name"])}</option>'
-        for s in SERVICES)
+def intake_form(form_id="inq"):
+    groups = "".join(
+        f'<optgroup label="{escape(c["short"])}">' + "".join(
+            f'<option value="{r["id"]}">{escape(r["name"])}</option>' for r in c["rows"]) + "</optgroup>"
+        for c in CATEGORIES)
     return f"""<form class="inquiry" id="{form_id}" novalidate data-inquiry>
   <div class="form-status" role="alert" aria-live="assertive" tabindex="-1"></div>
   <div class="field">
@@ -53,14 +77,14 @@ def intake_form(form_id="inq", heading_level="h2", preselect=""):
   <div class="field">
     <label for="{form_id}-question">Your research question</label>
     <textarea id="{form_id}-question" name="question" required maxlength="4000" aria-describedby="{form_id}-question-hint {form_id}-question-err" placeholder="Example: My order was placed on April 2. Did the returns page say 60 days back then?"></textarea>
-    <span class="hint" id="{form_id}-question-hint">A few sentences is plenty. Please leave out confidential evidence, account passwords and anything you wouldn't put in an email. William will ask for what he needs.</span>
+    <span class="hint" id="{form_id}-question-hint">A few sentences is plenty. Please save sensitive files, confidential evidence and passwords for a delivery channel we agree on later.</span>
     <span class="err" id="{form_id}-question-err"></span>
   </div>
   <div class="field">
-    <label for="{form_id}-service">Service <span class="opt">(if you know it)</span></label>
+    <label for="{form_id}-service">Service <span class="opt">(optional)</span></label>
     <select id="{form_id}-service" name="service" aria-describedby="{form_id}-service-err">
-      <option value="other"{"" if preselect else " selected"}>Not sure yet</option>
-      {opts}
+      <option value="other" selected>Not sure / describe something else</option>
+      {groups}
     </select>
     <span class="err" id="{form_id}-service-err"></span>
   </div>
@@ -77,7 +101,8 @@ def intake_form(form_id="inq", heading_level="h2", preselect=""):
   </div>
   <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
   <div class="submit-row">
-    <p class="expect"><strong>What happens next:</strong> William reads your question, checks whether public sources can answer it, and replies by email with a proposed scope and price. Sending this costs nothing and commits you to nothing.</p>
+    {PRIVATE_NOTE}
+    <p class="expect"><strong>What happens next:</strong> William reads your question, checks whether it can be answered, and replies by email with a proposed scope, price and turnaround estimate. Sending this costs nothing and commits you to nothing.</p>
     <button class="btn btn-solid" type="submit">Send research request</button>
     <span class="err" id="{form_id}-form-err"></span>
   </div>
@@ -85,128 +110,122 @@ def intake_form(form_id="inq", heading_level="h2", preselect=""):
 </form>"""
 
 
+def examples_json():
+    """Example questions the form pre-fills (editable) when a service is chosen from the directory."""
+    data = {r["id"]: {"name": r["name"], "ask": r["ask"]} for r in ROWS}
+    data["_legacy"] = LEGACY
+    return f'<script type="application/json" id="svc-examples">{json.dumps(data, ensure_ascii=False)}</script>\n'
+
+
+def nine_card():
+    if NINE_DOLLAR_OPEN:
+        return """<div class="price-card"><div class="pn">Username Report (automated)</div><div class="pv">$9 <small>fixed</small></div>
+        <p>One username checked across 60 curated sites, delivered as a dated PDF. No human review. Pay once at checkout.</p>
+        <a class="btn" href="/username-report.html">See the $9 Username Report</a></div>"""
+    return """<div class="price-card"><div class="pn">Username Report (automated) · coming soon</div><div class="pv">$9 <small>soon</small></div>
+        <p>One username checked across 60 curated sites, delivered as a dated PDF, without a person reviewing it. Not open for orders yet.</p>
+        <a class="btn" href="/username-report.html">What it will include</a></div>"""
+
+
 # ---------------------------------------------------------------------- homepage ----
-QUESTIONS = [
-    ("A company changed its website after I complained.", "website-history", "Website history"),
-    ("Two stores are using the same product photos.", "image-provenance", "Image provenance"),
-    ("My SEO agency says it earned these backlinks. Can someone check?", "backlink-review", "Backlink review"),
-]
+FEATURED = ["two-websites", "website-history", "vendor-verification"]
 
 
 def home():
     qcards = "".join(
-        f'<a class="qcard" href="/services.html#{sid}"><span class="meta">Example question</span>'
-        f'<blockquote>“{escape(q)}”</blockquote><span class="tag">Service: <b>{escape(label)}</b> →</span></a>'
-        for q, sid, label in QUESTIONS)
+        f'<a class="qcard" href="/request.html?service={sid}"><span class="meta">{escape(BY_ID[sid]["cat_name"].split(",")[0])}</span>'
+        f'<blockquote>“{escape(BY_ID[sid]["ask"])}”</blockquote><span class="tag">Ask about this <b>→</b></span></a>'
+        for sid in FEATURED)
     ldj = ld({"@context": "https://schema.org", "@graph": [
         ORG, PERSON,
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "LodgeOSINT",
          "publisher": {"@id": f"{SITE}/#organization"}},
-        {"@type": "ProfessionalService", "@id": f"{SITE}/#service", "name": "LodgeOSINT open-source research",
+        {"@type": "ProfessionalService", "@id": f"{SITE}/#service", "name": "LodgeOSINT research",
          "provider": {"@id": f"{SITE}/#organization"}, "areaServed": "US", "url": f"{SITE}/",
-         "description": "Website history, storefront connections, image provenance, vendor verification and other public-source research, documented with dated sources."},
+         "description": "Factual research and document preparation: website history, business and vendor checks, image provenance, records chronologies. Written answers with dated sources."},
     ]})
     body = f"""<div class="wrap">
 <header class="hero">
   <div>
-    <div class="eyebrow">William Lodge LLC · Open-source research</div>
+    <div class="eyebrow">William Lodge · William Lodge LLC</div>
     <h1>What do you need <span class="u">documented</span>?</h1>
-    <p class="lede">I’m William Lodge. I research websites, businesses, images and public records. You get a written answer with dated sources and a clear account of what the evidence supports.</p>
+    <p class="lede">I research websites, businesses, images and public records, and deliver a written answer with dated sources.</p>
     <div class="ctas">
       <a class="btn btn-solid" href="/request.html">Start a research request</a>
       <a class="btn btn-ghost" href="/samples/two-websites.html">See a sample report</a>
     </div>
-    <p class="meta hero-meta">Public sources and material you choose to share · Scope and price agreed before you pay</p>
+    <p class="meta hero-meta">Public sources and material you authorize · scope and price agreed before you pay</p>
   </div>
   {samples_two.hero_panel()}
 </header>
 </div>
+
+<section class="band dark" id="experience" aria-labelledby="x-h" style="padding:clamp(48px,7vw,90px) 0">
+  <div class="wrap about">
+    <div>
+      <div class="sec-label">In my own words</div>
+      <h2 id="x-h" style="color:#f0f0f0">Events in order. Every point tied to a <span class="u">record</span>.</h2>
+    </div>
+    <div>
+      <blockquote style="font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.6;color:rgba(240,240,240,.9);border-left:3px solid var(--lime);padding-left:18px">{escape(EXPERIENCE)}</blockquote>
+      <p style="margin-top:18px"><a href="/about.html" style="color:var(--lime)">More about William →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="recent-work" aria-labelledby="r-h">
+  <div class="wrap about">
+    <div>
+      <div class="sec-label">Recent work</div>
+      <h2 id="r-h">Two websites, <span class="u">one question</span>.</h2>
+      <div class="prose"><p>{escape(RECENT)}</p>
+      <p class="meta" style="margin-top:14px">Client details, exhibits and fees stay private. Each new client gets a turnaround estimate after scoping.</p></div>
+    </div>
+    <div class="callout lime" style="margin-top:0">
+      <div class="sec-label">Fictional demonstration</div>
+      <h3 style="font-family:'Antic Didone',serif;font-size:1.7rem;text-transform:none;letter-spacing:0;font-weight:400">Two websites, one attribution question</h3>
+      <p style="margin:8px 0 16px">Invented domains and two dated records: what a redirect establishes, the earliest date the sources document it, and what it would take to identify the operator.</p>
+      <div class="ctas"><a class="btn btn-solid" href="/samples/two-websites.html">Read the demonstration</a><a class="btn btn-ghost" href="/method.html">The method</a></div>
+    </div>
+  </div>
+</section>
 
 <section class="band alt" id="questions" aria-labelledby="q-h">
   <div class="wrap">
     <div class="sec-head"><div class="sec-num">01</div><div><div class="sec-label">Questions people bring</div>
       <h2 id="q-h">Specific questions get <span class="u">useful</span> answers.</h2></div></div>
     <div class="qgrid">{qcards}</div>
-    <p class="meta qnote">These are examples of the kinds of questions I take on, not customer quotes. <a href="/services.html">See all ten services →</a></p>
-  </div>
-</section>
-
-<section class="band" id="samples" aria-labelledby="s-h">
-  <div class="wrap">
-    <div class="sec-head"><div class="sec-num">02</div><div><div class="sec-label">Sample reports</div>
-      <h2 id="s-h">Read my work <span class="u">before</span> you hire me.</h2></div></div>
-    <div class="about">
-      <div class="prose">
-        <p><strong>Two websites, one attribution question.</strong> Is a review site that ranks one shop #1 actually run by that shop? The sample splits the question into six claims, traces each to an exhibit, and labels it documented, supported inference or unresolved.</p>
-        <p style="margin-top:22px" class="ctas"><a class="btn btn-solid" href="/samples/two-websites.html">Open the two-website sample</a></p>
-        <p class="meta" style="margin-top:14px">Fictional sites · simulated exhibits · no account needed</p>
-        <p style="margin-top:22px"><strong>Also:</strong> a <a href="/samples/website-history.html">website history assessment</a> (a returns page that changed) and the automated <a href="/sample.html">$9 username dossier</a>. Every custom report follows <a href="/method.html">the Lodge OSINT Method</a>.</p>
-      </div>
-      <div class="facts">
-        <div class="fact"><span class="k">Direct answer first</span><span class="v">yes</span></div>
-        <div class="fact"><span class="k">Each claim labeled</span><span class="v">documented · inference · unresolved</span></div>
-        <div class="fact"><span class="k">Other explanation for each claim</span><span class="v">yes</span></div>
-        <div class="fact"><span class="k">Exhibits you can open</span><span class="v">7</span></div>
-        <div class="fact"><span class="k">Itemized delivery + follow-up</span><span class="v">yes</span></div>
-      </div>
-    </div>
+    <p class="qnote ctas" style="margin-top:22px"><a class="btn btn-solid" href="/services.html">See all services</a></p>
+    <p class="meta qnote">Examples of the kinds of questions I take on, not customer quotes. Each is subject to feasibility.</p>
   </div>
 </section>
 
 <section class="band dark" id="how" aria-labelledby="h-h">
   <div class="wrap">
-    <div class="sec-head"><div class="sec-num">03</div><div><div class="sec-label">How hiring works · what it costs</div>
+    <div class="sec-head"><div class="sec-num">02</div><div><div class="sec-label">How hiring works · what it costs</div>
       <h2 id="h-h" style="color:#f0f0f0">You know the price <span class="u">before</span> any work starts.</h2></div></div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Send your question</h3><p>Use the short form. Public links help; confidential material can wait.</p></div>
-      <div class="step"><div class="n">2</div><h3>I reply with scope</h3><p>I check whether public sources can answer it, then email a scope, a price and a delivery date. That reply is free.</p></div>
-      <div class="step"><div class="n">3</div><h3>You approve and pay</h3><p>If you want to go ahead, I send a Stripe invoice you can pay by card. Nothing is charged until you approve.</p></div>
-      <div class="step"><div class="n">4</div><h3>You get the report</h3><p>A written answer with dated sources, captures and a plain list of what the evidence doesn’t show.</p></div>
+      <div class="step"><div class="n">1</div><h3>Send your question</h3><p>Use the short form. Public links help; sensitive files can wait.</p></div>
+      <div class="step"><div class="n">2</div><h3>I reply with scope</h3><p>I check whether it can be answered, then email a scope, a price and a turnaround estimate. That reply is free.</p></div>
+      <div class="step"><div class="n">3</div><h3>You approve and pay</h3><p>If you go ahead, Stripe emails you an invoice you can pay by card. Nothing is charged until you approve.</p></div>
+      <div class="step"><div class="n">4</div><h3>You get the report</h3><p>A written answer with dated sources, exhibits and a plain list of what the evidence doesn’t show.</p></div>
     </div>
     <div class="prices">
       <div class="price-card hot">
         <div class="pn">Focused question</div>
         <div class="pv">from $95</div>
-        <p>One clear question about one website, business, image or record. I confirm the exact price and delivery date in writing before you pay.</p>
+        <p>One clear question about one website, business, image or record. I confirm the exact price and turnaround in writing before you pay.</p>
         <a class="btn btn-lime" href="/request.html">Ask for a quote</a>
       </div>
       <div class="price-card">
         <div class="pn">Larger project</div>
         <div class="pv">Quoted</div>
-        <p>Several sites, a timeline, a link audit or an exhibit set. You get a written scope and a fixed price for that scope.</p>
+        <p>Several sites, a chronology, a records review or an exhibit set. You get a written scope and a fixed price for that scope.</p>
         <a class="btn" href="/request.html?service=other">Describe the project</a>
       </div>
-      <div class="price-card">
-        <div class="pn">Username Report (automated)</div>
-        <div class="pv">$9 <small>fixed</small></div>
-        <p>One username checked across 60 curated sites, delivered as a dated PDF. No human review. Pay once at checkout.</p>
-        <a class="btn" href="/username-report.html">See the $9 Username Report</a>
-      </div>
+      {nine_card()}
     </div>
-    <p class="price-note">Custom work is paid by Stripe invoice after you approve the scope. I never ask for card details on this site, and the price doesn’t change unless you change the question.</p>
-  </div>
-</section>
-
-<section class="band" id="about" aria-labelledby="a-h">
-  <div class="wrap about">
-    <div>
-      <div class="sec-label">The researcher</div>
-      <h2 id="a-h">One person, <span class="u">accountable</span> for the answer.</h2>
-      <div class="prose">
-        <p>I’m William Lodge, based in Denver. I run William Lodge LLC, which operates LodgeOSINT and the free guide <a href="{COMPASS}">OSINTCompass</a>. I spent more than 25 years in AV production, live events and technology project management, where getting the details right and writing them down clearly was the job.</p>
-        <p>Every report separates what a source shows from what I infer, gives the date I saw it and lists what I couldn’t find.</p>
-      </div>
-    </div>
-    <div>
-      <div class="sec-label">What I don’t do</div>
-      <div class="facts">
-        <div class="fact"><span class="k">Find a private person’s home address or contacts</span><span class="v">no</span></div>
-        <div class="fact"><span class="k">Get into private accounts or messages</span><span class="v">no</span></div>
-        <div class="fact"><span class="k">Track anyone’s location</span><span class="v">no</span></div>
-        <div class="fact"><span class="k">Screen people for jobs, housing or credit</span><span class="v">no</span></div>
-        <div class="fact"><span class="k">Promise evidence will be admitted in court</span><span class="v">no</span></div>
-      </div>
-    </div>
+    <p class="price-note">Custom work is paid by a Stripe invoice after you approve the scope. I never ask for card details on this site.</p>
   </div>
 </section>
 
@@ -218,76 +237,87 @@ def home():
       {intake_form("home")}
     </div>
     <aside>
-      <div class="aside-box"><h3>Good to include</h3><ul><li>The page, shop, image or record you’re asking about</li><li>Dates that matter, like when you bought something</li><li>What you’ll use the answer for</li></ul></div>
-      <div class="aside-box"><h3>Leave out for now</h3><ul><li>Confidential documents and private correspondence</li><li>Passwords or account access</li><li>Anything you wouldn’t put in an email</li></ul></div>
-      <div class="aside-box"><h3>How I work</h3><p>Every report follows <a href="/method.html">the Lodge OSINT Method</a>: each claim is labeled documented, supported inference or unresolved.</p></div>
-      <div class="aside-box"><h3>Prefer email?</h3><p>Write to <a href="mailto:{CONTACT}">{CONTACT}</a>.</p></div>
+      <div class="aside-box"><h3>Good to include</h3><ul><li>The page, business, image or record you’re asking about</li><li>Dates that matter</li><li>What you’ll use the answer for</li></ul></div>
+      <div class="aside-box"><h3>Save for later</h3><ul><li>Sensitive files and private correspondence</li><li>Passwords or account access (I never need them)</li></ul></div>
+      <div class="aside-box"><h3>How I work</h3><p><a href="/method.html">The Lodge OSINT Method</a>: every claim labeled documented, supported inference or unresolved.</p></div>
+      <div class="aside-box"><h3>Prefer email?</h3><p><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
     </aside>
   </div>
 </section>
 """
     legacy = """<script>
 /* Old homepage fragments belonged to the $9 Username Report, which moved to /username-report.html. */
-(function(){var h=location.hash.slice(1);var old={request:1,pricing:1,process:1,compare:1,guardrails:1,what:1,sample:1,top:0};
+(function(){var h=location.hash.slice(1);var old={request:1,pricing:1,process:1,compare:1,guardrails:1,what:1,sample:1};
 if(old[h]){location.replace('/username-report.html#'+h);}})();
 </script>
 """
-    return (head("LodgeOSINT — Website history, evidence & open-source research by William Lodge",
-                 "Hire William Lodge for open-source research: website history, storefront connections, image provenance and vendor checks. A written answer with dated sources. Scope and price agreed first.",
-                 "/", extra=legacy, ld=ldj)
+    return (head("LodgeOSINT — research and documentation by William Lodge",
+                 "Hire William Lodge for factual research and document preparation: website history, business and vendor checks, image provenance and records chronologies, with dated sources.",
+                 "/", extra=legacy + examples_json(), ld=ldj)
             + nav("/") + body + footer())
 
 
 # ---------------------------------------------------------------------- services ----
 def services_page():
-    idx = "".join(f'<a href="#{s["id"]}">{escape(s["short"])}</a>' for s in SERVICES)
-    blocks = []
-    for i, s in enumerate(SERVICES, 1):
-        exam = "".join(f"<li>{escape(x)}</li>" for x in s["examine"])
-        sample = (f'<a class="btn btn-ghost" href="{s["sample"]}">See a sample report</a>' if s.get("sample") else "")
-        extra = ""
-        if s["id"] == "footprint-review":
-            extra = ('<a class="btn btn-ghost" href="/username-report.html">$9 Username Report (automated)</a>')
-        blocks.append(f"""<section class="svc" id="{s['id']}" aria-labelledby="{s['id']}-h">
-  <div>
-    <div class="sec-label">{i:02d} · Service</div>
-    <h2 id="{s['id']}-h">{escape(s['name'])}</h2>
-    <p class="ask">“{escape(s['ask'])}”</p>
-    <div class="acts">
-      <a class="btn btn-solid" href="/request.html?service={s['id']}">Ask about this</a>
-      {sample}{extra}
-    </div>
-  </div>
-  <dl>
-    <div><dt>What I examine</dt><dd><ul style="padding-left:18px;display:grid;gap:6px">{exam}</ul></dd></div>
-    <div><dt>What you receive</dt><dd>{escape(s['receive'])}</dd></div>
-    <div><dt>Limits</dt><dd>{escape(s['limits'])}</dd></div>
-    <div><dt>How it’s done</dt><dd><a href="/method.html">The Lodge OSINT Method</a>: every claim labeled documented, supported inference or unresolved.</dd></div>
-  </dl>
+    jump = "".join(f'<a href="#{c["id"]}">{escape(c["short"])}</a>' for c in CATEGORIES)
+    cats = []
+    for i, c in enumerate(CATEGORIES, 1):
+        rows = []
+        for r in c["rows"]:
+            extra = ""
+            if r.get("sample"):
+                extra += f' · <a href="{r["sample"]}">See a fictional demonstration</a>'
+            if r.get("extra"):
+                extra += f' · <a href="{r["extra"][0]}">{r["extra"][1]}</a>'
+            rows.append(f"""<li class="svc-row" id="{r['id']}">
+      <p class="ask" style="margin-bottom:8px">“{escape(r['ask'])}”</p>
+      <p><strong>What you get:</strong> {escape(r['deliver'])}</p>
+      <p class="acts" style="margin-top:12px"><a class="btn btn-solid" href="/request.html?service={r['id']}">Ask this question</a></p>
+      <p class="meta" style="margin-top:8px">{escape(r['name'])}{extra}</p>
+    </li>""")
+        trail = ""
+        if c["id"] == "counsel-support":
+            trail = f"""<div class="callout lime" id="when-the-public-trail-ends" style="margin-top:18px">
+      <h3>How we help when the public trail ends</h3>
+      <p style="margin-top:6px">{escape(TRAIL_ENDS)}</p>
+      <p class="meta" style="margin-top:12px">Factual research, documentation and official request channels only. Court filings for others, subpoenas, legal strategy, claim negotiation and promises that a provider will disclose records are outside this offer.</p>
+    </div>"""
+        cats.append(f"""<section class="svc-cat" id="{c['id']}" aria-labelledby="{c['id']}-h">
+  <div class="sec-label">{i:02d}</div>
+  <h2 id="{c['id']}-h" style="font-size:clamp(1.7rem,3.2vw,2.6rem)">{escape(c['name'])}</h2>
+  <ul class="svc-list">{''.join(rows)}</ul>{trail}
 </section>""")
     ldj = ld({"@context": "https://schema.org", "@graph": [ORG, {
         "@type": "ItemList", "name": "LodgeOSINT research services",
-        "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{SITE}/services.html#{s['id']}",
-                             "name": s["name"]} for i, s in enumerate(SERVICES, 1)]}]})
+        "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{SITE}/services.html#{c['id']}",
+                             "name": c["name"]} for i, c in enumerate(CATEGORIES, 1)]}]})
     body = f"""<div class="wrap">
-<header class="hero" style="grid-template-columns:1fr;padding-bottom:28px">
+<header class="hero" style="grid-template-columns:1fr;padding-bottom:20px">
   <div>
     <div class="eyebrow">Services · William Lodge LLC</div>
-    <h1 style="font-size:clamp(2.5rem,5.6vw,5rem)">Research services, <span class="u">question first</span>.</h1>
-    <p class="lede">Each service starts with a real question. I check public sources and anything you choose to share, then give you a written answer with dated sources. Focused questions start at $95; I quote every job before you pay.</p>
-    <nav class="svc-index" aria-label="Services on this page">{idx}</nav>
+    <h1 style="font-size:clamp(2.5rem,5.6vw,5rem)">What people <span class="u">ask me</span> to document.</h1>
+    <p class="lede">Each example shows a kind of question and what I’d deliver, subject to feasibility. Tap one to open the request form with it filled in, then edit it to fit. Focused questions start at $95; I quote every job before you pay.</p>
+    <nav class="svc-index" aria-label="Service categories">{jump}<a href="/request.html?service=other">Describe something else</a></nav>
   </div>
 </header>
-{''.join(blocks)}
-<div class="callout lime" style="margin:10px 0 clamp(56px,8vw,100px)">
-  <h3>Not sure which one fits?</h3>
-  <p style="margin-bottom:16px">Describe the question in your own words. I’ll tell you whether it can be answered and what it would cost, at no charge.</p>
-  <a class="btn btn-solid" href="/request.html?service=other">Start a research request</a>
+{''.join(cats)}
+<div class="callout" style="margin:10px 0 18px">
+  <h3>What I don’t do</h3>
+  <p>No doxxing or finding private people’s home details, no live tracking, no getting into private accounts, and no screening people for jobs, housing or credit. I work from public sources and material you’re authorized to share.</p>
+</div>
+<div class="callout lime" style="margin:0 0 clamp(56px,8vw,100px)">
+  <h3>Describe something else</h3>
+  <p style="margin-bottom:16px">Not on the list? Describe the question in your own words. I’ll tell you whether it can be answered and what it would cost, at no charge.</p>
+  <a class="btn btn-solid" href="/request.html?service=other">Describe something else</a>
 </div>
 </div>
+<script>
+/* Old anchors from the first services page keep working. */
+(function(){{var m={json.dumps(LEGACY)},h=location.hash.slice(1);if(m[h]){{location.replace('#'+m[h]);}}}})();
+</script>
 """
-    return (head("Research services — website history, image provenance, vendor checks | LodgeOSINT",
-                 "Ten open-source research services from William Lodge: what each one examines, what you receive and its limits. Quoted before you pay.",
+    return (head("Research services — websites, businesses, images, records | LodgeOSINT",
+                 "Example questions William Lodge researches, in six categories: websites and domains, businesses and vendors, images and identity, SEO, insurance files and records, and support for counsel.",
                  "/services.html", ld=ldj) + nav("/services.html") + body + footer())
 
 
@@ -299,36 +329,134 @@ def request_page():
     <div>
       <div class="eyebrow">Research request</div>
       <h1 id="r-h" style="font-size:clamp(2.4rem,5vw,4.4rem)">Start a <span class="u">research request</span>.</h1>
-      <p class="lede" style="margin-bottom:12px">Five short fields. William replies by email with a scope and a price. Nothing is charged until you approve.</p>
+      <p class="lede" style="margin-bottom:12px">Only your email and question are required. William replies with a scope, a price and a turnaround estimate. Nothing is charged until you approve.</p>
       <p class="svc-chosen" data-svc-note hidden></p>
       {intake_form("req")}
     </div>
     <aside>
-      <div class="aside-box"><h3>How it works</h3><ul><li>William checks whether public sources can answer the question.</li><li>He replies with a scope, a price and a delivery date. Focused questions start at $95.</li><li>If you go ahead, you pay a Stripe invoice by card. No card details are collected on this site.</li></ul></div>
-      <div class="aside-box"><h3>How the work is done</h3><p><a href="/method.html">The Lodge OSINT Method</a> · <a href="/samples/two-websites.html">a sample report</a></p></div>
-      <div class="aside-box"><h3>Want a fixed-price report instead?</h3><p>The automated <a href="/username-report.html">$9 Username Report</a> checks one username across 60 sites and doesn’t involve a person.</p></div>
-      <div class="aside-box"><h3>Not on the menu</h3><p>No home addresses of private people, no access to private accounts, no location tracking and no screening for jobs, housing or credit.</p></div>
-      <div class="aside-box"><h3>Prefer email?</h3><p><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
+      <div class="aside-box"><h3>How it works</h3><ul><li>William checks whether the question can be answered.</li><li>He replies with a scope, price and turnaround estimate. Focused questions start at $95.</li><li>If you go ahead, Stripe emails you an invoice you can pay by card. No card details are collected on this site.</li></ul></div>
+      <div class="aside-box"><h3>How the work is done</h3><p><a href="/method.html">The Lodge OSINT Method</a> · <a href="/samples/two-websites.html">a fictional demonstration</a></p></div>
+      <div class="aside-box"><h3>Not on the menu</h3><p>No doxxing, no private-account access, no location tracking and no screening for jobs, housing or credit.</p></div>
+      <div class="aside-box"><h3>Privacy</h3><p>Your question goes to William and is stored on our server, not in analytics or ad tools. <a href="/privacy.html">Privacy &amp; Trust</a></p></div>
     </aside>
   </div>
 </section>
 </div>
 """
     return (head("Start a research request | LodgeOSINT",
-                 "Send William Lodge your research question. He replies with a scope and price before any work starts.",
-                 "/request.html") + nav("/request.html") + body + footer())
+                 "Send William Lodge your research question. He replies with a scope, price and turnaround estimate before any work starts.",
+                 "/request.html", extra=examples_json()) + nav("/request.html") + body + footer())
+
+
+# -------------------------------------------------------------------------- about ----
+def about_page():
+    body = f"""<div class="wrap" style="padding-bottom:clamp(56px,8vw,100px)">
+<header class="hero" style="grid-template-columns:1fr;padding-bottom:20px">
+  <div><div class="eyebrow">About</div>
+  <h1 style="font-size:clamp(2.5rem,5.6vw,5rem)">William <span class="u">Lodge</span>.</h1>
+  <p class="lede">I research websites, businesses, images and public records, and deliver a written answer with dated sources. I run LodgeOSINT through William Lodge LLC in Denver, Colorado.</p></div>
+</header>
+<div class="about">
+  <div class="prose">
+    <div class="sec-label">Why I prepare files the way I do</div>
+    <blockquote style="font-family:'Antic Didone',serif;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.45;color:var(--ink);border-left:3px solid var(--lime-deep);padding-left:18px">{escape(EXPERIENCE)}</blockquote>
+    <p style="margin-top:22px">Those filings were my own matters. They also include a Colorado Open Records Act request and a supplemental statement documenting gaps in surveillance footage. Each one meant working out which record existed, who held it, which dates mattered, and stating plainly what was still missing.</p>
+    <p>The insurance work is career history: I co-owned an independent agency and held a property and casualty license then. I don’t hold an insurance license now, I don’t adjust or negotiate claims, and I’m not a lawyer. What carried over is the habit of building a file someone else can follow.</p>
+    <p class="ctas" style="margin-top:24px"><a class="btn btn-solid" href="/samples/chronology.html">See a sample chronology</a><a class="btn btn-ghost" href="/request.html">Start a research request</a></p>
+  </div>
+  <div>
+    <div class="sec-label">What I offer, and what I don’t</div>
+    <div class="facts">
+      <div class="fact"><span class="k">Factual research from public sources and material you authorize</span><span class="v">yes</span></div>
+      <div class="fact"><span class="k">Chronologies, exhibit indexes and research memos</span><span class="v">yes</span></div>
+      <div class="fact"><span class="k">Finding the right public office and request channel</span><span class="v">yes</span></div>
+      <div class="fact"><span class="k">Representing you in court or before an agency</span><span class="v">no</span></div>
+      <div class="fact"><span class="k">Legal advice, subpoenas or claim negotiation</span><span class="v">no</span></div>
+      <div class="fact"><span class="k">Promising evidence will be admitted</span><span class="v">no</span></div>
+      <div class="fact"><span class="k">Doxxing, tracking or private-account access</span><span class="v">no</span></div>
+    </div>
+    <p class="meta" style="margin-top:16px">LodgeOSINT is operated by William Lodge LLC · <a href="{COMPASS}">OSINTCompass</a> is my free guide to doing your own research.</p>
+  </div>
+</div>
+</div>
+"""
+    return (head("About William Lodge | LodgeOSINT",
+                 "William Lodge: research and file preparation shaped by his own filings and years co-owning an independent insurance agency. Factual research, not legal representation.",
+                 "/about.html", ld=ld({"@context": "https://schema.org", "@graph": [ORG, PERSON]}))
+            + nav("/about.html") + body + footer())
+
+
+# ------------------------------------------------------------------------ privacy ----
+def privacy_page():
+    body = f"""<div class="wrap" style="padding-bottom:clamp(56px,8vw,100px)">
+<header class="hero" style="grid-template-columns:1fr;padding-bottom:20px">
+  <div><div class="eyebrow">Privacy &amp; Trust · updated {UPDATED}</div>
+  <h1 style="font-size:clamp(2.5rem,5.6vw,5rem)">Your inquiry stays <span class="u">private</span>.</h1>
+  <p class="lede">We keep inquiries and reports private. We don’t sell your information or ask for Google reviews. This page says what LodgeOSINT collects, who sees it and how long it’s kept.</p></div>
+</header>
+<article class="doc" style="box-shadow:none">
+  <h2 style="margin-top:0;border:0;padding-top:0">Research requests</h2>
+  <ul>
+    <li><strong>What we collect:</strong> what you type into the request form: your email, your question, the service you pick, any public links and a deadline. The form doesn’t take file uploads.</li>
+    <li><strong>Where it goes:</strong> it’s saved in a database on our web server, then emailed to William. That email arrives in William’s inbox, which Google hosts.</li>
+    <li><strong>Who can see it:</strong> William. The database isn’t reachable from the web, and the private operator pages need a password.</li>
+    <li><strong>What we don’t do:</strong> your question, email and links aren’t sent to analytics, advertising or marketing tools, and aren’t put in web addresses. You won’t be added to a mailing list, and we don’t ask research clients for reviews.</li>
+    <li><strong>AI tools:</strong> we don’t put private case material into AI tools by default. If a tool would help with your matter, William will ask first.</li>
+  </ul>
+
+  <h2>Reports and files</h2>
+  <ul>
+    <li>Custom reports go to the recipients you name, through a delivery channel we agree on. We follow any handling restrictions you or your attorney set.</li>
+    <li>Reports and client files are never posted on this website and are kept out of search engines.</li>
+    <li>The $9 automated report can be downloaded only with its order ID plus the delivery email on the order.</li>
+  </ul>
+
+  <h2>Payments</h2>
+  <ul>
+    <li>Card payments happen on Stripe’s own pages. We never see or store your card number.</li>
+    <li>For custom work, Stripe emails you an invoice. Stripe keeps payment records under its own privacy policy. We keep billing records (name, email, amount, dates and a neutral description of the work) for as long as tax rules require, usually seven years.</li>
+  </ul>
+
+  <h2>How long we keep things</h2>
+  <ul>
+    <li><strong>Research requests that don’t become paid work:</strong> deleted from our database 12 months after they arrive.</li>
+    <li><strong>Requests that become paid work:</strong> kept with the billing record.</li>
+    <li><strong>$9 report orders:</strong> the name searched and the PDF are deleted about 90 days after delivery (a monthly cleanup).</li>
+    <li><strong>Email:</strong> copies of request emails stay in William’s inbox until he deletes them.</li>
+    <li><strong>Backups:</strong> copies of the website and database are taken before site changes and kept on the same server. If you ask us to delete your data, we remove it from those copies too.</li>
+  </ul>
+
+  <h2>Analytics on this site</h2>
+  <p>We use Umami (no cookies) and Google Analytics to count page views. They see which pages you visit, including the service named in a page address, but not what you type into the form.</p>
+
+  <h2>When we might have to share</h2>
+  <p>Only when the law requires it, such as a valid subpoena or court order. Where we’re allowed to, we’ll tell you first.</p>
+
+  <h2>Your choices</h2>
+  <p>To see, correct or delete what we hold about you, email <a href="mailto:{CONTACT}">{CONTACT}</a>. William reads that inbox and will confirm when it’s done.</p>
+
+  <h2>Hosting and email</h2>
+  <p>The website and database run on a virtual server we administer. Request notifications are sent by our server’s own mail system to William’s inbox. Stripe handles payments.</p>
+
+  <p class="meta" style="margin-top:28px">OSINTCompass, our free research guide, has its own <a href="{COMPASS}privacy/">privacy page</a>. When you follow a “Hire a researcher” link from OSINTCompass, only the service you clicked is passed along.</p>
+</article>
+</div>
+"""
+    return (head("Privacy & Trust | LodgeOSINT",
+                 "What LodgeOSINT collects, who sees it, how long it’s kept, and how Stripe, email and hosting are used. We don’t sell data or ask clients for reviews.",
+                 "/privacy.html") + nav("/privacy.html") + body + footer())
 
 
 # ------------------------------------------------------------- legacy $9 homepage ----
 def username_report():
-    src = (Path(__file__).resolve().parent / "legacy-home.html").read_text()
-    s = src
+    s = (Path(__file__).resolve().parent / "legacy-home.html").read_text()
     s = s.replace('<link rel="canonical" href="https://lodgeosint.com/">',
                   '<link rel="canonical" href="https://lodgeosint.com/username-report.html">')
     s = s.replace('<meta property="og:url" content="https://lodgeosint.com/">',
                   '<meta property="og:url" content="https://lodgeosint.com/username-report.html">')
     s = s.replace("<title>LodgeOSINT — Digital Footprint Reports</title>",
-                  "<title>$9 Username Report — Digital Footprint Reports | LodgeOSINT</title>")
+                  "<title>$9 Username Report — Digital Footprint Reports | LodgeOSINT</title>" if NINE_DOLLAR_OPEN else
+                  "<title>$9 Username Report (coming soon) | LodgeOSINT</title>")
     s = s.replace('"@id": "https://lodgeosint.com/#webpage",\n   "url": "https://lodgeosint.com/",',
                   '"@id": "https://lodgeosint.com/username-report.html#webpage",\n   "url": "https://lodgeosint.com/username-report.html",')
     s = s.replace('"name": "LodgeOSINT",\n   "url": "https://lodgeosint.com/",\n   "founder"',
@@ -336,46 +464,76 @@ def username_report():
     s = s.replace('<a class="wordmark" href="#top">', '<a class="wordmark" href="/">')
     s = s.replace('<div class="navlinks">\n    <a href="/sample.html">Sample Dossier</a>',
                   '<div class="navlinks">\n    <a href="/">Research services</a>\n    <a href="/sample.html">Sample Dossier</a>')
-    s = s.replace("Order a Report</a>\n  </div>\n  <div class=\"nav-status\">",
-                  "Order — $9</a>\n  </div>\n  <div class=\"nav-status\">")
-    s = s.replace('<div class="eyebrow">Case File №001 — Digital Footprint Reports</div>',
-                  '<div class="eyebrow">$9 Username Report — automated, fixed price</div>')
-    s = s.replace('<a class="btn btn-solid" href="#request">Request a Report</a>',
-                  '<a class="btn btn-solid" href="/order.html">Order the $9 report</a>')
-    s = s.replace('<a class="btn btn-solid" href="#request">Request — $9</a>',
-                  '<a class="btn btn-solid" href="/order.html">Order — $9</a>')
-    s = s.replace('Order a Report →</a>', 'Order the $9 Report →</a>')
-    s = s.replace("""<div class="hero-meta">Defensive OSINT only""",
-                  """<p class="hero-sub" style="margin:26px 0 0;font-size:15.5px">Need a person to research a website, business or image instead? <a href="/services.html" style="color:inherit">See research services</a>.</p>
-    <div class="hero-meta">Defensive OSINT only""")
     s = s.replace('<div class="f">© 2026 LodgeOSINT · William Lodge</div>',
                   '<div class="f">© 2026 William Lodge LLC · operator of LodgeOSINT</div>')
     s = s.replace('<div class="f">Defensive OSINT · Authorized Use Only</div>',
-                  '<div class="f"><a href="/">Research services</a> · <a href="https://osintcompass.com/">Free OSINT tools &amp; guides</a></div>')
-    for needle in ['href="/order.html">Order the $9 report', 'Research services</a>\n    <a href="/sample.html">',
-                   'username-report.html#webpage', 'William Lodge LLC · operator']:
+                  '<div class="f"><a href="/">Research services</a> · <a href="/privacy.html">Privacy &amp; Trust</a> · <a href="https://osintcompass.com/">Free OSINT tools &amp; guides</a></div>')
+    s = s.replace("""<div class="hero-meta">Defensive OSINT only""",
+                  """<p class="hero-sub" style="margin:26px 0 0;font-size:15.5px">Need a person to research a website, business or image instead? <a href="/services.html" style="color:inherit">See research services</a>.</p>
+    <div class="hero-meta">Defensive OSINT only""")
+    # Legacy line conflicted with the no-screening rule; William asked to fix all open issues (2026-12-15).
+    s = s.replace("Vetting a seller, a date, a hire, an applicant — fine.",
+                  "Checking a seller, a business or your own handle — fine. Screening people for jobs, housing or credit — not offered.")
+    if NINE_DOLLAR_OPEN:
+        s = s.replace('<a class="btn btn-solid" href="#request">Request a Report</a>', '<a class="btn btn-solid" href="/order.html">Order the $9 report</a>')
+        s = s.replace('<a class="btn btn-solid" href="#request">Request — $9</a>', '<a class="btn btn-solid" href="/order.html">Order — $9</a>')
+        s = s.replace('<div class="eyebrow">Case File №001 — Digital Footprint Reports</div>', '<div class="eyebrow">$9 Username Report — automated, fixed price</div>')
+    else:
+        s = s.replace('<div class="eyebrow">Case File №001 — Digital Footprint Reports</div>',
+                      '<div class="eyebrow">$9 Username Report — coming soon</div>')
+        s = s.replace('<main>\n', '<main>\n<div class="soon-bar" style="background:#d4ff00;border-bottom:1px solid #0a0a0a;padding:12px 20px;margin-top:64px;text-align:center;font-family:\'IBM Plex Mono\',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:5">The $9 Username Report is coming soon. Orders aren’t open yet. · <a href="/request.html" style="color:inherit">Hire a researcher instead</a></div>\n', 1)
+        s = s.replace("</body>", NINE_SOON_JS + "</body>", 1)
+    for needle in ['username-report.html#webpage', 'William Lodge LLC · operator', 'Screening people for jobs']:
         assert needle in s, needle
+    assert "a hire, an applicant" not in s
     return s
+
+
+# Turns every order link/button on the legacy $9 page into a disabled "Coming soon" label at load time,
+# so it stays correct even where the legacy markup varies. Hrefs it catches: /order.html and #request.
+NINE_SOON_JS = """<script>
+(function(){
+  document.querySelectorAll('a[href="/order.html"],a[href^="/order.html?"],a[href="#request"],a[href="/#request"]').forEach(function(a){
+    var s=document.createElement('span');s.className=a.className;s.setAttribute('aria-disabled','true');
+    s.style.cssText=(a.getAttribute('style')||'')+';opacity:.55;cursor:default';s.textContent='Coming soon';a.replaceWith(s);
+  });
+  document.querySelectorAll('.nav-status').forEach(function(n){n.innerHTML='<span class="pulse"></span>COMING SOON';});
+})();
+</script>
+"""
 
 
 # ----------------------------------------------------------------------- sitemap ----
 def sitemap():
-    urls = [("/", UPDATED), ("/services.html", UPDATED), ("/request.html", UPDATED), ("/samples/", UPDATED),
-            ("/samples/two-websites.html", UPDATED), ("/samples/website-history.html", UPDATED), ("/method.html", UPDATED), ("/username-report.html", UPDATED),
-            ("/sample.html", "2026-11-13"), ("/methodology.html", "2026-11-13"), ("/order.html", "2026-11-13"),
-            ("/terms.html", "2026-10-14")]
+    urls = [("/", UPDATED), ("/services.html", UPDATED), ("/request.html", UPDATED), ("/about.html", UPDATED),
+            ("/method.html", UPDATED), ("/privacy.html", UPDATED), ("/samples/", UPDATED),
+            ("/samples/two-websites.html", UPDATED), ("/samples/chronology.html", UPDATED),
+            ("/samples/website-history.html", UPDATED), ("/username-report.html", UPDATED),
+            ("/sample.html", "2026-11-13"), ("/methodology.html", UPDATED), ("/terms.html", "2026-10-14")]
     rows = "\n".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n'
+
+
+def backend_catalog():
+    lines = ['"""GENERATED by site-src/build.py from site-src/services.py. Do not edit by hand."""', "", "SERVICES = {"]
+    for r in ROWS:
+        lines.append(f"    {r['id']!r}: {(r['cat_name'].split(',')[0] + ': ' + r['name'])!r},")
+    lines.append("    'other': 'Something else / not sure',")
+    lines.append("}")
+    lines.append(f"LEGACY = {LEGACY!r}")
+    return "\n".join(lines) + "\n"
 
 
 if __name__ == "__main__":
     write("index.html", home())
     write("services.html", services_page())
     write("request.html", request_page())
-    write("username-report.html", username_report())
-    for rel, html in samples.pages():
-        write(rel, html)
+    write("about.html", about_page())
+    write("privacy.html", privacy_page())
     write("method.html", method.page())
-    for rel, html in samples_two.pages():
-        write(rel, html)
+    write("username-report.html", username_report())
+    for mod in (samples, samples_two, samples_chrono):
+        for rel, html in mod.pages():
+            write(rel, html)
     write("sitemap.xml", sitemap())
+    write("backend/app/service_catalog.py", backend_catalog())

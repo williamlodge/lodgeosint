@@ -293,8 +293,9 @@ def main():
         else:
             # retry any research-request email that failed to reach the operator
             try:
-                from .inquiries import resend_pending
+                from .inquiries import purge_unbilled, resend_pending
                 resend_pending()
+                purge_unbilled()
             except Exception as e:  # noqa: BLE001
                 print(f"[worker] inquiry resend skipped: {type(e).__name__}")
             processed = process_one_order(db)

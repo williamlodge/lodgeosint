@@ -33,7 +33,7 @@ EXHIBITS = [
     dict(id="T1", file="t1-redirect-chain.html", kind="Researcher’s capture of a redirect chain (simulated)",
          when="2026-11-03 10:14 MST (UTC−07:00)", utc="2026-11-03T17:14Z", url=f"https://{REV}/go/tidewater",
          text=f"GET https://{REV}/go/tidewater\nHTTP/1.1 302 Found\nLocation: https://{SHOP}/?ref=harborlight\n\nGET https://{SHOP}/?ref=harborlight\nHTTP/1.1 200 OK",
-         method="Requested with a clean browser profile and a command-line client; headers saved."),
+         method="Requested with a clean browser profile and a command-line client; headers saved. The earliest public web-archive copy of the same link that shows this redirect is dated 2025-03-18."),
     dict(id="T2", file="t2-affiliate-program.html", kind="Researcher’s capture of a web page (simulated)",
          when="2026-11-03 10:20 MST (UTC−07:00)", utc="2026-11-03T17:20Z", url=f"https://{SHOP}/pages/affiliates",
          text="Earn 8% on every sale you refer. Any blog, creator or review site can join. Apply in two minutes.",
@@ -88,7 +88,7 @@ CLAIMS = [
 
 def hero_panel():
     return f"""<aside class="panel" aria-label="Excerpt from the two-website sample report">
-    <div class="panel-bar"><i></i><i></i><i></i><span class="panel-title">Sample · two websites, one attribution question</span></div>
+    <div class="panel-bar"><i></i><i></i><i></i><span class="panel-title">Fictional demonstration · two websites</span></div>
     <div class="panel-body">
       <div class="panel-k">Research question</div>
       <p class="panel-q">Is the review site that ranks one paddle shop #1 actually run by that shop?</p>
@@ -96,7 +96,7 @@ def hero_panel():
       <div class="obs"><time datetime="2026-11-03T10:40-07:00">2026-11-03<br>10:40 MST</time><p>Both sites load the same analytics ID. <span class="mono" style="color:var(--w2)">[T5] supported inference</span></p></div>
       <div class="open-pt"><div class="panel-k">Unresolved</div><p>Who owns the review site. No public record names its operator.</p></div>
     </div>
-    <div class="panel-foot"><a href="/samples/two-websites.html">Read the full sample →</a><span>Fictional sites · simulated exhibits</span></div>
+    <div class="panel-foot"><a href="/samples/two-websites.html">Read the full sample →</a><span>Fictional demonstration</span></div>
   </aside>"""
 
 
@@ -124,9 +124,9 @@ def _report():
 <article class="doc">
   <div class="doc-head">
     <div class="doc-brand">LODGEOSINT<small>ATTRIBUTION ASSESSMENT · REF LO-SAMPLE-AT-01</small></div>
-    <div class="sim">Sample · fictional case</div>
+    <div class="sim">Fictional demonstration</div>
   </div>
-  <p class="callout lime" style="margin:0 0 22px;font-size:15px"><strong>This is a sample.</strong> Both websites, the client, the dates, the analytics ID and every exhibit are invented to show the method. <span class="mono">.example</span> domains are reserved and don’t exist.</p>
+  <p class="callout lime" style="margin:0 0 22px;font-size:15px"><strong>Fictional demonstration.</strong> Both websites, the client, the dates, the analytics ID and every exhibit are invented to show the method. <span class="mono">.example</span> domains are reserved and don’t exist.</p>
   <h1>Two websites, one attribution question</h1>
   <dl class="kv">
     <dt>Prepared for</dt><dd>Sample client (fictional), a competing paddle shop</dd>
@@ -141,8 +141,22 @@ def _report():
   <h2>2. Answer</h2>
   <p class="finding">Public sources <strong>document</strong> a referral link and a shared media contact between the two sites, and <strong>support the inference</strong> that one party administers analytics for both. They <strong>do not establish</strong> that the store owns, writes or pays for the review site. The record most likely to change this answer is the account holder behind the shared analytics ID or the review site’s hidden registrant. Neither is public.</p>
 
+  <h2>Chronology</h2>
+  <p style="font-size:15px;color:var(--ink-3)">Two dates are kept apart: when something happened, and when a source recorded it.</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th scope="col">Event date</th><th scope="col">What happened</th><th scope="col">Recorded by</th></tr></thead>
+    <tbody>
+      <tr><td class="m">2024-01-30</td><td>Tidewater Paddle Co. LLC formed</td><td>State registry, searched 2026-11-03 [<a href="/samples/exhibits/t7-business-search.html">T7</a>]</td></tr>
+      <tr><td class="m">2025-01-14</td><td>Review site’s domain registered (owner hidden)</td><td>RDAP, retrieved 2026-11-03 [<a href="/samples/exhibits/t4-registration-records.html">T4</a>]</td></tr>
+      <tr><td class="m">by 2025-03-18</td><td><strong>Earliest date the sources document the redirect</strong> to the store</td><td>Public web-archive copy (noted in [<a href="/samples/exhibits/t1-redirect-chain.html">T1</a>])</td></tr>
+      <tr><td class="m">2025-06-02 to 06-03</td><td>Same press release published three times</td><td>News sites, captured 2026-11-03 [<a href="/samples/exhibits/t6-syndicated-articles.html">T6</a>]</td></tr>
+      <tr><td class="m">2026-11-03</td><td>Redirect and shared press contact still live</td><td>My captures [<a href="/samples/exhibits/t1-redirect-chain.html">T1</a>] [<a href="/samples/exhibits/t3-contact-page.html">T3</a>]</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:15px">“By 2025-03-18” means the redirect existed then; it may have started earlier, before the archive looked.</p>
+
   <h2>3. The observable link between the sites</h2>
-  <p>Readers who click “Buy” on the review site are redirected to the store with <span class="mono">?ref=harborlight</span> [<a href="/samples/exhibits/t1-redirect-chain.html">T1</a>], and the review site’s contact page sends media inquiries to the store’s press address [<a href="/samples/exhibits/t3-contact-page.html">T3</a>]. Those two facts are what prompted the question. Each has an innocent explanation, tested below.</p>
+  <p>Readers who click “Buy” on the review site are redirected to the store with <span class="mono">?ref=harborlight</span> [<a href="/samples/exhibits/t1-redirect-chain.html">T1</a>], and the review site’s contact page sends media inquiries to the store’s press address [<a href="/samples/exhibits/t3-contact-page.html">T3</a>]. Those two inspectable records are what prompted the question. A redirect establishes that, on the date it was recorded, the review site’s server was set up to send readers to the store. It doesn’t establish who set it up or why. Each record has an innocent explanation, tested below.</p>
 
   <h2>4. Source comparison, claim by claim</h2>
   <div class="tbl-wrap"><table class="tbl claims" style="min-width:660px">
@@ -178,10 +192,11 @@ def _report():
     <li>The analytics account owner, the domain registrant, or hosting account records. These aren’t public. Getting them would take legal process, so that’s a step for the client and their attorney, not further research.</li>
     <li>If a disclosure or record appears, I’d add it as a dated update to this report, keeping the original observations.</li>
   </ul>
+  <p>Which path fits depends on the record. The redirect could be captured directly. The review site’s registrant could export their own account history if they chose to. The analytics or billing records of a third party would need counsel’s involvement. Follow-up work is quoted separately. <a href="/services.html#when-the-public-trail-ends">How we help when the public trail ends</a></p>
 
   <h2>Method</h2>
   <p>This sample follows <a href="/method.html">the Lodge OSINT Method</a>: define the question, preserve the sources, test each explanation, state the limits, deliver and follow through.</p>
-  <div class="doc-foot"><span>LodgeOSINT · William Lodge LLC</span><span>Sample report · fictional case · simulated exhibits</span></div>
+  <div class="doc-foot"><span>LodgeOSINT · William Lodge LLC</span><span>Fictional demonstration · simulated exhibits</span></div>
 </article>
 <div class="callout no-print" style="max-width:880px;margin:28px auto 0">
   <h3>Wondering who is behind a website?</h3>
@@ -198,8 +213,8 @@ def _report():
 def _exhibit(e):
     body = f"""<div class="wrap" style="padding:clamp(24px,4vw,48px) clamp(16px,4vw,56px) clamp(48px,7vw,90px)">
 <article class="doc">
-  <div class="doc-head"><div class="doc-brand">EXHIBIT {e['id']}<small>LO-SAMPLE-AT-01 · TWO WEBSITES, ONE ATTRIBUTION QUESTION</small></div><div class="sim">Simulated exhibit</div></div>
-  <p class="callout lime" style="margin:0 0 18px;font-size:15px"><strong>Simulation.</strong> Made up for a sample report. The sites and domains are fictional; this is not a real capture.</p>
+  <div class="doc-head"><div class="doc-brand">EXHIBIT {e['id']}<small>LO-SAMPLE-AT-01 · TWO WEBSITES, ONE ATTRIBUTION QUESTION</small></div><div class="sim">Fictional demonstration</div></div>
+  <p class="callout lime" style="margin:0 0 18px;font-size:15px"><strong>Fictional demonstration.</strong> A simulated exhibit made up for a sample report. The sites and domains are fictional; this is not a real capture.</p>
   <dl class="kv">
     <dt>Exhibit ID</dt><dd class="mono">{e['id']}</dd>
     <dt>Type</dt><dd>{e['kind']}</dd>
@@ -213,7 +228,7 @@ def _exhibit(e):
     {e['frame']}
   </figure>
   <p class="no-print" style="margin-top:22px"><a href="/samples/two-websites.html">← Back to the sample report</a></p>
-  <div class="doc-foot"><span>Exhibit {e['id']} · simulated</span><span>LodgeOSINT sample</span></div>
+  <div class="doc-foot"><span>Exhibit {e['id']} · fictional demonstration</span><span>LodgeOSINT sample</span></div>
 </article>
 </div>
 """

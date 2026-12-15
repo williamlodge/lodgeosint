@@ -26,7 +26,7 @@ import sqlite3
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 
 from fastapi import APIRouter, HTTPException, Request
@@ -36,18 +36,11 @@ from . import config
 
 # Stable service identifiers. Shared with services.html, request.html and the
 # OSINTCompass referral links. Do not rename an id once published; add a new one.
-SERVICES = {
-    "website-history": "Website history and evidence",
-    "storefront-connections": "Domain and storefront connections",
-    "image-provenance": "Image and listing provenance",
-    "vendor-verification": "Vendor and business verification",
-    "brand-impersonation": "Brand impersonation and copied content",
-    "backlink-review": "SEO and backlink review",
-    "records-timeline": "Public records and event timelines",
-    "legal-media-support": "Research support for attorneys and journalists",
-    "footprint-review": "Authorized digital footprint review (manual)",
-    "other": "Not sure / unusual or mixed request",
-}
+from .service_catalog import LEGACY as _LEGACY, SERVICES as _CATALOG
+
+# Generated from site-src/services.py; earlier ids (still linked from older pages/emails) stay valid.
+SERVICES = dict(_CATALOG)
+SERVICES.update({old: _CATALOG[new] for old, new in _LEGACY.items()})
 SOURCES = {"lodgeosint", "osintcompass"}
 
 OPERATOR_TO = os.environ.get("LODL_INQUIRY_TO", "hello@lodgeosint.com")
@@ -231,6 +224,24 @@ def _notify(inq: dict) -> bool:
         c.commit()
         print(f"[inquiry] notified operator about {inq['ref']}")
         return True
+    finally:
+        c.close()
+
+
+def purge_unbilled(days: int = 365) -> int:
+    """Privacy page promise: research requests that never became paid work are deleted 12 months after arrival."""
+    c = _conn()
+    try:
+        has_billing = c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='billing'").fetchone()
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat(timespec="seconds")
+        q = "DELETE FROM inquiries WHERE created_at < ?"
+        if has_billing:
+            q += " AND ref NOT IN (SELECT inquiry_ref FROM billing)"
+        n = c.execute(q, (cutoff,)).rowcount
+        c.commit()
+        if n:
+            print(f"[inquiries] purged {n} request(s) older than {days} days with no invoice")
+        return n
     finally:
         c.close()
 

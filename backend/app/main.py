@@ -83,7 +83,7 @@ def healthz():
 def create_order(body: OrderIn, request: Request):
     # Sales pause switch: while this file exists, no new orders are taken.
     if (config.DATA_DIR / "SALES_PAUSED").exists():
-        raise HTTPException(503, "Orders are paused right now. Please check back soon, or email support@lodgeosint.com.")
+        raise HTTPException(503, "The $9 report is coming soon; orders are not open yet. For research by a person, see https://lodgeosint.com/request.html")
     if _limited(request.client.host if request.client else "unknown"):
         raise HTTPException(429, "rate limited — try again in a few minutes")
 

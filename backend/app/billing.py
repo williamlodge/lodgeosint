@@ -545,7 +545,7 @@ def ops_inquiry(ref: str, request: Request):
     rev = open_rev["quote_rev"] if open_rev else (bills[-1]["quote_rev"] + 1 if bills else 1)
     pre = open_rev or {}
     svc = SERVICES.get(r["service"], "Research")
-    desc = pre.get("description") or f"Public-source research: {svc.split(' (')[0]}"
+    desc = pre.get("description") or "Public-source research assessment"
     due = pre.get("due_date") or default_due().isoformat()
     amount = f'{pre["amount_cents"] / 100:.2f}' if pre.get("amount_cents") else ""
     body = f"""<h1>{_e(ref)}</h1>

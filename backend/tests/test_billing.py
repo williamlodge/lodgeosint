@@ -221,7 +221,7 @@ def test_ops_pages_require_login_and_csrf():
     r = cl.post("/ops/login", data={"password": "pw-for-tests"}, follow_redirects=False)
     assert r.status_code == 303
     page = cl.get(f"/ops/i/{ref}").text
-    assert "Public-source research: Domain and storefront connections" in page
+    assert "Public-source research assessment" in page
     tok = page.split('name="t" value="')[1].split('"')[0]
     assert cl.post(f"/ops/i/{ref}/review", data={"t": "bad", "rev": 1, "email": "a@b.co", "description": "x",
                                                  "amount": "295", "due": "2027-01-05"}).status_code == 403

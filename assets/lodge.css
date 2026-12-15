@@ -257,3 +257,14 @@ ins{background:rgba(212,255,0,.55);text-decoration:none}
   table.claims tr{border:1px solid var(--line);background:#fff;padding:14px;margin-bottom:12px}
   table.claims td{border:0;padding:4px 0}
 }
+
+/* ---- service directory v2 (six categories of example questions) ---- */
+.svc-cat{border-top:1px solid var(--ink);padding:clamp(32px,5vw,56px) 0;scroll-margin-top:80px}
+.svc-list{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.svc-row{background:var(--card);border:1px solid var(--line);padding:20px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.svc-row:target{border-color:var(--ink);box-shadow:0 0 0 3px var(--lime)}
+.svc-row .ask{font-family:'Antic Didone',serif;font-size:clamp(1.15rem,1.7vw,1.35rem);line-height:1.32;border-left:3px solid var(--lime-deep);padding-left:14px}
+.svc-row p{font-size:15.5px}
+.svc-row .acts{margin-top:auto!important;padding-top:12px}
+.svc-row .acts .btn{width:100%;justify-content:center}
+@media(max-width:760px){.svc-list{grid-template-columns:1fr}}

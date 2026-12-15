@@ -66,7 +66,7 @@ def _report():
 <article class="doc">
   <div class="doc-head">
     <div class="doc-brand">LODGEOSINT<small>WEBSITE HISTORY ASSESSMENT · REF LO-SAMPLE-WH-01</small></div>
-    <div class="sim">Sample · fictional case</div>
+    <div class="sim">Fictional demonstration</div>
   </div>
   <p class="callout lime" style="margin:0 0 22px;font-size:15px"><strong>This is a sample.</strong> The shop, the client, the dates and every exhibit are invented to show the format. <span class="mono">{DOMAIN}</span> is a reserved test domain that doesn’t exist.</p>
   <h1>Returns policy wording, March–June 2026</h1>
@@ -194,7 +194,7 @@ def _index():
 <header class="hero" style="grid-template-columns:1fr;padding-bottom:20px">
   <div><div class="eyebrow">Sample reports</div>
   <h1 style="font-size:clamp(2.5rem,5.6vw,5rem)">See the <span class="u">output</span> first.</h1>
-  <p class="lede">Custom research and the automated report, side by side. Both are fictional and labeled; neither contains a real client’s material.</p></div>
+  <p class="lede">Fictional demonstrations of custom research, plus the format of the automated report. None contains a real client’s material.</p></div>
 </header>
 <div class="prices" style="grid-template-columns:repeat(2,1fr);margin-top:0">
   <div class="price-card hot">
@@ -208,7 +208,12 @@ def _index():
     <a class="btn" href="/samples/website-history.html">Open the website history sample</a>
   </div>
   <div class="price-card">
-    <div class="pn">Automated · $9 Username Report dossier</div>
+    <div class="pn">Custom research · Claim chronology</div>
+    <p>A stalled insurance contents claim put in date order: every entry tied to a document, recollections kept separate, missing acknowledgments listed.</p>
+    <a class="btn" href="/samples/chronology.html">Open the sample chronology</a>
+  </div>
+  <div class="price-card">
+    <div class="pn">Automated · $9 Username Report dossier (coming soon)</div>
     <p>The seven-page PDF format of the automated username check: accounts found across 60 sites, verification marks, blocked sites and limitations.</p>
     <a class="btn" href="/sample.html">Open the username report sample</a>
   </div>
@@ -218,7 +223,7 @@ def _index():
 <style>@media(max-width:900px){.prices{grid-template-columns:1fr!important}}</style>
 """
     return (head("Sample reports | LodgeOSINT",
-                 "Fictional, labeled samples of LodgeOSINT work: a website history assessment and the $9 automated username report.",
+                 "Fictional, labeled samples of LodgeOSINT work: a two-website attribution assessment, a website history assessment, a claim chronology and the $9 automated report format.",
                  "/samples/") + nav("/samples/") + body + footer())
 
 

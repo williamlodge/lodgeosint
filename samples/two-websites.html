@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/lodge.css?v=2026-12-15">
+<link rel="stylesheet" href="/assets/lodge.css?v=2026-12-15b">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -35,7 +35,7 @@
 <nav class="site-nav" aria-label="Main">
   <a class="wordmark" href="/"><span class="dot" aria-hidden="true"></span>LODGEOSINT</a>
   <div class="navlinks">
-    <a href="/services.html">Services</a><a href="/samples/" aria-current="page">Samples</a><a href="/method.html">Method</a><a href="/#how">Pricing</a><a href="/username-report.html">$9 Username Report</a>
+    <a href="/services.html">Services</a><a href="/samples/" aria-current="page">Samples</a><a href="/method.html">Method</a><a href="/about.html">About</a><a href="/#how">Pricing</a>
     <a class="btn btn-solid" href="/request.html">Start a request</a>
   </div>
   <details class="menu">
@@ -45,9 +45,10 @@
       <a href="/services.html">Services<small>What I research and what you get</small></a>
       <a href="/samples/">Sample reports</a>
       <a href="/method.html">The Lodge OSINT Method</a>
+      <a href="/about.html">About William</a>
       <a href="/#how">How hiring works &amp; pricing</a>
-      <a href="/username-report.html">$9 Username Report<small>Automated, fixed price</small></a>
-      <a href="/status.html">Track a $9 order</a>
+      <a href="/privacy.html">Privacy &amp; Trust</a>
+      <a href="/username-report.html">$9 Username Report<small>Coming soon</small></a>
       <a href="https://osintcompass.com/">Free OSINT tools &amp; guides<small>osintcompass.com</small></a>
     </div>
   </details>
@@ -58,9 +59,9 @@
 <article class="doc">
   <div class="doc-head">
     <div class="doc-brand">LODGEOSINT<small>ATTRIBUTION ASSESSMENT · REF LO-SAMPLE-AT-01</small></div>
-    <div class="sim">Sample · fictional case</div>
+    <div class="sim">Fictional demonstration</div>
   </div>
-  <p class="callout lime" style="margin:0 0 22px;font-size:15px"><strong>This is a sample.</strong> Both websites, the client, the dates, the analytics ID and every exhibit are invented to show the method. <span class="mono">.example</span> domains are reserved and don’t exist.</p>
+  <p class="callout lime" style="margin:0 0 22px;font-size:15px"><strong>Fictional demonstration.</strong> Both websites, the client, the dates, the analytics ID and every exhibit are invented to show the method. <span class="mono">.example</span> domains are reserved and don’t exist.</p>
   <h1>Two websites, one attribution question</h1>
   <dl class="kv">
     <dt>Prepared for</dt><dd>Sample client (fictional), a competing paddle shop</dd>
@@ -75,8 +76,22 @@
   <h2>2. Answer</h2>
   <p class="finding">Public sources <strong>document</strong> a referral link and a shared media contact between the two sites, and <strong>support the inference</strong> that one party administers analytics for both. They <strong>do not establish</strong> that the store owns, writes or pays for the review site. The record most likely to change this answer is the account holder behind the shared analytics ID or the review site’s hidden registrant. Neither is public.</p>
 
+  <h2>Chronology</h2>
+  <p style="font-size:15px;color:var(--ink-3)">Two dates are kept apart: when something happened, and when a source recorded it.</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th scope="col">Event date</th><th scope="col">What happened</th><th scope="col">Recorded by</th></tr></thead>
+    <tbody>
+      <tr><td class="m">2024-01-30</td><td>Tidewater Paddle Co. LLC formed</td><td>State registry, searched 2026-11-03 [<a href="/samples/exhibits/t7-business-search.html">T7</a>]</td></tr>
+      <tr><td class="m">2025-01-14</td><td>Review site’s domain registered (owner hidden)</td><td>RDAP, retrieved 2026-11-03 [<a href="/samples/exhibits/t4-registration-records.html">T4</a>]</td></tr>
+      <tr><td class="m">by 2025-03-18</td><td><strong>Earliest date the sources document the redirect</strong> to the store</td><td>Public web-archive copy (noted in [<a href="/samples/exhibits/t1-redirect-chain.html">T1</a>])</td></tr>
+      <tr><td class="m">2025-06-02 to 06-03</td><td>Same press release published three times</td><td>News sites, captured 2026-11-03 [<a href="/samples/exhibits/t6-syndicated-articles.html">T6</a>]</td></tr>
+      <tr><td class="m">2026-11-03</td><td>Redirect and shared press contact still live</td><td>My captures [<a href="/samples/exhibits/t1-redirect-chain.html">T1</a>] [<a href="/samples/exhibits/t3-contact-page.html">T3</a>]</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:15px">“By 2025-03-18” means the redirect existed then; it may have started earlier, before the archive looked.</p>
+
   <h2>3. The observable link between the sites</h2>
-  <p>Readers who click “Buy” on the review site are redirected to the store with <span class="mono">?ref=harborlight</span> [<a href="/samples/exhibits/t1-redirect-chain.html">T1</a>], and the review site’s contact page sends media inquiries to the store’s press address [<a href="/samples/exhibits/t3-contact-page.html">T3</a>]. Those two facts are what prompted the question. Each has an innocent explanation, tested below.</p>
+  <p>Readers who click “Buy” on the review site are redirected to the store with <span class="mono">?ref=harborlight</span> [<a href="/samples/exhibits/t1-redirect-chain.html">T1</a>], and the review site’s contact page sends media inquiries to the store’s press address [<a href="/samples/exhibits/t3-contact-page.html">T3</a>]. Those two inspectable records are what prompted the question. A redirect establishes that, on the date it was recorded, the review site’s server was set up to send readers to the store. It doesn’t establish who set it up or why. Each record has an innocent explanation, tested below.</p>
 
   <h2>4. Source comparison, claim by claim</h2>
   <div class="tbl-wrap"><table class="tbl claims" style="min-width:660px">
@@ -112,10 +127,11 @@
     <li>The analytics account owner, the domain registrant, or hosting account records. These aren’t public. Getting them would take legal process, so that’s a step for the client and their attorney, not further research.</li>
     <li>If a disclosure or record appears, I’d add it as a dated update to this report, keeping the original observations.</li>
   </ul>
+  <p>Which path fits depends on the record. The redirect could be captured directly. The review site’s registrant could export their own account history if they chose to. The analytics or billing records of a third party would need counsel’s involvement. Follow-up work is quoted separately. <a href="/services.html#when-the-public-trail-ends">How we help when the public trail ends</a></p>
 
   <h2>Method</h2>
   <p>This sample follows <a href="/method.html">the Lodge OSINT Method</a>: define the question, preserve the sources, test each explanation, state the limits, deliver and follow through.</p>
-  <div class="doc-foot"><span>LodgeOSINT · William Lodge LLC</span><span>Sample report · fictional case · simulated exhibits</span></div>
+  <div class="doc-foot"><span>LodgeOSINT · William Lodge LLC</span><span>Fictional demonstration · simulated exhibits</span></div>
 </article>
 <div class="callout no-print" style="max-width:880px;margin:28px auto 0">
   <h3>Wondering who is behind a website?</h3>
@@ -142,15 +158,16 @@
       </div>
       <div>
         <h3>$9 Username Report</h3>
-        <a href="/username-report.html">About the report</a>
-        <a href="/order.html">Order — $9</a>
+        <a href="/username-report.html">Coming soon</a>
         <a href="/sample.html">Sample dossier</a>
-        <a href="/status.html">Track an order</a>
+        <a href="/status.html">Track an earlier order</a>
         <a href="/methodology.html">Methodology</a>
       </div>
       <div>
         <h3>More</h3>
         <a href="https://osintcompass.com/">Explore free OSINT tools and guides</a>
+        <a href="/about.html">About William</a>
+        <a href="/privacy.html">Privacy &amp; Trust</a>
         <a href="/terms.html">Terms</a>
         <a href="https://williamlodge.com">williamlodge.com</a>
       </div>
@@ -161,6 +178,6 @@
     </div>
   </div>
 </footer>
-<script src="/assets/lodge.js?v=2026-12-15" defer></script>
+<script src="/assets/lodge.js?v=2026-12-15b" defer></script>
 </body>
 </html>

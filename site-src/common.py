@@ -3,6 +3,7 @@ from html import escape
 
 SITE = "https://lodgeosint.com"
 UPDATED = "2026-12-15"
+ASSET_V = "2026-12-15b"   # bump when lodge.css / lodge.js change
 CONTACT = "hello@lodgeosint.com"
 COMPASS = "https://osintcompass.com/"
 
@@ -30,8 +31,8 @@ NAV = [
     ("/services.html", "Services"),
     ("/samples/", "Samples"),
     ("/method.html", "Method"),
+    ("/about.html", "About"),
     ("/#how", "Pricing"),
-    ("/username-report.html", "$9 Username Report"),
 ]
 
 
@@ -55,7 +56,7 @@ def head(title, description, path, *, noindex=False, extra="", ld=""):
 <meta name="theme-color" content="#f2f5f0">
 {FAVICON}
 {FONTS}
-<link rel="stylesheet" href="/assets/lodge.css?v={UPDATED}">
+<link rel="stylesheet" href="/assets/lodge.css?v={ASSET_V}">
 <script>document.documentElement.classList.add('js')</script>
 {extra}{ld}</head>
 """
@@ -79,9 +80,10 @@ def nav(current=""):
       <a href="/services.html">Services<small>What I research and what you get</small></a>
       <a href="/samples/">Sample reports</a>
       <a href="/method.html">The Lodge OSINT Method</a>
+      <a href="/about.html">About William</a>
       <a href="/#how">How hiring works &amp; pricing</a>
-      <a href="/username-report.html">$9 Username Report<small>Automated, fixed price</small></a>
-      <a href="/status.html">Track a $9 order</a>
+      <a href="/privacy.html">Privacy &amp; Trust</a>
+      <a href="/username-report.html">$9 Username Report<small>Coming soon</small></a>
       <a href="{COMPASS}">Free OSINT tools &amp; guides<small>osintcompass.com</small></a>
     </div>
   </details>
@@ -110,15 +112,16 @@ def footer():
       </div>
       <div>
         <h3>$9 Username Report</h3>
-        <a href="/username-report.html">About the report</a>
-        <a href="/order.html">Order — $9</a>
+        <a href="/username-report.html">Coming soon</a>
         <a href="/sample.html">Sample dossier</a>
-        <a href="/status.html">Track an order</a>
+        <a href="/status.html">Track an earlier order</a>
         <a href="/methodology.html">Methodology</a>
       </div>
       <div>
         <h3>More</h3>
         <a href="{COMPASS}">Explore free OSINT tools and guides</a>
+        <a href="/about.html">About William</a>
+        <a href="/privacy.html">Privacy &amp; Trust</a>
         <a href="/terms.html">Terms</a>
         <a href="https://williamlodge.com">williamlodge.com</a>
       </div>
@@ -129,7 +132,7 @@ def footer():
     </div>
   </div>
 </footer>
-<script src="/assets/lodge.js?v={UPDATED}" defer></script>
+<script src="/assets/lodge.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
