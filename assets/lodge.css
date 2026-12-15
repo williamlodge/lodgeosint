@@ -316,3 +316,6 @@ ins{background:rgba(212,255,0,.55);text-decoration:none}
 .price-strip .strip-acts{display:flex;align-items:center;gap:16px;flex:none}
 .price-strip .btn-lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .price-strip .strip-link{color:#f0f0f0;font-size:14px}
+/* Brand kit 2026-12-15: traced wordmark in the header */
+.wordmark img{height:44px;width:auto;display:block}
+@media (max-width:640px){.wordmark img{height:36px}}

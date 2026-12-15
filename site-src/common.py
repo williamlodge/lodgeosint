@@ -3,14 +3,14 @@ from html import escape
 
 SITE = "https://lodgeosint.com"
 UPDATED = "2026-12-15"
-ASSET_V = "2026-12-15g"   # bump when lodge.css / lodge.js change
+ASSET_V = "2026-12-15h"   # bump when lodge.css / lodge.js change
 CONTACT = "hello@lodgeosint.com"
 NINE_DOLLAR_OPEN = True   # 2026-12-15: $5 report reopened (William). Set False and create backend/data/SALES_PAUSED to pause.
 NINE_SUB = "Automated, $5 PDF" if NINE_DOLLAR_OPEN else "Coming soon"
 NINE_FOOT = "Order a report" if NINE_DOLLAR_OPEN else "Coming soon"
 COMPASS = "https://osintcompass.com/"
 LINKEDIN = "https://www.linkedin.com/in/williamlodge12"
-OG_IMAGE = f"{SITE}/assets/og-lodgeosint.png"
+OG_IMAGE = f"{SITE}/brand/social.png"   # brand kit 2026-12-15
 
 ANALYTICS = """<!-- Umami (cookie-free analytics) -->
 <script defer src="https://stats.williamlodge.com/script.js" data-website-id="f9a92383-93f5-4a4f-8992-6f5bea326b9f"></script>
@@ -27,9 +27,10 @@ FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">"""
 
-FAVICON = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n'
-           '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
-           '<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
+FAVICON = ('<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">\n'
+           '<link rel="icon" href="/brand/icon.svg" type="image/svg+xml" sizes="any">\n'
+           '<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">\n'
+           '<link rel="manifest" href="/site.webmanifest">')
 
 NAV = [
     ("/services.html", "Services"),
@@ -42,7 +43,7 @@ NAV = [
 
 
 def head(title, description, path, *, noindex=False, extra="", ld="", og_type="website", image=OG_IMAGE,
-         image_alt="LodgeOSINT: open-source research by William Lodge"):
+         image_alt="Lodge OSINT. Research by William Lodge."):
     robots = '<meta name="robots" content="noindex,follow">\n' if noindex else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -81,7 +82,7 @@ def nav(current=""):
     return f"""<body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Main">
-  <a class="wordmark" href="/"><span class="dot" aria-hidden="true"></span>LODGEOSINT</a>
+  <a class="wordmark" href="/" aria-label="Lodge OSINT home"><img src="/brand/wordmark.svg" alt="Lodge OSINT" width="190" height="47"></a>
   <div class="navlinks">
     {links}
     <a class="btn btn-solid" href="/request.html">Start a request</a>

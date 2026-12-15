@@ -37,7 +37,7 @@ def ld(obj):
 
 ORG = {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "LodgeOSINT",
        "legalName": "William Lodge LLC", "url": f"{SITE}/", "email": CONTACT,
-       "logo": f"{SITE}/assets/logo-512.png",
+       "logo": f"{SITE}/brand/icon-512.png",
        "founder": {"@id": "https://williamlodge.com/#person"}}
 PERSON = {"@type": "Person", "@id": "https://williamlodge.com/#person", "name": "William Lodge",
           "url": "https://williamlodge.com/", "jobTitle": "Open-source intelligence (OSINT) researcher",

@@ -1226,7 +1226,7 @@ def post_page(p):
         {"@type": "BlogPosting", "@id": url + "#article", "headline": p["title"], "description": p["description"],
          "url": url, "mainEntityOfPage": url, "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
          "author": AUTHOR, "publisher": {"@id": f"{SITE}/#organization"}, "inLanguage": "en-US",
-         "image": f"{SITE}/assets/og-lodgeosint.png", "keywords": ", ".join(p["keywords"])},
+         "image": f"{SITE}/brand/social.png", "keywords": ", ".join(p["keywords"])},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE}/blog/"},
