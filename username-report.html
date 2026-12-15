@@ -14,7 +14,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>$9 Username Report (coming soon) | LodgeOSINT</title>
+<title>$9 Username Report — Digital Footprint Reports | LodgeOSINT</title>
 <meta name="description" content="One-time digital footprint reports: find public accounts under a username or email across 60 curated, weekly health-checked sites. Dated PDF, defensive use only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -399,19 +399,18 @@ footer a:hover{border-color:var(--ink)}
     <a href="/terms.html">Terms</a>
     <a class="btn btn-solid nav-cta" style="padding:11px 20px" href="/order.html">Order a Report</a>
   </div>
-  <div class="nav-status"><span class="pulse"></span>REPORTS · COMING SOON</div>
+  <div class="nav-status"><span class="pulse"></span>REPORTS · OPEN</div>
 </nav>
 
 <main>
-<div class="soon-bar" style="background:#d4ff00;border-bottom:1px solid #0a0a0a;padding:12px 20px;margin-top:64px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:5">The $9 Username Report is coming soon. Orders aren’t open yet. · <a href="/request.html" style="color:inherit">Hire a researcher instead</a></div>
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
   <div>
-    <div class="eyebrow">$9 Username Report — coming soon</div>
+    <div class="eyebrow">$9 Username Report — automated, fixed price</div>
     <h1>Find the public accounts <span class="u">behind</span> a username.</h1>
     <p class="hero-sub">One-time reports that check a username or email across <strong style="color:var(--ink)">60 curated, weekly health-checked sites</strong> and list every public account found, with a profile link and a dated verification stamp. No subscriptions. No black box.</p>
     <div class="hero-ctas">
-      <a class="btn btn-solid" href="#request">Request a Report</a>
+      <a class="btn btn-solid" href="/order.html">Order the $9 report</a>
       <a class="btn btn-ghost" href="#sample">Inspect a Sample</a>
     </div>
     <p class="hero-sub" style="margin:26px 0 0;font-size:15.5px">Need a person to research a website, business or image instead? <a href="/services.html" style="color:inherit">See research services</a>.</p>
@@ -673,7 +672,7 @@ footer a:hover{border-color:var(--ink)}
           <li>Branded PDF, dated verification stamp</li>
           <li>Ready in minutes · 90-day re-download</li>
         </ul>
-        <a class="btn btn-solid" href="#request">Request — $9</a>
+        <a class="btn btn-solid" href="/order.html">Order — $9</a>
       </div>
     </div>
     <p class="tiers-foot reveal">Payment: secure card checkout via Stripe · Scan fails = full refund · Completed scan = results stand, stated up front</p>
@@ -821,15 +820,6 @@ footer a:hover{border-color:var(--ink)}
       done(false);
     });
   });
-})();
-</script>
-<script>
-(function(){
-  document.querySelectorAll('a[href="/order.html"],a[href^="/order.html?"],a[href="#request"],a[href="/#request"]').forEach(function(a){
-    var s=document.createElement('span');s.className=a.className;s.setAttribute('aria-disabled','true');
-    s.style.cssText=(a.getAttribute('style')||'')+';opacity:.55;cursor:default';s.textContent='Coming soon';a.replaceWith(s);
-  });
-  document.querySelectorAll('.nav-status').forEach(function(n){n.innerHTML='<span class="pulse"></span>COMING SOON';});
 })();
 </script>
 </body>

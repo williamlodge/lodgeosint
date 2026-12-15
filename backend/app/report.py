@@ -27,6 +27,7 @@ class ReportPDF(FPDF):
         self.fp_rows = [r for r in results if r["category"] == "email_footprint"]
         self.handle_rows = [r for r in results if r["category"] != "email_footprint"]
         self.set_auto_page_break(auto=True, margin=18)
+        self._sec = 0
         self.set_margins(16, 16, 16)
         self._cover()
         self._summary()
@@ -46,6 +47,11 @@ class ReportPDF(FPDF):
         self.set_text_color(*GREY)
         self.cell(0, 5, FOOTER, align="C")
         self.set_text_color(*INK)
+
+    def _section(self, title, y=22):
+        """Numbered section heading; numbers stay consecutive when optional sections are skipped."""
+        self._sec += 1
+        self._label(f"{self._sec:02d}  /  {title}", y=y)
 
     def _label(self, txt, y=None):
         self.set_font("helvetica", "B", 8)
@@ -117,7 +123,7 @@ class ReportPDF(FPDF):
     def _summary(self):
         self.add_page()
         self._bg()
-        self._label("01  /  EXECUTIVE SUMMARY", y=22)
+        self._section("EXECUTIVE SUMMARY")
 
         found = [r for r in self.handle_rows if r["found"]]
         errors = [r for r in self.handle_rows if not r["found"] and "error" in (r["reason"] or "").lower()]
@@ -180,17 +186,22 @@ class ReportPDF(FPDF):
             return
         self.add_page()
         self._bg()
-        self._label("02  /  ACCOUNTS FOUND", y=22)
+        self._section("ACCOUNTS FOUND")
         self.set_font("helvetica", "", 9)
         self.set_text_color(*GREY)
         self.multi_cell(0, 4.5,
             "Each row is a live account under the searched handle at scan time. "
             "'Benchmark-verified' means this site's check was hand-verified for accuracy "
-            "in our 2026-10 testing programme.")
+            "in our 2026-10 testing program.")
         self.set_text_color(*INK)
         self.ln(4)
 
+        target = (self.order.get("target_value") or "").lower().split("@")[0]   # email orders scan the local part
         for r in found:
+            if self.get_y() + 30 > self.page_break_trigger:
+                self.add_page()
+                self._bg()
+                self.set_y(22)
             self.set_fill_color(*INK)
             self.rect(self.l_margin, self.get_y(), 1.6, 13, style="F")
             self.set_x(self.l_margin + 5)
@@ -211,6 +222,8 @@ class ReportPDF(FPDF):
             self.set_font("helvetica", "", 8.5)
             self.set_text_color(*GREY)
             url = r["profile_url"] or ""
+            if url and target and target not in url.lower():
+                url = "Username is registered; this site has no public profile page to link to"
             self.multi_cell(0, 4.5, (url or "profile url withheld by site module") + "   |   " + (r["category"] or "").title())
             self.set_text_color(*INK)
             self.ln(4)
@@ -225,7 +238,7 @@ class ReportPDF(FPDF):
         fp = self.order.get("email_footprint") or {}
         self.add_page()
         self._bg()
-        self._label("03  /  EMAIL FOOTPRINT - REGISTERED ACCOUNTS", y=22)
+        self._section("EMAIL FOOTPRINT - REGISTERED ACCOUNTS")
         self.set_font("helvetica", "", 9)
         self.set_text_color(*GREY)
         self.multi_cell(0, 4.5,
@@ -277,7 +290,7 @@ class ReportPDF(FPDF):
         errors = [r for r in self.handle_rows if not r["found"] and "error" in (r["reason"] or "").lower()]
         self.add_page()
         self._bg()
-        self._label("04  /  CAVEATS - READ BEFORE ACTING", y=22)
+        self._section("CAVEATS - READ BEFORE ACTING")
         self.set_font("helvetica", "", 9.5)
         text = (
             "1.  Same handle, different person. A username is not unique to a human. "
@@ -309,11 +322,11 @@ class ReportPDF(FPDF):
     def _methodology(self):
         self.add_page()
         self._bg()
-        self._label("05  /  METHODOLOGY + LIMITATIONS", y=22)
+        self._section("METHODOLOGY + LIMITATIONS")
         self.set_font("helvetica", "", 9.5)
         self.multi_cell(0, 5,
             "HOW THIS REPORT WAS PRODUCED\n"
-            "LodgeOSINT runs an open-source OSINT engine (user-scanner, MIT licence) in library "
+            "LodgeOSINT runs an open-source OSINT engine (user-scanner, MIT license) in library "
             "mode against a curated list of high-signal sites. For each site the engine requests "
             "the public profile URL for the handle and classifies the response: profile page, "
             "definitive not-found signal, or inconclusive (blocked / errored). Sites that return "
@@ -337,9 +350,10 @@ class ReportPDF(FPDF):
             "LEGAL + ETHICAL\n"
             "Only public, unauthenticated profile-existence checks are performed. No login, no "
             "private data, no scraping of profile content beyond the public URL. This report is "
-            "produced for defensive, authorized use: vetting sellers, dates, hires, and renters. "
-            "Using it to stalk, harass, or discriminate is prohibited by the terms of service and "
-            "may be unlawful.")
+            "produced for defensive, authorized use, such as checking a marketplace seller or buyer, "
+            "an online contact, or your own handle. It is not a consumer report: it must not be used "
+            "for employment, housing, credit or insurance decisions. Using it to stalk, harass, or "
+            "discriminate is prohibited by the terms of service and may be unlawful.")
 
     def footer(self):
         self._footer()

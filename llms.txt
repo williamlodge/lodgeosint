@@ -10,6 +10,11 @@
 - [About William Lodge](https://lodgeosint.com/about.html): career including corporate AV project management at Cox Enterprises; LinkedIn https://www.linkedin.com/in/williamlodge12
 - [Privacy & Trust](https://lodgeosint.com/privacy.html)
 
+## Automated report
+- [$9 Username Report](https://lodgeosint.com/username-report.html): software checks one username across about 60 curated sites and emails a dated PDF of accounts found; no person reviews it. Not for employment, housing, credit or insurance decisions.
+- [Sample username report](https://lodgeosint.com/sample.html)
+- [Report methodology](https://lodgeosint.com/methodology.html)
+
 ## Guides
 - [OSINT researcher or private investigator: which do you need?](https://lodgeosint.com/blog/osint-researcher-vs-private-investigator/): The difference between OSINT research and a licensed private investigator, what each can and can't do, how to check a Colorado PI license, and who to hire.
 - [Did my SEO agency actually build the backlinks? How to check](https://lodgeosint.com/blog/backlink-audit-seo-agency/): How to check the backlinks in your SEO agency's report: is each link live, does it point to you, is it followed and indexed, and is the site a link farm?

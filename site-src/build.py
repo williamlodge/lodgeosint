@@ -6,13 +6,13 @@ writes index, services, request, about, privacy, method, username-report, sample
 and backend/app/service_catalog.py (the service ids the API accepts).
 The $9 product pages (order, sample, methodology, status, terms) are hand-maintained;
 username-report.html is generated from the pre-launch homepage (site-src/legacy-home.html).
-Brief v2 (2026-12-15): the $9 report is shown as COMING SOON (NINE_DOLLAR_OPEN = False).
+Brief v2 (2026-12-15): the $9 report was shown as COMING SOON, then reopened the same day (NINE_DOLLAR_OPEN in common.py).
 """
 import json
 from html import escape
 from pathlib import Path
 
-from common import CONTACT, COMPASS, LINKEDIN, SITE, UPDATED, footer, head, nav
+from common import CONTACT, COMPASS, LINKEDIN, NINE_DOLLAR_OPEN, SITE, UPDATED, footer, head, nav
 import blog
 from services import BY_ID, CATEGORIES, LEGACY, ROWS
 import samples
@@ -21,7 +21,7 @@ import samples_chrono
 import method
 
 ROOT = Path(__file__).resolve().parent.parent
-NINE_DOLLAR_OPEN = False   # flip to True (and remove backend/data/SALES_PAUSED) when the $9 report reopens
+# NINE_DOLLAR_OPEN lives in common.py so the menu, footer and samples follow it too.
 
 
 def write(rel, text):
@@ -515,6 +515,7 @@ def username_report():
     else:
         s = s.replace('<div class="eyebrow">Case File №001 — Digital Footprint Reports</div>',
                       '<div class="eyebrow">$9 Username Report — coming soon</div>')
+        s = s.replace('REPORTS · OPEN', 'REPORTS · COMING SOON')
         s = s.replace('<main>\n', '<main>\n<div class="soon-bar" style="background:#d4ff00;border-bottom:1px solid #0a0a0a;padding:12px 20px;margin-top:64px;text-align:center;font-family:\'IBM Plex Mono\',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:5">The $9 Username Report is coming soon. Orders aren’t open yet. · <a href="/request.html" style="color:inherit">Hire a researcher instead</a></div>\n', 1)
         s = s.replace("</body>", NINE_SOON_JS + "</body>", 1)
     for needle in ['username-report.html#webpage', 'William Lodge LLC · operator', 'Screening people for jobs']:
@@ -560,7 +561,13 @@ def llms_txt():
              f"- [The Lodge OSINT Method]({SITE}/method.html): five stages; every claim labeled documented, supported inference or unresolved",
              f"- [Sample reports]({SITE}/samples/): fictional, labeled examples",
              f"- [About William Lodge]({SITE}/about.html): career including corporate AV project management at Cox Enterprises; LinkedIn {LINKEDIN}",
-             f"- [Privacy & Trust]({SITE}/privacy.html)", "", "## Guides"]
+             f"- [Privacy & Trust]({SITE}/privacy.html)", ""]
+    if NINE_DOLLAR_OPEN:
+        lines += ["## Automated report",
+                  f"- [$9 Username Report]({SITE}/username-report.html): software checks one username across about 60 curated sites "
+                  "and emails a dated PDF of accounts found; no person reviews it. Not for employment, housing, credit or insurance decisions.",
+                  f"- [Sample username report]({SITE}/sample.html)", f"- [Report methodology]({SITE}/methodology.html)", ""]
+    lines += ["## Guides"]
     lines += [f"- [{p['title']}]({SITE}/blog/{p['slug']}/): {p['description']}" for p in blog.POSTS]
     lines += ["", "## Related", f"- [OSINTCompass]({COMPASS}): William's free OSINT tools directory and guides", "",
               "## Optional", f"- [Full text of every guide]({SITE}/llms-full.txt): all blog guides as plain text in one file", ""]

@@ -5,7 +5,7 @@ non-resolving domain), the client, the captures and the hashes. No real case mat
 import hashlib
 from html import escape
 
-from common import SITE, footer, head, nav
+from common import NINE_DOLLAR_OPEN, SITE, footer, head, nav
 
 MERCHANT = "Larkspur &amp; Vale Home Goods"
 DOMAIN = "larkspurvale.example"
@@ -213,7 +213,7 @@ def _index():
     <a class="btn" href="/samples/chronology.html">Open the sample chronology</a>
   </div>
   <div class="price-card">
-    <div class="pn">Automated · $9 Username Report dossier (coming soon)</div>
+    <div class="pn">Automated · $9 Username Report dossier@@NINE_SOON@@</div>
     <p>The seven-page PDF format of the automated username check: accounts found across 60 sites, verification marks, blocked sites and limitations.</p>
     <a class="btn" href="/sample.html">Open the username report sample</a>
   </div>
@@ -222,6 +222,7 @@ def _index():
 </div>
 <style>@media(max-width:900px){.prices{grid-template-columns:1fr!important}}</style>
 """
+    body = body.replace("@@NINE_SOON@@", "" if NINE_DOLLAR_OPEN else " (coming soon)")
     return (head("Sample reports | LodgeOSINT",
                  "Fictional, labeled samples of LodgeOSINT reports: a two-website attribution assessment, a website history assessment and a claim chronology.",
                  "/samples/") + nav("/samples/") + body + footer())
