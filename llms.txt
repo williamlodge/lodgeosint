@@ -11,6 +11,7 @@
 - [Privacy & Trust](https://lodgeosint.com/privacy.html)
 
 ## Guides
+- [How to tell if a photo is edited or AI-generated](https://lodgeosint.com/blog/is-this-photo-edited-or-ai/): How to check if a photo was edited or made with AI: reverse image search, metadata, Content Credentials, visual clues, and why detectors aren’t proof.
 - [How to file a Colorado open records (CORA) request, with a template](https://lodgeosint.com/blog/colorado-open-records-request-cora/): How to file a Colorado Open Records Act request: who to ask, what to write, deadlines, fees, police records and body-camera footage, and what to do if denied.
 - [Typosquatting and lookalike domains: how to find sites copying your brand](https://lodgeosint.com/blog/typosquatting-lookalike-domains/): How to find typosquatting and lookalike domains using your brand, document them, and get them taken down through registrars, hosts, UDRP or counsel.
 - [Who owns an LLC? How to find the people behind a company](https://lodgeosint.com/blog/who-owns-an-llc/): How to find out who owns an LLC: state filings, the person who formed it, property and court records, licenses, SEC filings, and why some LLCs stay anonymous.

@@ -25,6 +25,89 @@ def cta(service, title, text, sample=None):
 # ---------------------------------------------------------------------------------------------- posts ----
 POSTS = [
 dict(
+    slug="is-this-photo-edited-or-ai",
+    title="How to tell if a photo is edited or AI-generated",
+    seo_title="How to tell if a photo is edited or AI-generated | LodgeOSINT",
+    description="How to check if a photo was edited or made with AI: reverse image search, metadata, Content Credentials, visual clues, and why detectors aren’t proof.",
+    keywords=["how to tell if a picture is photoshopped", "how to tell if an image is ai generated", "is this photo real",
+              "image verification", "check if photo is edited", "photo authenticity checker", "detect edited image"],
+    date="2026-12-15",
+    service="image-provenance",
+    lede="A photo shows up in a dispute, a listing, a news story or a group chat, and someone asks whether it’s real. No single tool can answer that. Here is the order I check things in, and what each check can and can’t tell you.",
+    faq=[
+        ("Can an AI detector prove a photo is fake?",
+         "No. AI-image detectors give a probability, not proof, and they get real photos wrong as well as fake ones, especially after an image has been resized, compressed or screenshotted. Treat a detector result as one clue to follow up, never as the conclusion."),
+        ("Does missing metadata mean a photo was edited?",
+         "No. Most social networks and messaging apps strip metadata when you upload a photo, so a missing camera model or date is normal. Metadata that is present can help, but it can also be edited, so it supports a finding rather than proving one."),
+        ("What is the best evidence that a photo is genuine?",
+         "The original file from the person who took it, ideally with the camera’s own metadata or Content Credentials, plus other photos or records from the same time and place that agree with it. A copy that has been forwarded several times is the weakest version to judge."),
+    ],
+    body=lambda: f"""
+<p>“Edited” covers a lot: brightness and cropping, a removed object, a pasted-in person, a changed date on a screenshot, or a picture generated from scratch by AI. Some edits matter and many don’t. The useful question is usually narrower than “is it real?”: <em>was this scene photographed where and when it is claimed, and has anything that matters been changed?</em></p>
+
+<h2>1. Get the best copy you can</h2>
+<p>Every forward, screenshot and upload throws away detail. Before checking anything, try to get the original file from whoever took it, sent as a file or document rather than as an image in a chat. Save what you received exactly as it came, note who sent it and when, and work on a copy.</p>
+
+<h2>2. Search for earlier copies</h2>
+<p>This is the single most useful check. Run the image through <a href="https://lens.google/" rel="noopener">Google Lens</a>, <a href="https://tineye.com/" rel="noopener">TinEye</a> and Bing Visual Search. TinEye can sort results by oldest first.</p>
+<ul>
+  <li>If the same picture appeared years ago in a different story, it is real but being reused out of context. That is the most common kind of “fake photo”.</li>
+  <li>If an earlier version exists without the object, person or text in question, you have found the edit.</li>
+  <li>If it’s a stock photo, a product image from another site, or a well-known picture, you know where it came from.</li>
+</ul>
+<p>Crop to the main subject and search again if the full image finds nothing. (<a href="/blog/website-history-past-date/">How to check what a web page showed on an earlier date.</a>)</p>
+
+<h2>3. Read the metadata, carefully</h2>
+<p>Photos from cameras and phones usually carry EXIF metadata: camera model, date and time, sometimes location and the editing software used. Free tools such as <a href="https://exiftool.org/" rel="noopener">ExifTool</a> show it all.</p>
+<ul>
+  <li><strong>Missing metadata is normal</strong> for anything that went through social media or a messaging app.</li>
+  <li><strong>An editing program’s name</strong> in the software field tells you the file was opened and saved in it, not what was changed.</li>
+  <li><strong>Dates and locations can be wrong or edited.</strong> A phone with the wrong clock gives a wrong date. Check them against other evidence.</li>
+</ul>
+
+<h2>4. Look for Content Credentials</h2>
+<p>A growing number of cameras, phones, editing apps and AI image generators attach <strong>Content Credentials</strong> (the C2PA standard): a signed record of how the file was made and edited. Upload the file to <a href="https://contentcredentials.org/verify" rel="noopener">Content Credentials Verify</a> to see it. If credentials are present and intact, they are strong evidence. If they’re absent, that proves nothing, since most images still don’t have them and most platforms strip them.</p>
+<p>Some AI companies also hide an invisible watermark in images their tools make. Google’s <a href="https://deepmind.google/models/synthid/" rel="noopener">SynthID</a> is one; it can only identify images made with that company’s own tools.</p>
+
+<h2>5. Look closely at the image itself</h2>
+<p>Zoom in and check whether the picture is consistent with itself:</p>
+<ul>
+  <li><strong>Light and shadows:</strong> do shadows fall the same way for every object and person?</li>
+  <li><strong>Edges:</strong> blurring, halos or mismatched sharpness around a person or object that might have been added or removed.</li>
+  <li><strong>Repeated patterns:</strong> copied patches of grass, brick, crowd or sky used to cover something.</li>
+  <li><strong>Text and signs:</strong> AI images often produce garbled lettering; edited screenshots often have mismatched fonts, spacing or alignment.</li>
+  <li><strong>Hands, ears, jewelry, reflections and backgrounds:</strong> still common trouble spots for AI images, although newer models make fewer of these mistakes.</li>
+  <li><strong>Straight lines:</strong> doorframes and walls that bend near a person can mean body-shape editing.</li>
+</ul>
+<p>Tools such as <a href="https://fotoforensics.com/" rel="noopener">FotoForensics</a> and <a href="https://29a.ch/photo-forensics/" rel="noopener">Forensically</a> offer error level analysis and clone detection. They can point you to areas worth a closer look, but their results are easy to misread, especially on images that have been compressed many times.</p>
+
+<h2>6. Check the scene against the claim</h2>
+<p>A photo can be untouched and still misleading. Compare what it shows with what is claimed:</p>
+<ul>
+  <li>Does the location match street views or other photos of the place: signs, buildings, skyline, terrain?</li>
+  <li>Do the weather, season, daylight and shadows fit the claimed date and time?</li>
+  <li>Do other photos, videos or records from the same event agree with it?</li>
+</ul>
+
+<h2>7. AI detectors: one clue, never the answer</h2>
+<p>AI-image detectors give a percentage, and they are wrong in both directions, especially on resized, compressed or screenshotted images. A “95% AI” result on a forwarded copy proves nothing on its own. If you use one, record which tool and version, the result and the date, and look for evidence that confirms or contradicts it.</p>
+
+{cta("image-provenance", "Need to know where a photo came from, and say so in writing?",
+     "I trace a photo or screenshot to its earliest findable copies, compare versions, read the metadata and credentials, and report what can and can’t be established, with every source captured and dated.",
+     ("/services.html#images-identity", "See image & identity research"))}
+
+<h2>8. Write down what you can and can’t conclude</h2>
+<p>Good image checks end with careful wording, not “fake” or “real”:</p>
+<ul>
+  <li>“The earliest copy found was posted on [date] at [URL], two years before the claimed event.”</li>
+  <li>“No earlier copies were found in Google Lens, TinEye or Bing on [date].”</li>
+  <li>“The file has no metadata, which is consistent with it having been shared through a messaging app.”</li>
+</ul>
+<p>Keep the file you received, the copies you found (captured with their URLs and dates), and a note of each check you ran. If a photo matters to a legal dispute, the original device and file may need to be preserved, which is a conversation to have with your attorney.</p>
+<p>For a step-by-step checklist with free tools, see the <a href="https://osintcompass.com/guides/verify-image-authenticity/" rel="noopener">image authenticity guide on OSINTCompass</a>, my free tools site.</p>
+"""),
+
+dict(
     slug="colorado-open-records-request-cora",
     title="How to file a Colorado open records (CORA) request, with a template",
     seo_title="How to file a CORA request in Colorado (with template) | LodgeOSINT",
@@ -564,7 +647,7 @@ dict(
 <p>Paying a contractor or supplier rather than a web store? <a href="/blog/is-this-company-legit/">How to check a business before you pay a deposit</a> goes further.</p>
 
 <h2>4. Reverse-search the product photos</h2>
-<p>Fake stores rarely photograph their own products. Run two or three product images through <a href="https://lens.google/" rel="noopener">Google Lens</a>, <a href="https://tineye.com/" rel="noopener">TinEye</a> or Bing Visual Search. If the same photos appear on a well-known brand’s site, or on dozens of storefronts with different names, you are probably looking at stolen photos or a dropshipping operation. (<a href="/blog/who-owns-this-website/">How to tell whether those storefronts share an operator</a>.)</p>
+<p>Fake stores rarely photograph their own products. Run two or three product images through <a href="https://lens.google/" rel="noopener">Google Lens</a>, <a href="https://tineye.com/" rel="noopener">TinEye</a> or Bing Visual Search. If the same photos appear on a well-known brand’s site, or on dozens of storefronts with different names, you are probably looking at stolen photos or a dropshipping operation. (<a href="/blog/who-owns-this-website/">How to tell whether those storefronts share an operator</a>, and <a href="/blog/is-this-photo-edited-or-ai/">how to tell whether a photo is edited or AI-generated</a>.)</p>
 
 <h2>5. Read the policies, not just the headlines</h2>
 <ul>
