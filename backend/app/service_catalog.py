@@ -34,6 +34,8 @@ SERVICES = {
     'missing-records': 'Research support for counsel: What records could settle the open question',
     'counsel-records-review': 'Research support for counsel: Updating findings with records counsel obtained',
     'feasibility': 'Research support for counsel: Is this even researchable?',
+    'domain-review': 'Websites & domains: Review of an automated domain report',
+    'personal-footprint': 'Images & identity: Personal footprint audit (requester or documented consent)',
     'other': 'Something else / not sure',
 }
 LEGACY = {'records-timeline': 'records-request', 'legal-media-support': 'reproducible-finding'}

@@ -19,6 +19,7 @@ Operator CLI:
     python -m app.inquiries resend            retry failed notification emails
 """
 import argparse
+import json
 import os
 import re
 import secrets
@@ -66,7 +67,22 @@ CREATE TABLE IF NOT EXISTS inquiries (
     notify_attempts INTEGER NOT NULL DEFAULT 0,
     status TEXT NOT NULL DEFAULT 'new'   -- new | answered | spam
 );
+CREATE TABLE IF NOT EXISTS inquiry_replies (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    inquiry_ref TEXT NOT NULL,
+    sent_at TEXT NOT NULL,
+    body TEXT NOT NULL                   -- William's reply, sent by email from the operator page
+);
 """
+# Columns added for site-wide "Chat & help" (2026-12-15). Added by _conn() on older databases.
+HELP_COLUMNS = {"kind": "TEXT NOT NULL DEFAULT 'research'",   # research | help
+                "topic": "TEXT NOT NULL DEFAULT ''", "page": "TEXT NOT NULL DEFAULT ''",
+                "order_ref": "TEXT", "order_kind": "TEXT", "finding": "TEXT",
+                "consent": "TEXT"}   # personal-footprint: self | documented
+HELP_TOPICS = {"presale": "Question before buying", "which": "Which service fits my question", "price": "Pricing or payment",
+               "order": "Help with my order", "report": "Question about my report", "finding": "Question about a finding",
+               "article": "Question about this article", "privacy": "Privacy or my data", "else": "Something else"}
+STAGING = os.environ.get("LODL_STAGING", "0") == "1"
 
 router = APIRouter()
 _buckets: dict[str, list[float]] = {}
@@ -88,6 +104,11 @@ def _conn() -> sqlite3.Connection:
     c.row_factory = sqlite3.Row
     c.execute("PRAGMA journal_mode=WAL")
     c.executescript(SCHEMA)
+    have = {r[1] for r in c.execute("PRAGMA table_info(inquiries)")}
+    for col, decl in HELP_COLUMNS.items():
+        if col not in have:
+            c.execute(f"ALTER TABLE inquiries ADD COLUMN {col} {decl}")
+    c.commit()
     return c
 
 
@@ -110,6 +131,42 @@ class InquiryIn(BaseModel):
     client_ref: str = Field(default="", max_length=64)
     source: str = Field(default="lodgeosint", max_length=20)
     website: str = Field(default="", max_length=200)   # honeypot: humans never see it
+    kind: str = Field(default="research", max_length=12)          # research | help
+    topic: str = Field(default="", max_length=20)
+    page: str = Field(default="", max_length=200)                  # path only, e.g. /services.html
+    order_ref: str = Field(default="", max_length=64)              # LD-... or a $5 order id
+    order_key: str = Field(default="", max_length=200)             # proof: report key or the order email
+    finding: str = Field(default="", max_length=8)                 # e.g. F3 on a domain report
+    consent: str = Field(default="", max_length=12)                # personal-footprint only: self | documented
+
+
+def _verify_order(ref: str, key: str, finding: str):
+    """Link a help message to an order only when the visitor proves access. Returns (ref, kind, finding)."""
+    ref, key = ref.strip(), key.strip()
+    if not ref or not key:
+        return None, None, None
+    if ref.startswith("LD-"):
+        from . import domain_report as dr
+        o = dr.verify_access(ref, key)
+        if not o:
+            return None, None, None
+        fid = None
+        r = dr.current_result(o)
+        if finding and r:
+            ids = {f["id"] for f in json.loads(r["result_json"]).get("findings", [])}
+            fid = finding if finding in ids else None
+        return o["ref"], "domain_report", fid
+    if re.fullmatch(r"[0-9a-f-]{36}", ref):
+        c = sqlite3.connect(config.DB_PATH, timeout=30)
+        try:
+            row = c.execute("SELECT email FROM orders WHERE order_uuid=?", (ref,)).fetchone()
+        except sqlite3.Error:
+            row = None
+        finally:
+            c.close()
+        if row and row[0] == key.lower():
+            return ref, "username_report", None
+    return None, None, None
 
 
 def _err(field: str, msg: str, code: int = 422):
@@ -144,8 +201,17 @@ def create_inquiry(body: InquiryIn, request: Request):
 
     if not EMAIL_RE.match(email):
         _err("email", "Enter an email address William can reply to, like name@example.com.")
-    if len(question) < 15:
+    kind = "help" if body.kind == "help" else "research"
+    topic = body.topic if body.topic in HELP_TOPICS else ("else" if kind == "help" else "")
+    page = body.page.strip() if re.fullmatch(r"/[A-Za-z0-9/._-]{0,190}", body.page.strip() or "x") else ""
+    if kind == "help" and len(question) < 4:
+        _err("question", "Type your question or message so William knows how to help.")
+    if kind == "research" and len(question) < 15:
         _err("question", "Describe your question in at least a sentence so William can judge whether it can be answered.")
+    consent = body.consent if body.consent in ("self", "documented") else None
+    if service == "personal-footprint" and not consent:
+        _err("consent", "Personal footprint audits are only for yourself or for someone who has given documented consent. Choose which applies.")
+    order_ref, order_kind, finding = _verify_order(body.order_ref, body.order_key, body.finding)
     links = _clean_links(body.links)
     if not REF_RE.match(client_ref):
         client_ref = secrets.token_urlsafe(16)   # old page or no JS crypto: still accept
@@ -162,8 +228,9 @@ def create_inquiry(body: InquiryIn, request: Request):
         try:
             c.execute(
                 "INSERT INTO inquiries (ref, client_ref, created_at, email, service, question, links,"
-                " deadline, source) VALUES (?,?,?,?,?,?,?,?,?)",
-                (ref, client_ref, _now(), email, service, question, "\n".join(links), deadline, source))
+                " deadline, source, kind, topic, page, order_ref, order_kind, finding, consent) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (ref, client_ref, _now(), email, service, question, "\n".join(links), deadline, source,
+                 kind, topic, page, order_ref, order_kind, finding, consent))
             c.commit()
         except sqlite3.Error:
             print("[inquiry] database write failed", file=sys.stderr)
@@ -174,20 +241,39 @@ def create_inquiry(body: InquiryIn, request: Request):
         c.close()
 
     _notify(inq)   # best effort; the row is already durable and the worker retries
-    return {"ok": True, "ref": ref, "duplicate": False}
+    return {"ok": True, "ref": ref, "duplicate": False, "order_linked": bool(order_ref)}
+
+
+@router.get("/api/help/config")
+def help_config():
+    """What the help panel may offer. Live chat is shown only when someone is staffing it."""
+    return {"live_chat": os.environ.get("LODL_LIVE_CHAT", "0") == "1", "reply_method": "email",
+            "topics": HELP_TOPICS}
 
 
 # ------------------------------------------------------------------ email ----
 
 def _operator_email(inq: dict) -> EmailMessage:
+    if inq.get("kind") == "help":
+        return _help_email(inq)
     links = inq["links"] or "(none)"
+    api = os.environ.get("LODL_API_URL", config.API_BASE_URL).rstrip("/")
+    report = ""
+    if inq.get("order_ref") and inq.get("order_kind") == "domain_report":
+        report = (f"Report:    {inq['order_ref']} (verified by the customer's access key)"
+                  + (f", finding {inq['finding']}" if inq.get("finding") else "")
+                  + f"\n           {api}/ops/domain/{inq['order_ref']}\n")
+    consent_line = ""
+    if inq.get("consent"):
+        consent_line = ("Consent:   requester says this is their own information\n" if inq["consent"] == "self" else
+                        "Consent:   requester says the person gave documented consent. Ask to see it before starting.\n")
     body = f"""New research request — {inq['ref']}
 
 Service:   {SERVICES.get(inq['service'], inq['service'])}  [{inq['service']}]
 From:      {inq['email']}   (hit Reply to answer them)
 Deadline:  {inq['deadline'] or '(none given)'}
 Came from: {inq['source']}
-Received:  {inq['created_at']} UTC
+{report}{consent_line}Received:  {inq['created_at'][:16].replace('T', ' ')} UTC
 
 Question:
 {inq['question']}
@@ -197,16 +283,79 @@ Public links:
 
 ---
 Next step: reply with scope and price. When the client agrees, open
-https://api.lodgeosint.com/ops/i/{inq['ref']}
+{api}/ops/i/{inq['ref']}
 and press Send invoice (Stripe emails the invoice; card payment).
 """
     msg = EmailMessage()
     msg["From"] = config.MAIL_FROM
     msg["To"] = OPERATOR_TO
     msg["Reply-To"] = inq["email"]
-    msg["Subject"] = f"Research request {inq['ref']}: {SERVICES.get(inq['service'], 'Other')}"
+    msg["Subject"] = f"{'[STAGING] ' if STAGING else ''}Research request {inq['ref']}: {SERVICES.get(inq['service'], 'Other')}"
     msg.set_content(body)
     return msg
+
+
+def _help_email(inq: dict) -> EmailMessage:
+    """Help notification. Report contents never go in email: only the order reference and finding id."""
+    api = os.environ.get("LODL_API_URL", config.API_BASE_URL).rstrip("/")
+    order = "(none)"
+    if inq.get("order_ref"):
+        kind = "domain report" if inq.get("order_kind") == "domain_report" else "$5 username report"
+        order = f"{inq['order_ref']} ({kind}, verified by the customer's access)"
+        if inq.get("order_kind") == "domain_report":
+            order += f"\n           Open the report: {api}/ops/domain/{inq['order_ref']}"
+    body = f"""Help message {inq['ref']}
+
+Topic:     {HELP_TOPICS.get(inq.get('topic') or 'else', 'Something else')}
+From:      {inq['email']}   (hit Reply to answer them by email, or reply from {api}/ops/i/{inq['ref']})
+Page:      {inq.get('page') or '(unknown)'}
+Order:     {order}
+Finding:   {inq.get('finding') or '(none selected)'}
+Received:  {inq['created_at'][:16].replace('T', ' ')} UTC
+
+Message:
+{inq['question']}
+"""
+    msg = EmailMessage()
+    msg["From"] = config.MAIL_FROM
+    msg["To"] = OPERATOR_TO
+    msg["Reply-To"] = inq["email"]
+    msg["Subject"] = f"{'[STAGING] ' if STAGING else ''}Help {inq['ref']}: {HELP_TOPICS.get(inq.get('topic') or 'else', 'Something else')}"
+    msg.set_content(body)
+    return msg
+
+
+def send_reply(ref: str, text: str) -> bool:
+    """William's reply from the operator page: emailed from hello@ so the visitor can answer back by email."""
+    c = _conn()
+    try:
+        inq = c.execute("SELECT * FROM inquiries WHERE ref=?", (ref,)).fetchone()
+        if not inq:
+            return False
+        inq = dict(inq)
+    finally:
+        c.close()
+    quoted = "\n".join("> " + line for line in inq["question"].splitlines())
+    msg = EmailMessage()
+    msg["From"] = f"William Lodge <{OPERATOR_TO}>"
+    msg["To"] = inq["email"]
+    msg["Reply-To"] = OPERATOR_TO
+    msg["Subject"] = f"{'[STAGING] ' if STAGING else ''}Re: your Lodge OSINT message {ref}"
+    msg.set_content(f"{text.strip()}\n\nWilliam Lodge\nLodge OSINT · William Lodge LLC\n\nYour message ({ref}):\n{quoted}\n")
+    try:
+        if os.environ.get("LODL_MAIL_DISABLED") != "1":
+            subprocess.run(["/usr/sbin/sendmail", "-t", "-i", "-f", OPERATOR_TO], input=msg.as_bytes(), check=True, timeout=30)
+    except Exception as e:  # noqa: BLE001
+        print(f"[inquiry] reply to {ref} failed: {type(e).__name__}", file=sys.stderr)
+        return False
+    c = _conn()
+    try:
+        c.execute("INSERT INTO inquiry_replies (inquiry_ref, sent_at, body) VALUES (?,?,?)", (ref, _now(), text.strip()))
+        c.execute("UPDATE inquiries SET status='answered' WHERE ref=?", (ref,))
+        c.commit()
+    finally:
+        c.close()
+    return True
 
 
 def _notify(inq: dict) -> bool:
@@ -215,8 +364,9 @@ def _notify(inq: dict) -> bool:
         c.execute("UPDATE inquiries SET notify_attempts = notify_attempts + 1 WHERE id=?", (inq["id"],))
         c.commit()
         try:
-            subprocess.run(["/usr/sbin/sendmail", "-t", "-i", "-f", config.MAIL_FROM],
-                           input=_operator_email(inq).as_bytes(), check=True, timeout=30)
+            if os.environ.get("LODL_MAIL_DISABLED") != "1":
+                subprocess.run(["/usr/sbin/sendmail", "-t", "-i", "-f", config.MAIL_FROM],
+                               input=_operator_email(inq).as_bytes(), check=True, timeout=30)
         except Exception as e:  # noqa: BLE001
             print(f"[inquiry] notify failed for {inq['ref']}: {type(e).__name__}", file=sys.stderr)
             return False

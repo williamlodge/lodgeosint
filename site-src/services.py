@@ -122,6 +122,12 @@ CATEGORIES = [
     ]),
 ]
 
+# Service ids used by the three-question menu (staging, 2026-12-15). Not listed on the public services page yet.
+EXTRA_SERVICES = {
+    "domain-review": "Websites & domains: Review of an automated domain report",
+    "personal-footprint": "Images & identity: Personal footprint audit (requester or documented consent)",
+}
+
 OTHER = dict(id="other", name="Something else", ask="", deliver="")
 
 # ids published before 2026-12-15 v2 -> current row (old links keep working)

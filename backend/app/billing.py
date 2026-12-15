@@ -47,7 +47,7 @@ def inquiries_email_ok(e):
     return bool(EMAIL_RE.match((e or '').strip()))
 
 DENVER = ZoneInfo("America/Denver")
-OPS_ORIGIN = "https://api.lodgeosint.com"
+OPS_ORIGIN = os.environ.get("LODL_API_URL", "https://api.lodgeosint.com").rstrip("/")   # staging: https://staging.lodgeosint.com
 router = APIRouter()
 
 SCHEMA = """
@@ -553,13 +553,37 @@ def ops_inquiry(ref: str, request: Request):
     rev = open_rev["quote_rev"] if open_rev else (bills[-1]["quote_rev"] + 1 if bills else 1)
     pre = open_rev or {}
     svc = SERVICES.get(r["service"], "Research")
+    from .inquiries import HELP_TOPICS, OPERATOR_TO
+    c2 = _conn()
+    try:
+        replies = [dict(x) for x in c2.execute("SELECT * FROM inquiry_replies WHERE inquiry_ref=? ORDER BY id", (ref,))]
+    finally:
+        c2.close()
+    rk = r.keys()
+    kind = r["kind"] if "kind" in rk else "research"
+    ctx = ""
+    if kind == "help":
+        svc = "Help: " + HELP_TOPICS.get(r["topic"] or "else", "Something else")
+        olink = ""
+        if r["order_ref"]:
+            olink = (f'<a href="/ops/domain/{_e(r["order_ref"])}">{_e(r["order_ref"])}</a>' if r["order_kind"] == "domain_report"
+                     else _e(r["order_ref"]) + " ($5 username report)")
+        ctx = (f'<p class="meta">Page: {_e(r["page"] or "unknown")} · Order: {olink or "none linked"}'
+               f' · Finding: {_e(r["finding"] or "none")}</p>')
+    thread = "".join(f'<div class="card" style="margin-top:8px"><p class="meta">You replied {_e(x["sent_at"][:16])} UTC</p>'
+                     f'<p style="white-space:pre-wrap">{_e(x["body"])}</p></div>' for x in replies)
+    reply_form = f"""<h2 style="font-size:1.6rem;margin-top:24px">Reply by email</h2>{thread}
+<form method="post" action="/ops/i/{_e(ref)}/reply"><input type="hidden" name="t" value="{_csrf(sess)}">
+<div class="field"><label for="rp">Your reply to {_e(r['email'])} <span class="opt">(sent from {_e(OPERATOR_TO)}; their answer comes back to that inbox)</span></label>
+<textarea id="rp" name="reply" required style="min-height:120px"></textarea></div>
+<button class="btn btn-solid" type="submit">Send reply</button></form>"""
     desc = pre.get("description") or "Public-source research assessment"
     due = pre.get("due_date") or default_due().isoformat()
     amount = f'{pre["amount_cents"] / 100:.2f}' if pre.get("amount_cents") else ""
     body = f"""<h1>{_e(ref)}</h1>
 <div class="card"><p><strong>{_e(svc)}</strong> · from {_e(r['email'])} · {_e(r['created_at'][:16])} UTC · via {_e(r['source'])}</p>
 <p style="white-space:pre-wrap;margin-top:8px">{_e(r['question'])}</p>
-<p class="meta" style="margin-top:8px">Links: {_e(r['links'] or 'none')} · Deadline: {_e(r['deadline'] or 'none')}</p></div>
+<p class="meta" style="margin-top:8px">Links: {_e(r['links'] or 'none')} · Deadline: {_e(r['deadline'] or 'none')}</p>{ctx}</div>{reply_form}
 <h2 style="font-size:1.6rem;margin-top:24px">Billing</h2>{blist or '<p>No invoice yet.</p>'}
 <h3 style="margin-top:18px">{'Edit' if open_rev else 'New'} quote (revision {rev})</h3>{_mode_banner()}
 <form method="post" action="/ops/i/{_e(ref)}/review">
@@ -575,6 +599,19 @@ def ops_inquiry(ref: str, request: Request):
 <div class="field"><label for="du">Due date</label><input id="du" name="due" type="date" required value="{_e(due)}"><span class="hint">Default: 5 business days (America/Denver, skipping weekends and federal holidays).</span></div>
 <button class="btn btn-solid" type="submit">Review invoice</button></form>"""
     return _page(ref, body)
+
+
+@router.post("/ops/i/{ref}/reply", response_class=HTMLResponse)
+async def ops_reply(ref: str, request: Request):
+    from .inquiries import send_reply
+    f = await _form(request)
+    _require(request, f.get("t", ""))
+    text = (f.get("reply") or "").strip()
+    if len(text) < 2:
+        return _page("Fix", '<div class="warn">Write a reply first.</div>', 422)
+    if not send_reply(ref, text[:8000]):
+        return _page("Not sent", f'<div class="warn">The reply was not sent (mail error). Your text is below; go back and try again.</div><pre style="white-space:pre-wrap">{_e(text)}</pre>', 502)
+    return RedirectResponse(f"/ops/i/{ref}", status_code=303, headers=HEADERS)
 
 
 @router.post("/ops/i/{ref}/review", response_class=HTMLResponse)

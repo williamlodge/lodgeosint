@@ -1,0 +1,90 @@
+# First paid self-service release: staging record (2026-12-15)
+
+Internal. Not published (docs/ is not deployed). Prices and claims here are drafts unless marked live.
+
+## What is on staging
+
+Staging site: https://staging.lodgeosint.com (noindex, robots Disallow, yellow staging bar).
+Staging engine: /home/admin/projects/lodgeosint-staging/backend, port 8789, own `.env`, DB and reports.
+Services: `lodgeosint-staging-api`, `lodgeosint-staging-worker.timer` (every 2 min: domain report queue + help resend).
+Publish: `sudo tools/publish_staging.sh` (site + engine) or `... site`. Production is not touched.
+Operator pages: https://staging.lodgeosint.com/ops (password: `LODL_OPS_PASSWORD` in the staging `.env`).
+Payments: `LODL_DOMAIN_PAY_MODE=simulator` (a labeled staging page signs a Stripe-format event and sends it
+through the same webhook verification). `test` needs an `sk_test_` key; `live` needs `sk_live_` plus
+`LODL_DOMAIN_LIVE_APPROVED=1`. Production default is `off` (orders refused with 503).
+Fault switch for testing: list source ids in `<staging data dir>/FAULTS` (e.g. `rdap dns`). Ignored unless `LODL_STAGING=1`.
+
+Customer path to try on a phone:
+1. https://staging.lodgeosint.com/compass-preview/is-this-website-legit/ (preview copy of the live Compass guide;
+   only the "Want a dated record you can keep?" box is new) → **Get a domain report**.
+2. Domain report page → **See an example report first** → back.
+3. Enter a domain you own, your email, tick the permitted-use box → **Continue to payment** → simulator → **Pay $9.00 (simulated)**.
+4. Report page builds itself: sources, findings, coverage gaps; **Download PDF**; **Ask about F2** opens help with
+   that finding; **Ask William to review these findings** opens the private quote form linked to the report.
+5. **Chat & help** on any page → Question before buying → message → reference number. Reply from /ops/i/<ref>.
+
+## Three-question menu (staging: services page and homepage)
+
+| Question | Offer | Buyer | Deliverable | Price shown | Action |
+|---|---|---|---|---|---|
+| Can I trust this website? | Domain Record Report (automated) | Shoppers before paying an unfamiliar store; small businesses checking a partner site | Web report + PDF, 7 sources, findings with supports / does-not-show, coverage gaps, no verdict | $9, labeled "staging price" | Check a website |
+| Can I verify this vendor? | Manual research (existing private inquiry) | Small businesses, landlords, event organizers, anyone paying a new supplier | Written memo with dated sources, confirmed vs open | Focused Research Check from $95 · Documented Assessment from $295 | Get a private quote |
+| What personal information about me is public? | Personal footprint audit (manual) | The requester, or someone with documented consent | Private inventory of what was found and opt-out routes | Focused Research Check from $95 | Get a private quote (consent choice required, enforced server-side) |
+
+## Roadmap (IDs not mapped)
+
+No original numbered catalog was found (searched this repo, the launch brief, the Kimi spec bundle and shared
+memory). The three-product service draft uses its own numbering, so it was not used to resolve these IDs.
+They stay open until William supplies the catalog.
+
+| Phase | IDs | Status |
+|---|---|---|
+| 1 · Self-serve | #7, #24, #22, #3 | Unmapped. The Domain Record Report is the first self-serve product shipped to staging; it is not assigned to an ID. |
+| 2 · Monitoring | #6, #9, #21, #15 | Unmapped. Ready foundation: every report saves a versioned result with a `baseline` block and `baseline_sha256` (registrar, dates, name servers, MX, A, certificate issuer/expiry, final host, title, phishing listing), queryable by domain (`domain_results_by_domain` index). A monitor can re-run and diff baselines. |
+| 3 · Premium bespoke | #1, #4, #17 | Unmapped. Consulting rates; agreed scope, then a Stripe invoice (existing /ops billing flow). |
+
+## Pricing notes (internal only)
+
+- Domain Record Report: **$9 is a staging placeholder** (`LODL_DOMAIN_PRICE_CENTS=900`, `LODL_DOMAIN_PRICE_APPROVED=0`
+  shows the "staging price" flag). Lodge had no configured domain-product price. Compass already sells a
+  **$1 website check** (Square credits; not saved, no PDF); decide how the two relate before launch.
+- Focused Research Check from $95; Documented Assessment from $295 (live, unchanged).
+- **Proposed $59 Snapshot: internal only until William approves its scope.** Not shown anywhere on the site.
+- Three-product draft prices (Website & Domain Legitimacy Check $59/$189/$650; Vendor Verification $95/$395/$1,450;
+  Personal Footprint Audit $149/$349): not published.
+
+## Kept unpublished until verified
+
+Legal claims, retention periods and turnaround promises. The new pages make none (the report page says
+"This page updates on its own", not a time). Existing production $5 pages already state some: status.html
+"typically under 30 min" and "The link works for 90 days, then the report is purged"; order.html "Payment confirms
+instantly". These were left as they are; flagged for William.
+
+## Verification (staging, 2026-12-15; owned domains only)
+
+| Check | Result |
+|---|---|
+| Unit tests | 13 domain/help tests + 8 billing tests pass |
+| Compass guide → Lodge → example → order → simulated Stripe payment → report, phone viewport | Pass (report built in 3–25 s) |
+| Canceled checkout | Pass: "Nothing was charged", order kept, "Try payment again" creates a new checkout and completes |
+| Duplicate payment notifications | Pass: replay ignored, second id "already paid", forged signature 400, one report |
+| Source temporarily unavailable | Pass: marked "Source unavailable", listed as a coverage gap, separate from "No matching record found" |
+| Paid report needs retry | Pass: core sources down → retry state "You will not be charged again"; Try again → done; same paid session, one payment event, one result |
+| Different customer | Pass: other customer's key 404 (JSON and PDF), no key 404, page asks for the private link |
+| Report and API agree | Pass: same sha256 on page and API, identical findings, PDF carries the fingerprint |
+| Help: pre-sale question from a phone | Pass: no account or order needed; reference shown only after save |
+| Help: failed submission | Pass: network dropped → "Not sent", draft kept, Retry sends, draft cleared |
+| Help: William receives with context | Pass: hello@ mailbox + forward to William's Gmail accepted; email has ref, page, verified order link, finding id; no report contents |
+| Help: William replies, visitor receives | Pass: reply from /ops/i/<ref> arrived in the visitor inbox from hello@lodgeosint.com |
+| Help button vs checkout controls | Pass: no overlap on any page while scrolling; hidden while typing on a phone; inline Chat & help on order forms |
+| Keyboard / screen reader | Dialog with label, focus moves in, Tab trapped, Escape closes, focus returns to the button |
+
+## Decisions needed before live payments
+
+1. Domain report price (replace the $9 placeholder) and how it sits next to Compass's $1 website check.
+2. A Stripe **test** key (`sk_test_...`) and test webhook secret to replace the simulator for a Stripe test-mode run,
+   then a live webhook endpoint `/api/domain/stripe-webhook` and `LODL_DOMAIN_LIVE_APPROVED=1`.
+3. Approve or drop the $59 Snapshot scope.
+4. Verify legal wording, retention period and any turnaround statement before publishing; review the existing
+   $5 page claims listed above.
+5. Live chat stays off (`LODL_LIVE_CHAT=0`) until someone staffs it.

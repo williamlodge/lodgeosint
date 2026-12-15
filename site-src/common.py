@@ -4,6 +4,13 @@ from html import escape
 SITE = "https://lodgeosint.com"
 UPDATED = "2026-12-15"
 ASSET_V = "2026-12-15h"   # bump when lodge.css / lodge.js change
+# Staging build (2026-12-15): LODGE_BUILD=staging LODGE_OUT=<dir> python3 site-src/build.py
+# adds the domain report, the three-question menu and the "Chat & help" panel, marks every page
+# noindex and points the forms at the staging API. The production build output is unchanged.
+import os as _os
+STAGING = _os.environ.get("LODGE_BUILD") == "staging"
+API_BASE = _os.environ.get("LODGE_API", "https://staging.lodgeosint.com" if STAGING else "https://api.lodgeosint.com")
+APP_V = "2026-12-15s4"     # bump when lodge-app.css / lodge-help.js / domain-report.js change
 CONTACT = "hello@lodgeosint.com"
 NINE_DOLLAR_OPEN = True   # 2026-12-15: $5 report reopened (William). Set False and create backend/data/SALES_PAUSED to pause.
 NINE_SUB = "Automated, $5 PDF" if NINE_DOLLAR_OPEN else "Coming soon"
@@ -45,6 +52,10 @@ NAV = [
 def head(title, description, path, *, noindex=False, extra="", ld="", og_type="website", image=OG_IMAGE,
          image_alt="Lodge OSINT. Research by William Lodge."):
     robots = '<meta name="robots" content="noindex,follow">\n' if noindex else ""
+    if STAGING:
+        robots = ('<meta name="robots" content="noindex,nofollow">\n'
+                  f'<meta name="lodge-api" content="{API_BASE}">\n'
+                  f'<link rel="stylesheet" href="/assets/lodge-app.css?v={APP_V}">\n')
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -79,8 +90,10 @@ def head(title, description, path, *, noindex=False, extra="", ld="", og_type="w
 def nav(current=""):
     cur = ' aria-current="page"'
     links = "".join(f'<a href="{h}"{cur if h == current else ""}>{t}</a>' for h, t in NAV)
+    banner = ('<div class="staging-bar" role="note">Staging site · payments are simulated or Stripe test mode · '
+              'not indexed</div>\n') if STAGING else ""
     return f"""<body>
-<a class="skip" href="#main">Skip to content</a>
+{banner}<a class="skip" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Main">
   <a class="wordmark" href="/" aria-label="Lodge OSINT home"><img src="/brand/wordmark.svg" alt="Lodge OSINT" width="190" height="47"></a>
   <div class="navlinks">
@@ -105,6 +118,9 @@ def nav(current=""):
 </nav>
 <main id="main">
 """
+
+
+HELP_TAG = f'<script src="/assets/lodge-help.js?v={APP_V}" defer></script>\n'
 
 
 def footer():
@@ -150,6 +166,6 @@ def footer():
   </div>
 </footer>
 <script src="/assets/lodge.js?v={ASSET_V}" defer></script>
-</body>
+{HELP_TAG if STAGING else ""}</body>
 </html>
 """

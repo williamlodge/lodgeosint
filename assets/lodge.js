@@ -3,7 +3,8 @@
    or into a URL. Only the service id is read from / written to the query string. */
 (function () {
   'use strict';
-  var API = 'https://api.lodgeosint.com/api/inquiry';
+  var API_META = document.querySelector('meta[name="lodge-api"]');
+  var API = (API_META ? API_META.content.replace(/\/$/, '') : 'https://api.lodgeosint.com') + '/api/inquiry';
   var CONTACT = 'hello@lodgeosint.com';
 
   /* reveal on scroll (content is visible without JS; see .js .reveal in lodge.css) */
@@ -67,6 +68,23 @@
       var d = JSON.parse(load(draftKey) || 'null');
       if (d) fields.forEach(function (f) { if (d[f] && !form.elements[f].value && !(f === 'service' && wanted)) form.elements[f].value = d[f]; });
     } catch (e) {}
+    /* A domain report's "Ask William to review" link: ?service=domain-review&report=LD-...&finding=F3.
+       The report key stays in this browser (localStorage) and is sent so the server can verify the link. */
+    var repRef = (params.get('report') || '').toUpperCase();
+    var repKey = null, repFinding = (params.get('finding') || '').replace(/[^F0-9]/g, '').slice(0, 4);
+    if (/^LD-\d{8}-[A-Z0-9]{5}$/.test(repRef)) {
+      try { repKey = localStorage.getItem('lo-dr-key-' + repRef); } catch (e) {}
+      var rn = document.querySelector('[data-svc-note]');
+      if (rn) {
+        rn.textContent = repKey ? 'Linked to your domain report ' + repRef + (repFinding ? ', finding ' + repFinding : '') + '. William will see the report; you don’t need to re-enter the domain.'
+          : 'Report ' + repRef + ' was opened on another device, so it can’t be linked automatically. Mention the reference below and William will match it.';
+        rn.hidden = false;
+      }
+      if (!prefill) prefill = 'Please review my domain report ' + repRef + (repFinding ? ', especially finding ' + repFinding : '') + '. What I want to know: ';
+    } else { repRef = ''; }
+    var consentBox = form.querySelector('[data-consent]');
+    function syncConsent() { if (consentBox) consentBox.hidden = sel.value !== 'personal-footprint'; }
+    sel.addEventListener('change', syncConsent); syncConsent();
     if (prefill && !form.elements.question.value) form.elements.question.value = prefill;
     form.addEventListener('input', function () {
       var o = {}; fields.forEach(function (f) { o[f] = form.elements[f].value; });
@@ -79,7 +97,7 @@
       if (el) el.textContent = msg || '';
       if (input && input.setAttribute) { if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
     }
-    function clearErrs() { fields.concat(['form']).forEach(function (f) { setErr(f, ''); }); }
+    function clearErrs() { fields.concat(['form', 'consent']).forEach(function (f) { setErr(f, ''); }); }
     function show(kind, html) {
       status.className = 'form-status show ' + kind;
       status.innerHTML = html;
@@ -103,6 +121,11 @@
       if (links && links.split(/[\s,]+/).some(function (l) { return l && !/^https?:\/\/\S{3,}$/i.test(l); })) {
         setErr('links', 'Use full web addresses that start with https://, one per line.'); first = first || form.elements.links;
       }
+      var consent = '';
+      if (consentBox && !consentBox.hidden) {
+        var ck = form.querySelector('input[name=consent]:checked'); consent = ck ? ck.value : '';
+        if (!consent) { setErr('consent', 'Choose whose information this is about.'); first = first || form.querySelector('input[name=consent]'); }
+      }
       if (first) { first.focus(); return; }
 
       var ref = load(refKey); if (!ref) { ref = newRef(); store(refKey, ref); }
@@ -111,6 +134,8 @@
         deadline: form.elements.deadline.value.trim(), client_ref: ref, source: source,
         website: form.elements.website.value
       };
+      if (consent) payload.consent = consent;
+      if (repRef) { payload.order_ref = repRef; payload.order_key = repKey || ''; payload.finding = repFinding; }
       btn.disabled = true; btn.textContent = 'Sending…';
       var ctl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);

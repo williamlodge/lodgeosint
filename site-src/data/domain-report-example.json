@@ -1,0 +1,281 @@
+{
+ "schema": "lodgeosint.domain-report/1",
+ "report_ref": "EXAMPLE",
+ "version": 1,
+ "domain": "lodgeosint.com",
+ "submitted": "https://www.lodgeosint.com/",
+ "retrieved_at": "2026-12-15T22:04:01+00:00",
+ "completed_at": "2026-12-15T22:04:42+00:00",
+ "sources": [
+  {
+   "id": "rdap",
+   "name": "Domain registry (RDAP)",
+   "query": "https://rdap.org/domain/lodgeosint.com",
+   "status": "ok",
+   "label": "Record found",
+   "detail": "Registry record for lodgeosint.com.",
+   "data": {
+    "registered_domain": "lodgeosint.com",
+    "created": "2026-03-26T13:03:31Z",
+    "expires": "2027-03-26T13:03:31Z",
+    "updated": "2026-03-26T13:05:06Z",
+    "registrar": "Spaceship, Inc.",
+    "status_codes": [
+     "client transfer prohibited"
+    ],
+    "nameservers": [
+     "ns1.williamlodge.com",
+     "ns2.williamlodge.com"
+    ]
+   },
+   "retrieved_at": "2026-12-15T22:04:21+00:00"
+  },
+  {
+   "id": "dns",
+   "name": "Public DNS",
+   "query": "DNS over HTTPS for lodgeosint.com",
+   "status": "ok",
+   "label": "Record found",
+   "detail": "DNS answered.",
+   "data": {
+    "a": [
+     "187.124.235.228"
+    ],
+    "aaaa": [],
+    "ns": [
+     "ns1.williamlodge.com",
+     "ns2.williamlodge.com"
+    ],
+    "mx": [
+     "10 mail.lodgeosint.com"
+    ],
+    "spf": [
+     "v=spf1 a mx ip4:187.124.235.228 ip6:2a02:4780:4:3990:0:0:0:1 ~all"
+    ],
+    "dmarc": [
+     "v=DMARC1; p=none; rua=mailto:mailhub@williamlodge.com"
+    ],
+    "nxdomain": false
+   },
+   "retrieved_at": "2026-12-15T22:04:22+00:00"
+  },
+  {
+   "id": "tls",
+   "name": "Live HTTPS certificate",
+   "query": "TLS handshake with lodgeosint.com:443",
+   "status": "ok",
+   "label": "Record found",
+   "detail": "A certificate was presented.",
+   "data": {
+    "answered": true,
+    "verified": true,
+    "error": null,
+    "issuer": "Let's Encrypt",
+    "subject": "*.lodgeosint.com",
+    "sans": [
+     "*.lodgeosint.com",
+     "lodgeosint.com"
+    ],
+    "not_before": "Dec  1 22:02:52 2026 GMT",
+    "not_after": "Mar  1 22:02:51 2027 GMT"
+   },
+   "retrieved_at": "2026-12-15T22:04:01+00:00"
+  },
+  {
+   "id": "ct",
+   "name": "Certificate Transparency logs (crt.sh)",
+   "query": "https://crt.sh/?q=lodgeosint.com&output=json",
+   "status": "unavailable",
+   "label": "Source unavailable",
+   "detail": "crt.sh did not answer (ReadTimeout).",
+   "data": {},
+   "retrieved_at": "2026-12-15T22:04:42+00:00"
+  },
+  {
+   "id": "archive",
+   "name": "Internet Archive (Wayback Machine)",
+   "query": "https://web.archive.org/cdx/search/cdx?url=lodgeosint.com&output=json&fl=timestamp,statuscode",
+   "status": "no_record",
+   "label": "No matching record found",
+   "detail": "The archive holds no captures of this site.",
+   "data": {},
+   "retrieved_at": "2026-12-15T22:04:03+00:00"
+  },
+  {
+   "id": "home",
+   "name": "The website itself",
+   "query": "GET https://lodgeosint.com/",
+   "status": "ok",
+   "label": "Record found",
+   "detail": "HTTP 200 after 1 request(s).",
+   "data": {
+    "status": 200,
+    "final_url": "https://lodgeosint.com/",
+    "final_host": "lodgeosint.com",
+    "redirects": [],
+    "title": "LodgeOSINT — research and documentation by William Lodge",
+    "signals": {
+     "contact": true,
+     "policies": true,
+     "shop": true
+    },
+    "security_headers": [
+     "HSTS",
+     "X-Content-Type-Options",
+     "X-Frame-Options"
+    ],
+    "https": true
+   },
+   "retrieved_at": "2026-12-15T22:04:01+00:00"
+  },
+  {
+   "id": "phish",
+   "name": "OpenPhish community phishing feed",
+   "query": "https://openphish.com/feed.txt",
+   "status": "no_record",
+   "label": "No matching record found",
+   "detail": "The domain is not on the feed at retrieval time.",
+   "data": {
+    "listed": false
+   },
+   "retrieved_at": "2026-12-15T22:04:22+00:00"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "topic": "Registration",
+   "statement": "The registry lists lodgeosint.com as registered on 2026-03-26, 264 days before retrieval.",
+   "sources": [
+    "rdap"
+   ],
+   "supports": "How long the current registration record has existed.",
+   "does_not_show": "Whether the same person or business has held the domain the whole time; transfers and re-registrations can keep or reset dates."
+  },
+  {
+   "id": "F2",
+   "topic": "Registrar",
+   "statement": "The registrar of record is Spaceship, Inc..",
+   "sources": [
+    "rdap"
+   ],
+   "supports": "Which company manages the registration.",
+   "does_not_show": "Who the registrant is; most registrations use privacy services."
+  },
+  {
+   "id": "F3",
+   "topic": "Expiry",
+   "statement": "The registration is paid through 2027-03-26.",
+   "sources": [
+    "rdap"
+   ],
+   "supports": "When the registration lapses unless renewed. A one-year term on a new domain is common for throwaway sites, and also for new legitimate businesses.",
+   "does_not_show": "Whether the owner intends to renew."
+  },
+  {
+   "id": "F4",
+   "topic": "DNS",
+   "statement": "DNS lists 1 web address record(s), name servers ns1.williamlodge.com, ns2.williamlodge.com, and 1 mail server record(s).",
+   "sources": [
+    "dns"
+   ],
+   "supports": "Where the domain is hosted and whether it is set up to receive email.",
+   "does_not_show": "Who operates the servers."
+  },
+  {
+   "id": "F5",
+   "topic": "Email authentication",
+   "statement": "SPF is published; DMARC is published (v=DMARC1; p=none; rua=mailto:mailhub@williamlodge.com).",
+   "sources": [
+    "dns"
+   ],
+   "supports": "Whether receivers can check mail claiming to come from this domain.",
+   "does_not_show": "Whether a specific email really came from the domain."
+  },
+  {
+   "id": "F6",
+   "topic": "HTTPS",
+   "statement": "The site presented a certificate that verified for lodgeosint.com, issued by Let's Encrypt, valid 2026-12-01 to 2027-03-01.",
+   "sources": [
+    "tls"
+   ],
+   "supports": "That traffic to the site is encrypted to a certificate issued for this name.",
+   "does_not_show": "Who runs the site. Certificates are issued automatically to anyone who controls the domain."
+  },
+  {
+   "id": "F7",
+   "topic": "Archive history",
+   "statement": "The Internet Archive holds no captures of this site.",
+   "sources": [
+    "archive"
+   ],
+   "supports": "That the archive never recorded it; new and little-linked sites often have none.",
+   "does_not_show": "That the site is new."
+  },
+  {
+   "id": "F8",
+   "topic": "Website",
+   "statement": "The homepage answered HTTP 200, titled “LodgeOSINT — research and documentation by William Lodge”.",
+   "sources": [
+    "home"
+   ],
+   "supports": "What the address served at retrieval time.",
+   "does_not_show": "Whether the content is accurate."
+  },
+  {
+   "id": "F9",
+   "topic": "Store signals",
+   "statement": "The homepage contains shopping-cart wording; it links to contact details and mentions privacy, returns or shipping policies.",
+   "sources": [
+    "home"
+   ],
+   "supports": "What a shopper can find from the homepage alone.",
+   "does_not_show": "Whether the policies are honored or the contact details work."
+  },
+  {
+   "id": "F10",
+   "topic": "Phishing feed",
+   "statement": "The domain does not appear on the OpenPhish community phishing feed at retrieval time.",
+   "sources": [
+    "phish"
+   ],
+   "supports": "Only that this feed has not listed it.",
+   "does_not_show": "That the site is safe; most scam sites are never listed on any feed."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "source": "ct",
+   "text": "Certificate Transparency logs (crt.sh): crt.sh did not answer (ReadTimeout)."
+  }
+ ],
+ "limits": [
+  "This report shows what public records said when they were retrieved. It does not say whether a website or business is safe, honest or legitimate.",
+  "“No matching record found” means the source answered and had nothing; “Source unavailable” means we could not check it. Neither proves anything by itself.",
+  "Registrant identity is not covered: most registrations are behind privacy services, and the report does not try to unmask them.",
+  "Not a consumer report. Do not use it for employment, housing, credit or insurance decisions. Not legal advice."
+ ],
+ "baseline": {
+  "domain": "lodgeosint.com",
+  "registrar": "Spaceship, Inc.",
+  "created": "2026-03-26T13:03:31Z",
+  "expires": "2027-03-26T13:03:31Z",
+  "nameservers": [
+   "ns1.williamlodge.com",
+   "ns2.williamlodge.com"
+  ],
+  "mx": [
+   "10 mail.lodgeosint.com"
+  ],
+  "a": [
+   "187.124.235.228"
+  ],
+  "cert_issuer": "Let's Encrypt",
+  "cert_not_after": "Mar  1 22:02:51 2027 GMT",
+  "final_host": "lodgeosint.com",
+  "title": "LodgeOSINT — research and documentation by William Lodge",
+  "phishing_listed": false
+ },
+ "baseline_sha256": "5e14ea924ebf900a54ea374a51ecf1f729ccd235ac5d4b0c43a44cdb4ac177c6",
+ "core_unavailable": false
+}

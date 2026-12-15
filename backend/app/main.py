@@ -35,6 +35,8 @@ app.add_middleware(
 )
 app.include_router(inquiry_router)   # POST /api/inquiry (research requests)
 app.include_router(billing_router)   # /ops operator billing + /api/stripe-billing-webhook
+from .domain_api import router as domain_router   # noqa: E402
+app.include_router(domain_router)    # /api/domain/* automated domain report (off unless LODL_DOMAIN_PAY_MODE is set)
 
 # --- naive rate limit: 10 POSTs / 10 min / IP on order + notify ---
 _buckets: dict[str, list[float]] = {}
