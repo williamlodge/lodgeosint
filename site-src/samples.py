@@ -223,7 +223,7 @@ def _index():
 <style>@media(max-width:900px){.prices{grid-template-columns:1fr!important}}</style>
 """
     return (head("Sample reports | LodgeOSINT",
-                 "Fictional, labeled samples of LodgeOSINT work: a two-website attribution assessment, a website history assessment, a claim chronology and the $9 automated report format.",
+                 "Fictional, labeled samples of LodgeOSINT reports: a two-website attribution assessment, a website history assessment and a claim chronology.",
                  "/samples/") + nav("/samples/") + body + footer())
 
 

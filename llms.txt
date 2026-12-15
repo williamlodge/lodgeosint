@@ -1,0 +1,19 @@
+# LodgeOSINT
+
+> Open-source (OSINT) research by William Lodge, operated by William Lodge LLC in Denver, Colorado. Written answers with dated sources about websites, businesses, images and public records. Factual research, not legal advice or representation. No doxxing, tracking or private-account access.
+
+## Hire research
+- [Services](https://lodgeosint.com/services.html): example questions in six categories
+- [Start a research request](https://lodgeosint.com/request.html): scope and price are confirmed in writing before work starts; focused questions from $95
+- [The Lodge OSINT Method](https://lodgeosint.com/method.html): five stages; every claim labeled documented, supported inference or unresolved
+- [Sample reports](https://lodgeosint.com/samples/): fictional, labeled examples
+- [About William Lodge](https://lodgeosint.com/about.html): career including corporate AV project management at Cox Enterprises; LinkedIn https://www.linkedin.com/in/williamlodge12
+- [Privacy & Trust](https://lodgeosint.com/privacy.html)
+
+## Guides
+- [How to find out who owns a website, even when WHOIS is private](https://lodgeosint.com/blog/who-owns-this-website/): Find out who owns a website: what the site discloses, WHOIS and RDAP, domain history, business records and technical clues, and what each can prove.
+- [Is this website legit? A 10-minute check before you pay](https://lodgeosint.com/blog/is-this-website-legit/): How to check if a website or online store is legit: domain age, business records, product photos, policies, payment red flags, and what to do if you paid.
+- [How to see what a website said on a past date, and prove it](https://lodgeosint.com/blog/website-history-past-date/): See old versions of a website in the Wayback Machine and other archives, find out how old a site is, and capture pages so others can verify them.
+
+## Related
+- [OSINTCompass](https://osintcompass.com/): William's free OSINT tools directory and guides

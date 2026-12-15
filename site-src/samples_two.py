@@ -206,7 +206,7 @@ def _report():
 </div>
 """
     return (head("Sample report: two websites, one attribution question | LodgeOSINT",
-                 "A fictional, labeled LodgeOSINT sample: is a review site run by the store it promotes? Claim-by-claim evidence, exhibits, the limits of attribution and the follow-up.",
+                 "Fictional sample: is a review site run by the store it promotes? Claim-by-claim evidence, exhibits and the limits of website attribution.",
                  "/samples/two-websites.html") + nav("/samples/") + body + footer())
 
 

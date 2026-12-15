@@ -3,9 +3,11 @@ from html import escape
 
 SITE = "https://lodgeosint.com"
 UPDATED = "2026-12-15"
-ASSET_V = "2026-12-15b"   # bump when lodge.css / lodge.js change
+ASSET_V = "2026-12-15c"   # bump when lodge.css / lodge.js change
 CONTACT = "hello@lodgeosint.com"
 COMPASS = "https://osintcompass.com/"
+LINKEDIN = "https://www.linkedin.com/in/williamlodge12"
+OG_IMAGE = f"{SITE}/assets/og-lodgeosint.png"
 
 ANALYTICS = """<!-- Umami (cookie-free analytics) -->
 <script defer src="https://stats.williamlodge.com/script.js" data-website-id="f9a92383-93f5-4a4f-8992-6f5bea326b9f"></script>
@@ -22,21 +24,22 @@ FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">"""
 
-FAVICON = ('<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 '
-           'viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23d4ff00%22/%3E%3Ctext '
-           'x=%2216%22 y=%2222%22 font-family=%22monospace%22 font-size=%2216%22 font-weight=%22700%22 '
-           'text-anchor=%22middle%22 fill=%22%230a0a0a%22%3ELO%3C/text%3E%3C/svg%3E">')
+FAVICON = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n'
+           '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+           '<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
 
 NAV = [
     ("/services.html", "Services"),
     ("/samples/", "Samples"),
     ("/method.html", "Method"),
+    ("/blog/", "Blog"),
     ("/about.html", "About"),
     ("/#how", "Pricing"),
 ]
 
 
-def head(title, description, path, *, noindex=False, extra="", ld=""):
+def head(title, description, path, *, noindex=False, extra="", ld="", og_type="website", image=OG_IMAGE,
+         image_alt="LodgeOSINT: open-source research by William Lodge"):
     robots = '<meta name="robots" content="noindex,follow">\n' if noindex else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -47,12 +50,18 @@ def head(title, description, path, *, noindex=False, extra="", ld=""):
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
 {robots}<link rel="canonical" href="{SITE}{path}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="LodgeOSINT">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{SITE}{path}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{escape(image_alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@williamlodgex">
+<meta name="twitter:image" content="{image}">
 <meta name="theme-color" content="#f2f5f0">
 {FAVICON}
 {FONTS}
@@ -80,6 +89,7 @@ def nav(current=""):
       <a href="/services.html">Services<small>What I research and what you get</small></a>
       <a href="/samples/">Sample reports</a>
       <a href="/method.html">The Lodge OSINT Method</a>
+      <a href="/blog/">Blog<small>Guides to checking websites, businesses and records</small></a>
       <a href="/about.html">About William</a>
       <a href="/#how">How hiring works &amp; pricing</a>
       <a href="/privacy.html">Privacy &amp; Trust</a>
@@ -108,6 +118,7 @@ def footer():
         <a href="/services.html">Services</a>
         <a href="/method.html">The Lodge OSINT Method</a>
         <a href="/samples/">Sample reports</a>
+        <a href="/blog/">Blog</a>
         <a href="/#how">How it works &amp; pricing</a>
       </div>
       <div>
@@ -123,7 +134,8 @@ def footer():
         <a href="/about.html">About William</a>
         <a href="/privacy.html">Privacy &amp; Trust</a>
         <a href="/terms.html">Terms</a>
-        <a href="https://williamlodge.com">williamlodge.com</a>
+        <a href="{LINKEDIN}" rel="me">William on LinkedIn</a>
+        <a href="https://williamlodge.com" rel="me">williamlodge.com</a>
       </div>
     </div>
     <div class="foot-base meta">

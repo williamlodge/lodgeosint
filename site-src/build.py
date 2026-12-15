@@ -12,7 +12,8 @@ import json
 from html import escape
 from pathlib import Path
 
-from common import CONTACT, COMPASS, SITE, UPDATED, footer, head, nav
+from common import CONTACT, COMPASS, LINKEDIN, SITE, UPDATED, footer, head, nav
+import blog
 from services import BY_ID, CATEGORIES, LEGACY, ROWS
 import samples
 import samples_two
@@ -36,9 +37,31 @@ def ld(obj):
 
 ORG = {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "LodgeOSINT",
        "legalName": "William Lodge LLC", "url": f"{SITE}/", "email": CONTACT,
+       "logo": f"{SITE}/assets/logo-512.png",
        "founder": {"@id": "https://williamlodge.com/#person"}}
 PERSON = {"@type": "Person", "@id": "https://williamlodge.com/#person", "name": "William Lodge",
-          "url": "https://williamlodge.com/", "worksFor": {"@id": f"{SITE}/#organization"}}
+          "url": "https://williamlodge.com/", "jobTitle": "Open-source intelligence (OSINT) researcher",
+          "worksFor": {"@id": f"{SITE}/#organization"},
+          "address": {"@type": "PostalAddress", "addressLocality": "Denver", "addressRegion": "CO", "addressCountry": "US"},
+          "knowsAbout": ["Open-source intelligence", "Website history research", "Business and vendor verification",
+                         "Image provenance", "Public records requests", "Chronologies and exhibit indexes"],
+          "sameAs": [LINKEDIN, "https://x.com/williamlodgex", "https://github.com/williamlodge",
+                     "https://williamlodge.com/", "https://osintcompass.com/"]}
+
+CAREER = [
+    ("1997", "The early web",
+     "Built my first web pages and helped maintain an independent music website: hand-coded pages, encoded audio and a guestbook."),
+    ("Production", "Live sound, theatre and broadcast",
+     "Years behind the scenes, where problems get solved under pressure and the technology has to work for the people using it."),
+    ("Cox Enterprises", "Corporate audiovisual project management",
+     "Technical operations, logistics and responsibility for delivering complex corporate events. It taught me to plan in writing, "
+     "track every moving part and who owns it, and leave a record the next person can follow."),
+    ("Insurance", "Co-owner, independent insurance agency",
+     "Held a property and casualty license and worked directly with claims adjusters. That license is career history; I don’t hold one now."),
+    ("Today", "LodgeOSINT and OSINTCompass",
+     "Open-source research for clients through William Lodge LLC in Denver, and OSINTCompass, a free guide to doing your own research. "
+     "I also build and run my own websites and servers."),
+]
 
 PRIVATE_NOTE = """<div class="callout" style="margin:0 0 18px;padding:16px 18px">
       <h3 style="margin-bottom:6px">Your inquiry stays private</h3>
@@ -252,7 +275,7 @@ if(old[h]){location.replace('/username-report.html#'+h);}})();
 </script>
 """
     return (head("LodgeOSINT — research and documentation by William Lodge",
-                 "Hire William Lodge for factual research and document preparation: website history, business and vendor checks, image provenance and records chronologies, with dated sources.",
+                 "Hire an OSINT researcher for website history, business and vendor checks, image provenance and records chronologies. Written answers with dated sources.",
                  "/", extra=legacy + examples_json(), ld=ldj)
             + nav("/") + body + footer())
 
@@ -317,7 +340,7 @@ def services_page():
 </script>
 """
     return (head("Research services — websites, businesses, images, records | LodgeOSINT",
-                 "Example questions William Lodge researches, in six categories: websites and domains, businesses and vendors, images and identity, SEO, insurance files and records, and support for counsel.",
+                 "Online research services: website ownership and history, vendor checks, image provenance, brand impersonation, records requests and chronologies for counsel.",
                  "/services.html", ld=ldj) + nav("/services.html") + body + footer())
 
 
@@ -350,12 +373,21 @@ def request_page():
 
 # -------------------------------------------------------------------------- about ----
 def about_page():
+    career = "".join(f'<li><span class="when">{escape(w)}</span><div><h3>{escape(h)}</h3><p>{escape(d)}</p></div></li>'
+                     for w, h, d in CAREER)
     body = f"""<div class="wrap" style="padding-bottom:clamp(56px,8vw,100px)">
 <header class="hero" style="grid-template-columns:1fr;padding-bottom:20px">
   <div><div class="eyebrow">About</div>
   <h1 style="font-size:clamp(2.5rem,5.6vw,5rem)">William <span class="u">Lodge</span>.</h1>
-  <p class="lede">I research websites, businesses, images and public records, and deliver a written answer with dated sources. I run LodgeOSINT through William Lodge LLC in Denver, Colorado.</p></div>
+  <p class="lede">I research websites, businesses, images and public records, and deliver a written answer with dated sources. I run LodgeOSINT through William Lodge LLC in Denver, Colorado.</p>
+  <p class="ctas" style="margin-top:22px"><a class="btn btn-solid" href="{LINKEDIN}" rel="me noopener" target="_blank">Connect on LinkedIn</a><a class="btn btn-ghost" href="/request.html">Start a research request</a></p></div>
 </header>
+<section class="career" aria-labelledby="career-h">
+  <div class="sec-label">Career</div>
+  <h2 id="career-h">From corporate production to open-source <span class="u">research</span>.</h2>
+  <ol class="career-list">{career}</ol>
+  <p class="meta" style="margin-top:14px">Full work history: <a href="{LINKEDIN}" rel="me noopener" target="_blank">linkedin.com/in/williamlodge12</a></p>
+</section>
 <div class="about">
   <div class="prose">
     <div class="sec-label">Why I prepare files the way I do</div>
@@ -375,14 +407,16 @@ def about_page():
       <div class="fact"><span class="k">Promising evidence will be admitted</span><span class="v">no</span></div>
       <div class="fact"><span class="k">Doxxing, tracking or private-account access</span><span class="v">no</span></div>
     </div>
-    <p class="meta" style="margin-top:16px">LodgeOSINT is operated by William Lodge LLC · <a href="{COMPASS}">OSINTCompass</a> is my free guide to doing your own research.</p>
+    <p class="meta" style="margin-top:16px">LodgeOSINT is operated by William Lodge LLC · <a href="{COMPASS}">OSINTCompass</a> is my free guide to doing your own research · <a href="{LINKEDIN}" rel="me">LinkedIn</a></p>
   </div>
 </div>
 </div>
 """
-    return (head("About William Lodge | LodgeOSINT",
-                 "William Lodge: research and file preparation shaped by his own filings and years co-owning an independent insurance agency. Factual research, not legal representation.",
-                 "/about.html", ld=ld({"@context": "https://schema.org", "@graph": [ORG, PERSON]}))
+    profile = {"@type": "ProfilePage", "@id": f"{SITE}/about.html#webpage", "url": f"{SITE}/about.html",
+               "name": "About William Lodge", "mainEntity": {"@id": "https://williamlodge.com/#person"}}
+    return (head("About William Lodge, OSINT researcher | LodgeOSINT",
+                 "William Lodge: OSINT researcher in Denver. Corporate AV project management at Cox Enterprises, an insurance agency co-owner, now research with dated sources.",
+                 "/about.html", ld=ld({"@context": "https://schema.org", "@graph": [ORG, PERSON, profile]}))
             + nav("/about.html") + body + footer())
 
 
@@ -509,9 +543,39 @@ def sitemap():
             ("/method.html", UPDATED), ("/privacy.html", UPDATED), ("/samples/", UPDATED),
             ("/samples/two-websites.html", UPDATED), ("/samples/chronology.html", UPDATED),
             ("/samples/website-history.html", UPDATED), ("/username-report.html", UPDATED),
-            ("/sample.html", "2026-11-13"), ("/methodology.html", UPDATED), ("/terms.html", "2026-10-14")]
+            ("/sample.html", "2026-11-13"), ("/methodology.html", UPDATED), ("/terms.html", "2026-10-14"),
+            ("/blog/", UPDATED)] + [(f"/blog/{p['slug']}/", p.get("updated", p["date"])) for p in blog.POSTS]
     rows = "\n".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n'
+
+
+def llms_txt():
+    lines = ["# LodgeOSINT", "",
+             "> Open-source (OSINT) research by William Lodge, operated by William Lodge LLC in Denver, Colorado. "
+             "Written answers with dated sources about websites, businesses, images and public records. "
+             "Factual research, not legal advice or representation. No doxxing, tracking or private-account access.", "",
+             "## Hire research",
+             f"- [Services]({SITE}/services.html): example questions in six categories",
+             f"- [Start a research request]({SITE}/request.html): scope and price are confirmed in writing before work starts; focused questions from $95",
+             f"- [The Lodge OSINT Method]({SITE}/method.html): five stages; every claim labeled documented, supported inference or unresolved",
+             f"- [Sample reports]({SITE}/samples/): fictional, labeled examples",
+             f"- [About William Lodge]({SITE}/about.html): career including corporate AV project management at Cox Enterprises; LinkedIn {LINKEDIN}",
+             f"- [Privacy & Trust]({SITE}/privacy.html)", "", "## Guides"]
+    lines += [f"- [{p['title']}]({SITE}/blog/{p['slug']}/): {p['description']}" for p in blog.POSTS]
+    lines += ["", "## Related", f"- [OSINTCompass]({COMPASS}): William's free OSINT tools directory and guides", ""]
+    return "\n".join(lines)
+
+
+def not_found():
+    body = """<div class="wrap" style="padding-bottom:clamp(56px,8vw,100px)">
+<header class="hero" style="grid-template-columns:1fr;padding-bottom:20px">
+  <div><div class="eyebrow">404 · Not found</div>
+  <h1 style="font-size:clamp(2.5rem,5.6vw,5rem)">That page isn’t <span class="u">here</span>.</h1>
+  <p class="lede">The address may have changed. Try one of these instead.</p>
+  <p class="ctas" style="margin-top:22px"><a class="btn btn-solid" href="/services.html">Research services</a><a class="btn btn-ghost" href="/blog/">Guides</a><a class="btn btn-ghost" href="/request.html">Start a request</a></p></div>
+</header></div>
+"""
+    return head("Page not found | LodgeOSINT", "This page could not be found on LodgeOSINT.", "/404.html", noindex=True) + nav() + body + footer()
 
 
 def backend_catalog():
@@ -532,8 +596,10 @@ if __name__ == "__main__":
     write("privacy.html", privacy_page())
     write("method.html", method.page())
     write("username-report.html", username_report())
-    for mod in (samples, samples_two, samples_chrono):
+    for mod in (samples, samples_two, samples_chrono, blog):
         for rel, html in mod.pages():
             write(rel, html)
     write("sitemap.xml", sitemap())
+    write("llms.txt", llms_txt())
+    write("404.html", not_found())
     write("backend/app/service_catalog.py", backend_catalog())
