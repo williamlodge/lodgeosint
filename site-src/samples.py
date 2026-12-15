@@ -84,6 +84,18 @@ def _report():
   <h2>Finding</h2>
   <p class="finding">Two archived copies of the returns page, captured on 2026-03-04 and 2026-04-11, both say unused items can be returned <q>within 60 days of delivery for a full refund to your original payment method</q> [S1, S2]. The April 11 copy was captured nine days after the client’s stated order date, and no copy found shows different wording before it. On 2026-06-19 the live page says <q>within 30 days of delivery for store credit</q> and adds a 15% restocking fee for opened items [S4]. The wording therefore changed at some point between 2026-04-11 08:55 MDT and 2026-06-19 09:41 MDT. The site’s own sitemap gives 2026-05-28 as the page’s last-modified date [S3], which fits a late-May edit but doesn’t prove it.</p>
 
+  <h2>Claims and labels</h2>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th scope="col">Claim</th><th scope="col">Label</th><th scope="col">Basis</th></tr></thead>
+    <tbody>
+      <tr><td>The page said “60 days … full refund” on March 4 and April 11</td><td><strong>Documented</strong></td><td>S1, S2</td></tr>
+      <tr><td>It said the same on the April 2 order date</td><td><strong>Supported inference</strong></td><td>Same wording before and after, no other version found. Alternative: a brief change between captures.</td></tr>
+      <tr><td>The page said “30 days … store credit” on June 19</td><td><strong>Documented</strong></td><td>S4</td></tr>
+      <tr><td>The edit was made on May 28</td><td><strong>Unresolved</strong></td><td>S3 is the site’s own date. A dated archive copy from late May would settle it.</td></tr>
+      <tr><td>Who made the edit, and why</td><td><strong>Unresolved</strong></td><td>No public record.</td></tr>
+    </tbody>
+  </table></div>
+
   <h2>What changed</h2>
   <div class="compare">
     <figure><figcaption>S2 · archived 2026-04-11 08:55 MDT</figcaption><blockquote>{OLD_HTML}</blockquote></figure>
@@ -124,7 +136,7 @@ def _report():
   </ul>
 
   <h2>Method</h2>
-  <p>I searched two public web archives for every capture of the returns page and the site’s sitemap, retrieved each copy, and compared the text of each section. I captured the live page and sitemap myself on 2026-06-19 in a clean browser profile and recorded a SHA-256 hash of each saved file. Times are converted from the archives’ UTC timestamps to America/Denver.</p>
+  <p>This sample follows <a href="/method.html">the Lodge OSINT Method</a>. I searched two public web archives for every capture of the returns page and the site’s sitemap, retrieved each copy, and compared the text of each section. I captured the live page and sitemap myself on 2026-06-19 in a clean browser profile and recorded a SHA-256 hash of each saved file. Times are converted from the archives’ UTC timestamps to America/Denver.</p>
 
   <div class="doc-foot"><span>LodgeOSINT · William Lodge LLC</span><span>Sample report · fictional case · simulated exhibits</span></div>
 </article>
@@ -182,13 +194,18 @@ def _index():
 <header class="hero" style="grid-template-columns:1fr;padding-bottom:20px">
   <div><div class="eyebrow">Sample reports</div>
   <h1 style="font-size:clamp(2.5rem,5.6vw,5rem)">See the <span class="u">output</span> first.</h1>
-  <p class="lede">Two kinds of work, two samples. Both are fictional and labeled; neither contains a real client’s material.</p></div>
+  <p class="lede">Custom research and the automated report, side by side. Both are fictional and labeled; neither contains a real client’s material.</p></div>
 </header>
 <div class="prices" style="grid-template-columns:repeat(2,1fr);margin-top:0">
   <div class="price-card hot">
+    <div class="pn">Custom research · Attribution assessment</div>
+    <p>Two websites, one attribution question: is a review site run by the store it ranks #1? Six claims, seven exhibits, each claim labeled documented, supported inference or unresolved, plus the follow-up.</p>
+    <a class="btn btn-solid" href="/samples/two-websites.html">Open the two-website sample</a>
+  </div>
+  <div class="price-card">
     <div class="pn">Custom research · Website history assessment</div>
     <p>A returns page that changed between April and June: the exact wording, capture dates with time zones, four source exhibits, coverage gaps and what the evidence can’t show. Written by a person.</p>
-    <a class="btn btn-solid" href="/samples/website-history.html">Open the website history sample</a>
+    <a class="btn" href="/samples/website-history.html">Open the website history sample</a>
   </div>
   <div class="price-card">
     <div class="pn">Automated · $9 Username Report dossier</div>
@@ -196,6 +213,7 @@ def _index():
     <a class="btn" href="/sample.html">Open the username report sample</a>
   </div>
 </div>
+<p class="meta" style="margin-top:28px">Custom reports follow <a href="/method.html">the Lodge OSINT Method</a>.</p>
 </div>
 <style>@media(max-width:900px){.prices{grid-template-columns:1fr!important}}</style>
 """

@@ -14,6 +14,8 @@ from pathlib import Path
 from common import CONTACT, COMPASS, SITE, UPDATED, footer, head, nav
 from services import SERVICES
 import samples
+import samples_two
+import method
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -112,11 +114,11 @@ def home():
     <p class="lede">I’m William Lodge. I research websites, businesses, images and public records. You get a written answer with dated sources and a clear account of what the evidence supports.</p>
     <div class="ctas">
       <a class="btn btn-solid" href="/request.html">Start a research request</a>
-      <a class="btn btn-ghost" href="/samples/website-history.html">See a sample report</a>
+      <a class="btn btn-ghost" href="/samples/two-websites.html">See a sample report</a>
     </div>
     <p class="meta hero-meta">Public sources and material you choose to share · Scope and price agreed before you pay</p>
   </div>
-  {samples.hero_panel()}
+  {samples_two.hero_panel()}
 </header>
 </div>
 
@@ -135,17 +137,17 @@ def home():
       <h2 id="s-h">Read my work <span class="u">before</span> you hire me.</h2></div></div>
     <div class="about">
       <div class="prose">
-        <p><strong>Website history assessment.</strong> A fictional shop’s returns page said one thing in April and another in June. The sample shows the exact sentence that changed, when each copy was captured, what the comparison proves and what it leaves open.</p>
-        <p style="margin-top:22px" class="ctas"><a class="btn btn-solid" href="/samples/website-history.html">Open the website history sample</a></p>
-        <p class="meta" style="margin-top:14px">Fictional merchant · simulated exhibits · no account needed</p>
+        <p><strong>Two websites, one attribution question.</strong> Is a review site that ranks one shop #1 actually run by that shop? The sample splits the question into six claims, traces each to an exhibit, and labels it documented, supported inference or unresolved.</p>
+        <p style="margin-top:22px" class="ctas"><a class="btn btn-solid" href="/samples/two-websites.html">Open the two-website sample</a></p>
+        <p class="meta" style="margin-top:14px">Fictional sites · simulated exhibits · no account needed</p>
+        <p style="margin-top:22px"><strong>Also:</strong> a <a href="/samples/website-history.html">website history assessment</a> (a returns page that changed) and the automated <a href="/sample.html">$9 username dossier</a>. Every custom report follows <a href="/method.html">the Lodge OSINT Method</a>.</p>
       </div>
       <div class="facts">
-        <div class="fact"><span class="k">Finding in one paragraph</span><span class="v">yes</span></div>
-        <div class="fact"><span class="k">Timeline with time zones</span><span class="v">yes</span></div>
-        <div class="fact"><span class="k">Side-by-side wording</span><span class="v">yes</span></div>
-        <div class="fact"><span class="k">Source IDs you can open</span><span class="v">4 exhibits</span></div>
-        <div class="fact"><span class="k">Limitations section</span><span class="v">yes</span></div>
-        <div class="fact"><span class="k">Also: automated footprint dossier</span><span class="v"><a href="/sample.html">$9 sample</a></span></div>
+        <div class="fact"><span class="k">Direct answer first</span><span class="v">yes</span></div>
+        <div class="fact"><span class="k">Each claim labeled</span><span class="v">documented · inference · unresolved</span></div>
+        <div class="fact"><span class="k">Other explanation for each claim</span><span class="v">yes</span></div>
+        <div class="fact"><span class="k">Exhibits you can open</span><span class="v">7</span></div>
+        <div class="fact"><span class="k">Itemized delivery + follow-up</span><span class="v">yes</span></div>
       </div>
     </div>
   </div>
@@ -218,6 +220,7 @@ def home():
     <aside>
       <div class="aside-box"><h3>Good to include</h3><ul><li>The page, shop, image or record you’re asking about</li><li>Dates that matter, like when you bought something</li><li>What you’ll use the answer for</li></ul></div>
       <div class="aside-box"><h3>Leave out for now</h3><ul><li>Confidential documents and private correspondence</li><li>Passwords or account access</li><li>Anything you wouldn’t put in an email</li></ul></div>
+      <div class="aside-box"><h3>How I work</h3><p>Every report follows <a href="/method.html">the Lodge OSINT Method</a>: each claim is labeled documented, supported inference or unresolved.</p></div>
       <div class="aside-box"><h3>Prefer email?</h3><p>Write to <a href="mailto:{CONTACT}">{CONTACT}</a>.</p></div>
     </aside>
   </div>
@@ -259,6 +262,7 @@ def services_page():
     <div><dt>What I examine</dt><dd><ul style="padding-left:18px;display:grid;gap:6px">{exam}</ul></dd></div>
     <div><dt>What you receive</dt><dd>{escape(s['receive'])}</dd></div>
     <div><dt>Limits</dt><dd>{escape(s['limits'])}</dd></div>
+    <div><dt>How it’s done</dt><dd><a href="/method.html">The Lodge OSINT Method</a>: every claim labeled documented, supported inference or unresolved.</dd></div>
   </dl>
 </section>""")
     ldj = ld({"@context": "https://schema.org", "@graph": [ORG, {
@@ -301,6 +305,7 @@ def request_page():
     </div>
     <aside>
       <div class="aside-box"><h3>How it works</h3><ul><li>William checks whether public sources can answer the question.</li><li>He replies with a scope, a price and a delivery date. Focused questions start at $95.</li><li>If you go ahead, you pay a Stripe invoice by card. No card details are collected on this site.</li></ul></div>
+      <div class="aside-box"><h3>How the work is done</h3><p><a href="/method.html">The Lodge OSINT Method</a> · <a href="/samples/two-websites.html">a sample report</a></p></div>
       <div class="aside-box"><h3>Want a fixed-price report instead?</h3><p>The automated <a href="/username-report.html">$9 Username Report</a> checks one username across 60 sites and doesn’t involve a person.</p></div>
       <div class="aside-box"><h3>Not on the menu</h3><p>No home addresses of private people, no access to private accounts, no location tracking and no screening for jobs, housing or credit.</p></div>
       <div class="aside-box"><h3>Prefer email?</h3><p><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
@@ -356,7 +361,7 @@ def username_report():
 # ----------------------------------------------------------------------- sitemap ----
 def sitemap():
     urls = [("/", UPDATED), ("/services.html", UPDATED), ("/request.html", UPDATED), ("/samples/", UPDATED),
-            ("/samples/website-history.html", UPDATED), ("/username-report.html", UPDATED),
+            ("/samples/two-websites.html", UPDATED), ("/samples/website-history.html", UPDATED), ("/method.html", UPDATED), ("/username-report.html", UPDATED),
             ("/sample.html", "2026-11-13"), ("/methodology.html", "2026-11-13"), ("/order.html", "2026-11-13"),
             ("/terms.html", "2026-10-14")]
     rows = "\n".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
@@ -369,5 +374,8 @@ if __name__ == "__main__":
     write("request.html", request_page())
     write("username-report.html", username_report())
     for rel, html in samples.pages():
+        write(rel, html)
+    write("method.html", method.page())
+    for rel, html in samples_two.pages():
         write(rel, html)
     write("sitemap.xml", sitemap())

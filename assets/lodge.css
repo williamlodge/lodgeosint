@@ -248,3 +248,12 @@ ins{background:rgba(212,255,0,.55);text-decoration:none}
   .sim{background:#fff}
   ins{background:#e7f5a6}
 }
+
+/* claim tables stack into cards on phones so the evidence column is never off-screen */
+@media(max-width:700px){
+  table.claims{min-width:0!important}
+  table.claims thead{position:absolute;left:-9999px}
+  table.claims,table.claims tbody,table.claims tr,table.claims td{display:block;width:100%}
+  table.claims tr{border:1px solid var(--line);background:#fff;padding:14px;margin-bottom:12px}
+  table.claims td{border:0;padding:4px 0}
+}

@@ -29,6 +29,7 @@ FAVICON = ('<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www
 NAV = [
     ("/services.html", "Services"),
     ("/samples/", "Samples"),
+    ("/method.html", "Method"),
     ("/#how", "Pricing"),
     ("/username-report.html", "$9 Username Report"),
 ]
@@ -77,6 +78,7 @@ def nav(current=""):
       <a class="hot" href="/request.html">Start a research request<small>William replies with scope and price</small></a>
       <a href="/services.html">Services<small>What I research and what you get</small></a>
       <a href="/samples/">Sample reports</a>
+      <a href="/method.html">The Lodge OSINT Method</a>
       <a href="/#how">How hiring works &amp; pricing</a>
       <a href="/username-report.html">$9 Username Report<small>Automated, fixed price</small></a>
       <a href="/status.html">Track a $9 order</a>
@@ -102,7 +104,8 @@ def footer():
         <h3>Hire research</h3>
         <a href="/request.html">Start a research request</a>
         <a href="/services.html">Services</a>
-        <a href="/samples/website-history.html">Sample: website history</a>
+        <a href="/method.html">The Lodge OSINT Method</a>
+        <a href="/samples/">Sample reports</a>
         <a href="/#how">How it works &amp; pricing</a>
       </div>
       <div>

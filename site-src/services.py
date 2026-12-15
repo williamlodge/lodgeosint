@@ -26,6 +26,7 @@ SERVICES = [
         ],
         receive="A table of every public link I find between the sites, how strong each one is, which are "
                 "corroborated by a second source, and the innocent explanations that fit the same facts.",
+        sample="/samples/two-websites.html",
         limits="Shared hosting, a shared theme or the same app vendor proves very little on its own. "
                "I separate weak overlaps from links that actually point to the same operator.",
     ),

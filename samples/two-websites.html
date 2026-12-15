@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Umami (cookie-free analytics) -->
+<script defer src="https://stats.williamlodge.com/script.js" data-website-id="f9a92383-93f5-4a4f-8992-6f5bea326b9f"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8NRM13VQM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y8NRM13VQM');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample report: two websites, one attribution question | LodgeOSINT</title>
+<meta name="description" content="A fictional, labeled LodgeOSINT sample: is a review site run by the store it promotes? Claim-by-claim evidence, exhibits, the limits of attribution and the follow-up.">
+<link rel="canonical" href="https://lodgeosint.com/samples/two-websites.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LodgeOSINT">
+<meta property="og:title" content="Sample report: two websites, one attribution question | LodgeOSINT">
+<meta property="og:description" content="A fictional, labeled LodgeOSINT sample: is a review site run by the store it promotes? Claim-by-claim evidence, exhibits, the limits of attribution and the follow-up.">
+<meta property="og:url" content="https://lodgeosint.com/samples/two-websites.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f2f5f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23d4ff00%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22monospace%22 font-size=%2216%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%230a0a0a%22%3ELO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/lodge.css?v=2026-12-15">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main">
+  <a class="wordmark" href="/"><span class="dot" aria-hidden="true"></span>LODGEOSINT</a>
+  <div class="navlinks">
+    <a href="/services.html">Services</a><a href="/samples/" aria-current="page">Samples</a><a href="/method.html">Method</a><a href="/#how">Pricing</a><a href="/username-report.html">$9 Username Report</a>
+    <a class="btn btn-solid" href="/request.html">Start a request</a>
+  </div>
+  <details class="menu">
+    <summary aria-label="Menu">Menu</summary>
+    <div class="menu-panel">
+      <a class="hot" href="/request.html">Start a research request<small>William replies with scope and price</small></a>
+      <a href="/services.html">Services<small>What I research and what you get</small></a>
+      <a href="/samples/">Sample reports</a>
+      <a href="/method.html">The Lodge OSINT Method</a>
+      <a href="/#how">How hiring works &amp; pricing</a>
+      <a href="/username-report.html">$9 Username Report<small>Automated, fixed price</small></a>
+      <a href="/status.html">Track a $9 order</a>
+      <a href="https://osintcompass.com/">Free OSINT tools &amp; guides<small>osintcompass.com</small></a>
+    </div>
+  </details>
+</nav>
+<main id="main">
+<div class="wrap" style="padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(48px,7vw,90px)">
+<p class="meta no-print" style="margin-bottom:16px"><a href="/samples/">← All sample reports</a> · <a href="/method.html">The Lodge OSINT Method</a></p>
+<article class="doc">
+  <div class="doc-head">
+    <div class="doc-brand">LODGEOSINT<small>ATTRIBUTION ASSESSMENT · REF LO-SAMPLE-AT-01</small></div>
+    <div class="sim">Sample · fictional case</div>
+  </div>
+  <p class="callout lime" style="margin:0 0 22px;font-size:15px"><strong>This is a sample.</strong> Both websites, the client, the dates, the analytics ID and every exhibit are invented to show the method. <span class="mono">.example</span> domains are reserved and don’t exist.</p>
+  <h1>Two websites, one attribution question</h1>
+  <dl class="kv">
+    <dt>Prepared for</dt><dd>Sample client (fictional), a competing paddle shop</dd>
+    <dt>Sites</dt><dd><span class="mono">harborlight-reviews.example</span> (a review blog) and <span class="mono">tidewaterpaddle.example</span> (an online store)</dd>
+    <dt>Collected</dt><dd>2026-11-03, America/Denver (MST, UTC−07:00)</dd>
+    <dt>Researcher</dt><dd>William Lodge, William Lodge LLC</dd>
+  </dl>
+
+  <h2>1. The client’s question</h2>
+  <p>“Harborlight Reviews ranks Tidewater Paddle #1 in every guide. Is the review site actually run by the store?” Before starting, I split that into six separate claims, listed below, and we agreed the scope: public sources only, the two sites and anything they link to, one written report with exhibits.</p>
+
+  <h2>2. Answer</h2>
+  <p class="finding">Public sources <strong>document</strong> a referral link and a shared media contact between the two sites, and <strong>support the inference</strong> that one party administers analytics for both. They <strong>do not establish</strong> that the store owns, writes or pays for the review site. The record most likely to change this answer is the account holder behind the shared analytics ID or the review site’s hidden registrant. Neither is public.</p>
+
+  <h2>3. The observable link between the sites</h2>
+  <p>Readers who click “Buy” on the review site are redirected to the store with <span class="mono">?ref=harborlight</span> [<a href="/samples/exhibits/t1-redirect-chain.html">T1</a>], and the review site’s contact page sends media inquiries to the store’s press address [<a href="/samples/exhibits/t3-contact-page.html">T3</a>]. Those two facts are what prompted the question. Each has an innocent explanation, tested below.</p>
+
+  <h2>4. Source comparison, claim by claim</h2>
+  <div class="tbl-wrap"><table class="tbl claims" style="min-width:660px">
+    <thead><tr><th scope="col">Claim</th><th scope="col">Label</th><th scope="col">What the sources show · the other explanation</th></tr></thead>
+    <tbody><tr><td><strong>Do the review site’s “Buy” links send readers to the store?</strong></td><td><span class="mono" style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;white-space:nowrap;border:1.5px solid var(--ink);background:var(--ink);color:var(--lime)">Documented</span></td><td>Yes. The review site’s link redirects to the store with a referral tag. <a class="src" href="/samples/exhibits/t1-redirect-chain.html">[T1]</a><br><span style="color:var(--ink-3);font-size:14px">The store runs an affiliate program open to any site [T2], so a referral link on its own shows a commercial link, not shared ownership.</span></td></tr><tr><td><strong>Does the review site share contacts with the store?</strong></td><td><span class="mono" style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;white-space:nowrap;border:1.5px solid var(--ink);background:var(--ink);color:var(--lime)">Documented</span></td><td>Yes. The review site’s contact page sends media and partnership inquiries to press@tidewaterpaddle.example. <a class="src" href="/samples/exhibits/t3-contact-page.html">[T3]</a><br><span style="color:var(--ink-3);font-size:14px">This documents a media relationship. It doesn’t show who owns the review site, who writes the reviews or whether money changes hands.</span></td></tr><tr><td><strong>Are the domains registered to the same person?</strong></td><td><span class="mono" style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;white-space:nowrap;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border:1.5px dashed var(--ink)">Unresolved</span></td><td>Both use the same large registrar with the owner hidden by privacy redaction. <a class="src" href="/samples/exhibits/t4-registration-records.html">[T4]</a><br><span style="color:var(--ink-3);font-size:14px">Millions of domains share that registrar. Shared registrar is not evidence of common control.</span></td></tr><tr><td><strong>Is the same party administering both sites?</strong></td><td><span class="mono" style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;white-space:nowrap;border:1.5px solid var(--ink);background:var(--lime);color:var(--ink)">Supported inference</span></td><td>Both homepages load the same analytics measurement ID, G-SAMPLE0042. <a class="src" href="/samples/exhibits/t5-page-source.html">[T5]</a><br><span style="color:var(--ink-3);font-size:14px">One party manages analytics for both. That could be the store, or a marketing agency that works for both. The account owner isn’t public.</span></td></tr><tr><td><strong>Is there independent praise for the review site?</strong></td><td><span class="mono" style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;white-space:nowrap;border:1.5px solid var(--ink);background:var(--ink);color:var(--lime)">Documented</span></td><td>Three “independent” news articles are the same press release, carrying the store’s media contact. <a class="src" href="/samples/exhibits/t6-syndicated-articles.html">[T6]</a><br><span style="color:var(--ink-3);font-size:14px">They are one source distributed three times, so they don’t corroborate each other.</span></td></tr><tr><td><strong>Who operates the review site?</strong></td><td><span class="mono" style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;white-space:nowrap;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border:1.5px dashed var(--ink)">Unresolved</span></td><td>The store is a registered LLC. No business entity matches the review site’s name. <a class="src" href="/samples/exhibits/t7-business-search.html">[T7]</a><br><span style="color:var(--ink-3);font-size:14px">Many sites are run by individuals or by a company under another name. Absence of a filing proves nothing.</span></td></tr></tbody>
+  </table></div>
+
+  <h2>5. The limit of attribution</h2>
+  <ul>
+    <li><strong>Documented:</strong> a referral relationship and a shared media contact.</li>
+    <li><strong>Supported inference:</strong> shared administration of analytics, by the store or by an agency working for both.</li>
+    <li><strong>Unresolved:</strong> ownership of the review site, who writes its reviews, and whether the store pays for coverage beyond the public affiliate rate.</li>
+  </ul>
+  <p>Saying the store “runs” the review site would go beyond the evidence. Saying the review site is “independent” would too.</p>
+
+  <h2>6. Exhibit index</h2>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th scope="col">ID</th><th scope="col">Type</th><th scope="col">Collected</th><th scope="col">Source</th></tr></thead>
+    <tbody><tr><td class="m"><a href="/samples/exhibits/t1-redirect-chain.html">T1</a></td><td>Researcher’s capture of a redirect chain (simulated)</td><td class="m">2026-11-03 10:14 MST (UTC−07:00)</td><td style="word-break:break-all;font-size:13.5px">https://harborlight-reviews.example/go/tidewater</td></tr><tr><td class="m"><a href="/samples/exhibits/t2-affiliate-program.html">T2</a></td><td>Researcher’s capture of a web page (simulated)</td><td class="m">2026-11-03 10:20 MST (UTC−07:00)</td><td style="word-break:break-all;font-size:13.5px">https://tidewaterpaddle.example/pages/affiliates</td></tr><tr><td class="m"><a href="/samples/exhibits/t3-contact-page.html">T3</a></td><td>Researcher’s capture of a web page (simulated)</td><td class="m">2026-11-03 10:26 MST (UTC−07:00)</td><td style="word-break:break-all;font-size:13.5px">https://harborlight-reviews.example/contact</td></tr><tr><td class="m"><a href="/samples/exhibits/t4-registration-records.html">T4</a></td><td>Domain registration (RDAP) records (simulated)</td><td class="m">2026-11-03 10:31 MST (UTC−07:00)</td><td style="word-break:break-all;font-size:13.5px">RDAP lookups for both domains</td></tr><tr><td class="m"><a href="/samples/exhibits/t5-page-source.html">T5</a></td><td>Page source excerpts from both sites (simulated)</td><td class="m">2026-11-03 10:40 MST (UTC−07:00)</td><td style="word-break:break-all;font-size:13.5px">https://harborlight-reviews.example/ and https://tidewaterpaddle.example/</td></tr><tr><td class="m"><a href="/samples/exhibits/t6-syndicated-articles.html">T6</a></td><td>Comparison of three news articles (simulated)</td><td class="m">2026-11-03 11:02 MST (UTC−07:00)</td><td style="word-break:break-all;font-size:13.5px">Three regional news sites (fictional)</td></tr><tr><td class="m"><a href="/samples/exhibits/t7-business-search.html">T7</a></td><td>State business-entity search results (simulated)</td><td class="m">2026-11-03 11:15 MST (UTC−07:00)</td><td style="word-break:break-all;font-size:13.5px">State business registry search (fictional)</td></tr></tbody>
+  </table></div>
+
+  <h2>7. What was delivered</h2>
+  <ul>
+    <li>This report, as a web page and a PDF.</li>
+    <li>The seven exhibits above, each saved as HTML and PDF with a SHA-256 hash, in one shared folder.</li>
+    <li>A one-page note on how to open and check the files.</li>
+  </ul>
+
+  <h2>8. Follow-up</h2>
+  <p>The client’s next question was: <em>“What would establish who controls the review site?”</em> My answer, in short:</p>
+  <ul>
+    <li>A written disclosure from the review site itself. The client can simply ask; I drafted a neutral question.</li>
+    <li>The analytics account owner, the domain registrant, or hosting account records. These aren’t public. Getting them would take legal process, so that’s a step for the client and their attorney, not further research.</li>
+    <li>If a disclosure or record appears, I’d add it as a dated update to this report, keeping the original observations.</li>
+  </ul>
+
+  <h2>Method</h2>
+  <p>This sample follows <a href="/method.html">the Lodge OSINT Method</a>: define the question, preserve the sources, test each explanation, state the limits, deliver and follow through.</p>
+  <div class="doc-foot"><span>LodgeOSINT · William Lodge LLC</span><span>Sample report · fictional case · simulated exhibits</span></div>
+</article>
+<div class="callout no-print" style="max-width:880px;margin:28px auto 0">
+  <h3>Wondering who is behind a website?</h3>
+  <p style="margin-bottom:16px">Send the sites and your question. I’ll say what public sources can and can’t show, and quote the work before you pay.</p>
+  <div class="ctas"><a class="btn btn-solid" href="/request.html?service=storefront-connections">Ask about this kind of work</a><button class="btn btn-ghost" type="button" onclick="window.print()">Print this sample</button></div>
+</div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>LodgeOSINT</h3>
+        <p>Open-source research by William Lodge. LodgeOSINT is operated by William Lodge LLC, Denver, Colorado.</p>
+        <p style="margin-top:10px">Research requests: <a style="display:inline" href="mailto:hello@lodgeosint.com">hello@lodgeosint.com</a></p>
+      </div>
+      <div>
+        <h3>Hire research</h3>
+        <a href="/request.html">Start a research request</a>
+        <a href="/services.html">Services</a>
+        <a href="/method.html">The Lodge OSINT Method</a>
+        <a href="/samples/">Sample reports</a>
+        <a href="/#how">How it works &amp; pricing</a>
+      </div>
+      <div>
+        <h3>$9 Username Report</h3>
+        <a href="/username-report.html">About the report</a>
+        <a href="/order.html">Order — $9</a>
+        <a href="/sample.html">Sample dossier</a>
+        <a href="/status.html">Track an order</a>
+        <a href="/methodology.html">Methodology</a>
+      </div>
+      <div>
+        <h3>More</h3>
+        <a href="https://osintcompass.com/">Explore free OSINT tools and guides</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://williamlodge.com">williamlodge.com</a>
+      </div>
+    </div>
+    <div class="foot-base meta">
+      <span>© 2026 William Lodge LLC</span>
+      <span>Public sources · client-authorized material · no private-account access</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/lodge.js?v=2026-12-15" defer></script>
+</body>
+</html>
