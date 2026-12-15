@@ -11,6 +11,7 @@
 - [Privacy & Trust](https://lodgeosint.com/privacy.html)
 
 ## Guides
+- [How to make a case timeline your lawyer can use (free template)](https://lodgeosint.com/blog/case-timeline-template/): How to build a case timeline or chronology of events your attorney can use: what to include, sources, dates, a document index, and a free template.
 - [How to find where a photo came from, and who used it first](https://lodgeosint.com/blog/find-original-source-of-image/): How to find the original source of a photo: reverse image search tricks, sorting matches by date, archives, clues in the scene, and what to do if it’s yours.
 - [How to tell if a photo is edited or AI-generated](https://lodgeosint.com/blog/is-this-photo-edited-or-ai/): How to check if a photo was edited or made with AI: reverse image search, metadata, Content Credentials, visual clues, and why detectors aren’t proof.
 - [How to file a Colorado open records (CORA) request, with a template](https://lodgeosint.com/blog/colorado-open-records-request-cora/): How to file a Colorado Open Records Act request: who to ask, what to write, deadlines, fees, police records and body-camera footage, and what to do if denied.

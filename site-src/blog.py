@@ -25,6 +25,86 @@ def cta(service, title, text, sample=None):
 # ---------------------------------------------------------------------------------------------- posts ----
 POSTS = [
 dict(
+    slug="case-timeline-template",
+    title="How to make a case timeline your lawyer can use (free template)",
+    seo_title="Case timeline template: build a chronology of events | LodgeOSINT",
+    description="How to build a case timeline or chronology of events your attorney can use: what to include, sources, dates, a document index, and a free template.",
+    keywords=["case timeline", "case timeline template", "chronology of events template", "exhibit list template",
+              "legal timeline", "timeline of events for lawyer", "how to write a timeline of events"],
+    date="2026-12-15",
+    service="attorney-chronology",
+    lede="Your attorney, adjuster or HR investigator asks for “a timeline of what happened”. A good one saves hours of billable time and stops important details getting lost. Here is how to build one that someone else can check, with a free template.",
+    faq=[
+        ("What should a case timeline include?",
+         "For each entry: the date (and time where it matters), what happened, who was involved, and the document that shows it. Mark which entries come from documents and which come from memory, and keep a separate index of the documents themselves."),
+        ("Should I put my opinions in the timeline?",
+         "Keep them out of the main entries. Write what happened and what the document says, and put your explanation or questions in a separate notes column. A timeline that reads as neutral is more useful to your attorney and easier to rely on."),
+        ("Is this legal advice?",
+         "No. This is a way to organize your own information. Ask your attorney how they want it prepared and before sharing it with anyone else, since materials you prepare for your lawyer can be treated differently from ones you send to the other side."),
+    ],
+    body=lambda: f"""
+<p>A case timeline, also called a chronology of events, puts what happened in date order with a source for each step. It is useful in insurance claims, employment disputes, contractor and landlord disputes, family matters and anything else where someone has to understand months of events quickly. This is a practical guide to organizing your own information, not legal advice.</p>
+
+<p class="ctas" style="margin:18px 0 8px"><a class="btn btn-solid" href="/assets/templates/case-timeline-template.csv" download>Download the timeline template (CSV)</a><a class="btn btn-ghost" href="/assets/templates/document-index-template.csv" download>Download the document index (CSV)</a></p>
+<p style="font-size:14px">Both open in Excel, Google Sheets or Numbers. The example rows are fictional; delete them before you start.</p>
+
+<h2>1. Gather everything before you write</h2>
+<p>Collect emails, texts, letters, contracts, invoices, photos, call logs, voicemails and notes in one folder. Export rather than screenshot where you can, so dates and senders are kept. Don’t edit or rename the originals; work on copies.</p>
+
+<h2>2. Give every document an ID</h2>
+<p>Before building the timeline, list each document in a <strong>document index</strong> with a short ID: D1, D2, D3. Note its date, type, who sent it to whom, a one-line description, the original file name and where it is stored. The timeline then refers to “D7” instead of “that email from April”, and anyone can find the document behind every line. (Your attorney may later turn some of these into numbered exhibits; that is their call.)</p>
+
+<h2>3. Use these columns</h2>
+<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th scope="col">Column</th><th scope="col">What goes in it</th></tr></thead>
+  <tbody>
+    <tr><td>Date</td><td class="mono">2026-03-02</td></tr>
+    <tr><td>Time and time zone</td><td>Only where order within a day matters. Note the time zone once.</td></tr>
+    <tr><td>What happened</td><td>One event per row, in plain words.</td></tr>
+    <tr><td>Who was involved</td><td>Names or roles: you, the adjuster, the landlord.</td></tr>
+    <tr><td>Source ID</td><td>The document IDs from your index: <span class="mono">D3, D4</span>.</td></tr>
+    <tr><td>Date type</td><td>Documented, message date, or recollection (see below).</td></tr>
+    <tr><td>Notes</td><td>Gaps, questions and your explanation, kept apart from the facts.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>4. Separate three kinds of date</h2>
+<p>This one habit makes a timeline far more reliable:</p>
+<ul>
+  <li><strong>Documented:</strong> the document itself shows the event happened on that date, like a signed contract or a dated inspection report.</li>
+  <li><strong>Message date:</strong> the date an email or text was sent, which may be days after the event it describes.</li>
+  <li><strong>Recollection:</strong> what you remember, with no document yet. Write “about May 2026” rather than guessing a precise date.</li>
+</ul>
+<p>When a document and your memory disagree, record both and say so in the notes. Don’t quietly pick one.</p>
+
+<h2>5. Write entries that can be checked</h2>
+<ul>
+  <li><strong>One event per row.</strong> “Sent inventory” and “insurer asked for receipts” are two rows.</li>
+  <li><strong>Quote, don’t characterize.</strong> Write the adjuster wrote “we need receipts or proof of ownership”, not “the adjuster stonewalled me”.</li>
+  <li><strong>Record what didn’t happen.</strong> “No reply found to D5” is often the most important line in the file.</li>
+  <li><strong>Use consistent names</strong> for people and companies throughout.</li>
+</ul>
+
+<h2>6. Add a one-page summary on top</h2>
+<p>Above the timeline, write a short summary: the question you need answered, the key dates, what the documents show, and what is missing or disputed. Your attorney will read that first and use the timeline to check it.</p>
+
+{cta("attorney-chronology", "Months of email and no time to sort it?",
+     "I build a source-linked chronology from the documents you provide, keep event dates, message dates and recollections apart, and flag the gaps, so your attorney can read the story in minutes.",
+     ("/samples/chronology.html", "See a sample chronology"))}
+
+<h2>7. Include online evidence properly</h2>
+<p>Posts, listings, reviews and web pages change. For each one in your timeline, save a full-page capture with the address and date visible, plus an archived copy, and give it an ID in the index like any other document. See <a href="/blog/website-history-past-date/">how to capture and date web pages</a>. Public records you request belong in the index too (<a href="/blog/colorado-open-records-request-cora/">how to file a Colorado records request</a>).</p>
+
+<h2>8. Keep it up to date, and keep it private</h2>
+<ul>
+  <li>Add new events as they happen, the same day if you can.</li>
+  <li>Keep a dated copy each time you send a version to someone.</li>
+  <li>Share it with your attorney first, and ask before sending it to an insurer, employer or the other side.</li>
+</ul>
+<p>Want to see the finished format? The <a href="/samples/chronology.html">sample claim chronology</a> shows a fictional insurance claim with a summary, source-labeled timeline, document index and list of gaps.</p>
+"""),
+
+dict(
     slug="find-original-source-of-image",
     title="How to find where a photo came from, and who used it first",
     seo_title="How to find the original source of an image | LodgeOSINT",
@@ -275,7 +355,7 @@ Thank you,<br>[Name, email, phone]</p></div>
 </ol>
 
 <h2>9. Keep a log</h2>
-<p>Record what you asked for, when, from whom, the reference number, every reply and every deadline. Save the records exactly as you received them, with the cover email. When the response arrives as hundreds of files, a log and an index are what make it usable. (<a href="/blog/website-history-past-date/">The same capture-and-log habit works for web pages.</a>)</p>
+<p>Record what you asked for, when, from whom, the reference number, every reply and every deadline. Save the records exactly as you received them, with the cover email. When the response arrives as hundreds of files, a log and an index are what make it usable. (<a href="/blog/case-timeline-template/">A free timeline and document index template.</a>) (<a href="/blog/website-history-past-date/">The same capture-and-log habit works for web pages.</a>)</p>
 """),
 
 dict(

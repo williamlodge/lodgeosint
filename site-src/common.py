@@ -3,7 +3,7 @@ from html import escape
 
 SITE = "https://lodgeosint.com"
 UPDATED = "2026-12-15"
-ASSET_V = "2026-12-15d"   # bump when lodge.css / lodge.js change
+ASSET_V = "2026-12-15e"   # bump when lodge.css / lodge.js change
 CONTACT = "hello@lodgeosint.com"
 COMPASS = "https://osintcompass.com/"
 LINKEDIN = "https://www.linkedin.com/in/williamlodge12"

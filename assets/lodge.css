@@ -299,3 +299,5 @@ ins{background:rgba(212,255,0,.55);text-decoration:none}
 .post-body table.tbl{min-width:0}
 .post-body .tbl td{padding-right:14px}
 .post-body .tbl .mono{overflow-wrap:anywhere;font-size:13.5px}
+.post-body a.btn-solid{color:var(--paper)}
+.post-body a.btn-solid:hover{color:var(--ink)}

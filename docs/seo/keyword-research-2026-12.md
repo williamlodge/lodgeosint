@@ -227,7 +227,7 @@ Every post links to a sample report and to one or two sibling guides.
 | 8 | ✅ **Published 2026-12-15:** [How to file a Colorado open records (CORA) request, with a template](https://lodgeosint.com/blog/colorado-open-records-request-cora/) | cora request colorado (210), open records request (2,400, KD 21), colorado open records request, public records request template | records-request | William has filed one himself (first-hand experience); local authority |
 | 9 | ✅ **Published 2026-12-15:** [How to tell if a photo is edited or AI-generated](https://lodgeosint.com/blog/is-this-photo-edited-or-ai/) | how to tell if a picture is photoshopped (480, KD 13), how to tell if an image is ai generated (1,600), image verification (320) | image-provenance, screenshot-check | OSINTCompass already shows demand; cross-link both sites |
 | 10 | ✅ **Published 2026-12-15:** [How to find where a photo came from, and who used it first](https://lodgeosint.com/blog/find-original-source-of-image/) | find original image source (210), how to find the original source of an image (170), find where a photo was taken (140) | image-provenance | Pairs with #9 |
-| 11 | How to make a case timeline your lawyer can use (free template) | case timeline (720, KD 12), exhibit list template (170, KD 0), chronology of events template | claim-chronology + sample chronology | A free template earns links; matches William's own filings |
+| 11 | ✅ **Published 2026-12-15:** [How to make a case timeline your lawyer can use (free template)](https://lodgeosint.com/blog/case-timeline-template/) | case timeline (720, KD 12), exhibit list template (170, KD 0), chronology of events template | claim-chronology + sample chronology | A free template earns links; matches William's own filings |
 | 12 | Are screenshots enough? Capturing web evidence others can verify | are screenshots admissible in court (70, KD 0), chain of custody digital evidence (70, KD 0), web page capture (390) | capture-today, screenshot-check | Low volume but high intent: people already in a dispute |
 | 13 | How to check your digital footprint, and what you can remove | digital footprint check (2,400, KD 19), how to check your digital footprint (210, KD 6) | footprint-review, directory-removal, $9 report when it reopens | Feeds the $9 product when it relaunches |
 | 14 | Did my SEO agency actually build the backlinks? | backlink audit (140, $21.61), who is linking to my website (210), spam/toxic backlinks | backlink-review | Niche, but buyers are businesses that already paid a vendor |
@@ -235,7 +235,7 @@ Every post links to a sample report and to one or two sibling guides.
 
 ### Supporting moves
 
-- **Cadence:** publishing 2 posts a month finishes the 5 remaining posts by about March 2027. Refresh each post's date only when its content changes.
+- **Cadence:** publishing 2 posts a month finishes the 4 remaining posts by about February 2027. Refresh each post's date only when its content changes.
 - **Cross-linking with OSINTCompass:** add a "Want it documented?" box to the matching OSINTCompass guides (archive-web-page-as-evidence, verify-image-authenticity, is-this-website-legit) that links to the new LodgeOSINT posts, and have each post link back to the related free OSINTCompass tool page.
 - **LinkedIn:** post each guide with a short first-person note. The new share image now appears in the preview.
 - **Measure:** use GSC impressions per post at 30 and 60 days. Posts at positions 8–20 get a content refresh before new posts are written.
