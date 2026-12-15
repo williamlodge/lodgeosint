@@ -75,6 +75,13 @@ def settings() -> dict:
         api_url=env("LODL_API_URL", config.API_BASE_URL).rstrip("/"),
         operator_to=env("LODL_INQUIRY_TO", "hello@lodgeosint.com"),
         staging=env("LODL_STAGING", "0") == "1",
+        # card-testing guards (see guard_new_order / record_payment_failure)
+        cap_hour=int(env("LODL_DOMAIN_CAP_HOUR", "20")),            # new orders per hour, all customers
+        cap_unpaid_day=int(env("LODL_DOMAIN_CAP_UNPAID_DAY", "40")),  # unpaid orders created in 24 h
+        cap_email_day=int(env("LODL_DOMAIN_CAP_EMAIL_DAY", "5")),    # orders per email address in 24 h
+        cap_sessions=int(env("LODL_DOMAIN_CAP_SESSIONS", "5")),      # checkout sessions per order
+        fail_hour=int(env("LODL_DOMAIN_FAIL_HOUR", "6")),            # declined payments per hour before pausing
+        pause_min=int(env("LODL_DOMAIN_PAUSE_MIN", "60")),
     )
 
 
@@ -144,6 +151,16 @@ CREATE TABLE IF NOT EXISTS domain_results (
     UNIQUE (order_id, version)
 );
 CREATE INDEX IF NOT EXISTS domain_results_by_domain ON domain_results (domain, retrieved_at);
+CREATE TABLE IF NOT EXISTS domain_guard (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind TEXT NOT NULL,                       -- payment_failed | paused | alert | unpaused
+    at TEXT NOT NULL,
+    detail TEXT                               -- counts and order refs only; no card data ever reaches us
+);
+CREATE TABLE IF NOT EXISTS domain_flags (
+    name TEXT PRIMARY KEY,                    -- 'paused_until'
+    value TEXT
+);
 CREATE TABLE IF NOT EXISTS domain_events (
     event_id TEXT PRIMARY KEY,                -- payment notification id; duplicates are ignored
     type TEXT,
@@ -164,6 +181,9 @@ def conn() -> sqlite3.Connection:
     c.row_factory = sqlite3.Row
     c.execute("PRAGMA journal_mode=WAL")
     c.executescript(SCHEMA)
+    if "checkout_count" not in {r[1] for r in c.execute("PRAGMA table_info(domain_orders)")}:
+        c.execute("ALTER TABLE domain_orders ADD COLUMN checkout_count INTEGER NOT NULL DEFAULT 0")
+        c.commit()
     return c
 
 
@@ -870,6 +890,94 @@ class OrderError(Exception):
         self.field, self.message, self.code = field, message, code
 
 
+# ------------------------------------------------------------- card-testing guards ----
+# Cheap Checkout products attract card testing (bots trying stolen cards). Stripe Checkout and Radar
+# block much of it on Stripe's side; these guards limit what reaches Stripe from us and pause new
+# orders when declines spike. Paid orders keep being built while paused.
+
+PAUSED_MSG = ("New orders are paused for a short while. Nothing was charged. Please try again later, "
+              "or use Chat & help to reach William.")
+
+
+def _ago(minutes):
+    return (datetime.now(timezone.utc) - timedelta(minutes=minutes)).isoformat(timespec="seconds")
+
+
+def paused_until(c=None):
+    own = c is None
+    c = c or conn()
+    try:
+        r = c.execute("SELECT value FROM domain_flags WHERE name='paused_until'").fetchone()
+        if r and r[0] and r[0] > _now():
+            return r[0]
+        return None
+    finally:
+        if own:
+            c.close()
+
+
+def _pause(c, reason: str, s: dict):
+    """Pause new orders for pause_min minutes and alert William once per pause."""
+    if paused_until(c):
+        return
+    until = (datetime.now(timezone.utc) + timedelta(minutes=s["pause_min"])).isoformat(timespec="seconds")
+    c.execute("INSERT INTO domain_flags (name, value) VALUES ('paused_until', ?) "
+              "ON CONFLICT(name) DO UPDATE SET value=excluded.value", (until,))
+    c.execute("INSERT INTO domain_guard (kind, at, detail) VALUES ('paused', ?, ?)", (_now(), reason))
+    c.commit()
+    _alert_guard(f"New domain report orders are paused until {human_time(until)}.\n\nReason: {reason}\n\n"
+                 "Paid orders are still being built. Check Stripe > Payments for declined attempts and Radar for "
+                 "card testing. To reopen early: python -m app.domain_report --unpause (in the engine folder).")
+
+
+def unpause():
+    c = conn()
+    try:
+        c.execute("DELETE FROM domain_flags WHERE name='paused_until'")
+        c.execute("INSERT INTO domain_guard (kind, at, detail) VALUES ('unpaused', ?, 'manual')", (_now(),))
+        c.commit()
+    finally:
+        c.close()
+
+
+def guard_new_order(email: str):
+    """Raise OrderError(503) when new orders must wait. Pauses (and alerts) when a global cap trips."""
+    s = settings()
+    c = conn()
+    try:
+        if paused_until(c):
+            raise OrderError("form", PAUSED_MSG, 503)
+        n_email = c.execute("SELECT COUNT(*) FROM domain_orders WHERE email=? AND created_at > ?",
+                            (email.strip().lower(), _ago(24 * 60))).fetchone()[0]
+        if n_email >= s["cap_email_day"]:
+            raise OrderError("email", "That email address has started several orders today. Finish one of them, "
+                             "or use Chat & help to reach William.", 429)
+        n_hour = c.execute("SELECT COUNT(*) FROM domain_orders WHERE created_at > ?", (_ago(60),)).fetchone()[0]
+        n_unpaid = c.execute("SELECT COUNT(*) FROM domain_orders WHERE payment_status='unpaid' AND created_at > ?",
+                             (_ago(24 * 60),)).fetchone()[0]
+        if n_hour >= s["cap_hour"]:
+            _pause(c, f"{n_hour} new orders in the last hour (limit {s['cap_hour']}).", s)
+            raise OrderError("form", PAUSED_MSG, 503)
+        if n_unpaid >= s["cap_unpaid_day"]:
+            _pause(c, f"{n_unpaid} unpaid orders in the last 24 hours (limit {s['cap_unpaid_day']}).", s)
+            raise OrderError("form", PAUSED_MSG, 503)
+    finally:
+        c.close()
+
+
+def record_payment_failure(c, ref: str, reason: str):
+    """A declined or failed payment attempt (from Stripe's payment_intent.payment_failed)."""
+    s = settings()
+    c.execute("INSERT INTO domain_guard (kind, at, detail) VALUES ('payment_failed', ?, ?)",
+              (_now(), f"{ref} {reason}"[:200]))
+    c.commit()
+    n = c.execute("SELECT COUNT(*) FROM domain_guard WHERE kind='payment_failed' AND at > ?", (_ago(60),)).fetchone()[0]
+    if n >= s["fail_hour"]:
+        _pause(c, f"{n} declined or failed payments in the last hour (limit {s['fail_hour']}). "
+                  "This is the usual sign of card testing.", s)
+    return n
+
+
 def create_order(submitted: str, email: str, client_ref: str, tos_accepted: bool, check_dns=True):
     """Returns (order, access_key). The access key is shown once to the browser and emailed on payment."""
     s = check_payment_config()
@@ -895,6 +1003,7 @@ def create_order(submitted: str, email: str, client_ref: str, tos_accepted: bool
                 return dict(ex), None          # same form submitted twice: same order, key already shown
         else:
             client_ref = None
+        guard_new_order(email)
         key = secrets.token_urlsafe(24)
         ref = _new_ref()
         c.execute("INSERT INTO domain_orders (ref, client_ref, domain, submitted, email, key_hash, mail_key, price_cents, pay_mode,"
@@ -914,6 +1023,11 @@ def start_checkout(order: dict) -> dict:
         return {"paid": True}
     if order["status"] == "canceled":
         raise OrderError("order", "This order was canceled. Start a new one.")
+    if order.get("checkout_count", 0) >= s["cap_sessions"]:
+        raise OrderError("form", "This order has been sent to payment several times. Please start a new order, "
+                         "or use Chat & help to reach William.", 429)
+    if paused_until():
+        raise OrderError("form", PAUSED_MSG, 503)
     view = f"{s['public_url']}/domain-report/view.html?r={order['ref']}"
     if s["mode"] == "simulator":
         sid = "simcs_" + secrets.token_urlsafe(18)
@@ -937,11 +1051,11 @@ def start_checkout(order: dict) -> dict:
                                  "statement_descriptor_suffix": "LODGEOSINT"},
             client_reference_id=order["ref"],
             success_url=f"{view}&paid=1", cancel_url=f"{view}&canceled=1",
-            expires_at=int(time.time()) + 3600)
+            expires_at=int(time.time()) + 1800)   # Stripe's minimum; stale sessions can't be reused for testing
         sid, url = sess.id, sess.url
     c = conn()
     try:
-        _upd(c, order["ref"], checkout_session=sid)
+        _upd(c, order["ref"], checkout_session=sid, checkout_count=order.get("checkout_count", 0) + 1)
     finally:
         c.close()
     return {"paid": False, "checkout_url": url, "session_id": sid}
@@ -983,7 +1097,10 @@ def handle_event(payload: bytes, sig_header: str) -> str:
             return f"duplicate event {eid} ignored"
         o = _row(c, ref)
         outcome = "ignored"
-        if not o:
+        if not o and etype == "payment_intent.payment_failed":
+            n = record_payment_failure(c, ref or "?", "failed (unknown order)")
+            outcome = f"payment failure recorded ({n} in the last hour)"
+        elif not o:
             outcome = "no such order"
         elif etype == "checkout.session.completed" and obj.get("payment_status") == "paid":
             sid = obj.get("id")
@@ -1001,6 +1118,10 @@ def handle_event(payload: bytes, sig_header: str) -> str:
                 outcome = "paid" if n == 1 else "already paid"
         elif etype == "checkout.session.expired":
             outcome = "checkout expired (order stays unpaid; customer can try again)"
+        elif etype == "payment_intent.payment_failed":
+            err = (obj.get("last_payment_error") or {})
+            n = record_payment_failure(c, ref, (err.get("decline_code") or err.get("code") or "failed"))
+            outcome = f"payment failure recorded ({n} in the last hour)"
         c.execute("UPDATE domain_events SET outcome=? WHERE event_id=?", (outcome, eid))
         c.commit()
         return outcome
@@ -1016,6 +1137,16 @@ def cancel_checkout(ref: str):
             _upd(c, ref, last_error="Checkout canceled by the customer; nothing was charged.")
     finally:
         c.close()
+
+
+def _alert_guard(text: str):
+    s = settings()
+    msg = EmailMessage()
+    msg["From"] = config.MAIL_FROM
+    msg["To"] = s["operator_to"]
+    msg["Subject"] = f"{'[STAGING] ' if s['staging'] else ''}Domain report orders paused (possible card testing)"
+    msg.set_content(text + "\n")
+    _sendmail(msg)
 
 
 def _alert_operator(order: dict, text: str):
@@ -1182,5 +1313,9 @@ def public_view(order: dict) -> dict:
     return out
 
 
-if __name__ == "__main__":   # worker: python -m app.domain_report --once
-    print(f"[domain] processed {process_queue()} order(s)")
+if __name__ == "__main__":   # worker: python -m app.domain_report   |   reopen orders: --unpause
+    if "--unpause" in sys.argv:
+        unpause()
+        print("[domain] new orders reopened")
+    else:
+        print(f"[domain] processed {process_queue()} order(s)")

@@ -43,6 +43,33 @@ They stay open until William supplies the catalog.
 | 2 · Monitoring | #6, #9, #21, #15 | Unmapped. Ready foundation: every report saves a versioned result with a `baseline` block and `baseline_sha256` (registrar, dates, name servers, MX, A, certificate issuer/expiry, final host, title, phishing listing), queryable by domain (`domain_results_by_domain` index). A monitor can re-run and diff baselines. |
 | 3 · Premium bespoke | #1, #4, #17 | Unmapped. Consulting rates; agreed scope, then a Stripe invoice (existing /ops billing flow). |
 
+## Card-testing guards (added 2026-12-15)
+
+Cheap Checkout products attract card testing. Stripe Checkout blocks much of it; these limits cap what reaches
+Stripe from us. All are env settings in the engine `.env` (defaults shown).
+
+| Guard | Default | What happens |
+|---|---|---|
+| Orders per connection | 6 per 10 min | 429 "slow down" |
+| Orders per email address | 5 per 24 h (`LODL_DOMAIN_CAP_EMAIL_DAY`) | 429; other customers unaffected |
+| Checkout sessions per order | 5 (`LODL_DOMAIN_CAP_SESSIONS`) | 429 "start a new order" |
+| New orders, all customers | 20 per hour (`LODL_DOMAIN_CAP_HOUR`) | Pause + alert |
+| Unpaid orders, all customers | 40 per 24 h (`LODL_DOMAIN_CAP_UNPAID_DAY`) | Pause + alert |
+| Declined / failed payments | 6 per hour (`LODL_DOMAIN_FAIL_HOUR`) | Pause + alert |
+
+A pause stops new orders and new checkouts for 60 min (`LODL_DOMAIN_PAUSE_MIN`) and emails hello@ once,
+with counts and order references only. Paid orders keep being built. The order page says "New orders are paused
+for a short while. Nothing was charged." Reopen early: `python -m app.domain_report --unpause` in the engine folder.
+Stripe Checkout sessions now expire after 30 min (Stripe's minimum).
+
+Before live: the Stripe webhook endpoint must send `checkout.session.completed`, `checkout.session.expired`
+**and `payment_intent.payment_failed`** (the decline counter depends on it). In the Stripe dashboard, turn on
+Radar's card-testing protection and consider a Radar rule blocking payments with a high risk score.
+
+Tested: 4 unit tests (per-email cap, hourly cap pause with a paid order still built, decline-spike pause with
+replayed events not double-counted, checkout-session cap). On staging, six signed decline events paused orders,
+the order page showed the pause, the alert reached hello@, and `--unpause` reopened orders.
+
 ## Pricing notes (internal only)
 
 - Domain Record Report: **$5 per report, set by William 2026-12-15** (`LODL_DOMAIN_PRICE_CENTS=500`,

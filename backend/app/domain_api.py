@@ -26,7 +26,7 @@ NOSTORE = {"Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow"}
 _hits: dict[str, list[float]] = {}
 
 
-def _limited(ip, cap=12, window=600):
+def _limited(ip, cap=6, window=600):
     t = time.time()
     h = [x for x in _hits.get(ip, []) if t - x < window]
     _hits[ip] = h
@@ -68,7 +68,8 @@ def domain_config():
         open_ = True
     except dr.PaymentConfigError:
         open_ = False
-    return JSONResponse({"open": open_, "mode": s["mode"], "price_cents": s["price_cents"],
+    paused = bool(open_ and dr.paused_until())
+    return JSONResponse({"open": open_ and not paused, "paused": paused, "mode": s["mode"], "price_cents": s["price_cents"],
                          "price_approved": s["price_approved"], "staging": s["staging"]}, headers=NOSTORE)
 
 

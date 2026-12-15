@@ -10,7 +10,7 @@ ASSET_V = "2026-12-15h"   # bump when lodge.css / lodge.js change
 import os as _os
 STAGING = _os.environ.get("LODGE_BUILD") == "staging"
 API_BASE = _os.environ.get("LODGE_API", "https://staging.lodgeosint.com" if STAGING else "https://api.lodgeosint.com")
-APP_V = "2026-12-15s4"     # bump when lodge-app.css / lodge-help.js / domain-report.js change
+APP_V = "2026-12-15s5"     # bump when lodge-app.css / lodge-help.js / domain-report.js change
 CONTACT = "hello@lodgeosint.com"
 NINE_DOLLAR_OPEN = True   # 2026-12-15: $5 report reopened (William). Set False and create backend/data/SALES_PAUSED to pause.
 NINE_SUB = "Automated, $5 PDF" if NINE_DOLLAR_OPEN else "Coming soon"

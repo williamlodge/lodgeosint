@@ -23,6 +23,9 @@ os.environ["LODL_DOMAIN_WEBHOOK_SECRET"] = "whsec_test_domain"
 os.environ["LODL_PUBLIC_URL"] = "https://staging.example.test"
 os.environ["LODL_API_URL"] = "https://staging.example.test"
 os.environ["LODL_OPS_PASSWORD"] = "pw-for-tests"
+GENEROUS = {"LODL_DOMAIN_CAP_HOUR": "1000", "LODL_DOMAIN_CAP_EMAIL_DAY": "1000", "LODL_DOMAIN_CAP_UNPAID_DAY": "1000",
+            "LODL_DOMAIN_FAIL_HOUR": "1000"}   # most tests create many orders; the guard tests set real limits
+os.environ.update(GENEROUS)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from fastapi.testclient import TestClient  # noqa: E402
@@ -368,3 +371,91 @@ def test_help_resubmit_is_idempotent_and_reply_is_recorded():
 
 def test_help_config_hides_live_chat_unless_staffed():
     assert client.get("/api/help/config").json()["live_chat"] is False
+
+
+# ------------------------------------------------------------- card-testing guards ----
+
+def _clear_guards():
+    c = dr.conn()
+    c.execute("DELETE FROM domain_flags"); c.execute("DELETE FROM domain_guard")
+    c.execute("UPDATE domain_orders SET created_at='2000-01-01T00:00:00+00:00'")   # age out earlier test orders
+    c.commit(); c.close()
+
+
+def _capture_alerts():
+    sent = []
+    dr._sendmail = lambda msg: sent.append(msg) or True
+    return sent
+
+
+def _fail_event(ref, eid):
+    ev = {"id": eid, "type": "payment_intent.payment_failed",
+          "data": {"object": {"id": "pi_" + eid, "metadata": {"product": "domain_report", "order_ref": ref},
+                              "last_payment_error": {"code": "card_declined", "decline_code": "generic_decline"}}}}
+    p = json.dumps(ev).encode()
+    return client.post("/api/domain/stripe-webhook", content=p,
+                       headers={"stripe-signature": dr.sign_payload(p, "whsec_test_domain")})
+
+
+def test_per_email_cap():
+    _clear_guards(); reset_net()
+    os.environ["LODL_DOMAIN_CAP_EMAIL_DAY"] = "2"
+    try:
+        new_order(email="same@example.test"); new_order(email="same@example.test")
+        r = client.post("/api/domain/orders", json={"domain": DOMAIN, "email": "same@example.test", "tos_accepted": True})
+        assert r.status_code == 429 and r.json()["detail"]["field"] == "email"
+        assert new_order(email="other@example.test")["ref"]          # other customers unaffected
+    finally:
+        os.environ["LODL_DOMAIN_CAP_EMAIL_DAY"] = GENEROUS["LODL_DOMAIN_CAP_EMAIL_DAY"]
+
+
+def test_hourly_cap_pauses_new_orders_and_alerts_once():
+    _clear_guards(); reset_net(); sent = _capture_alerts()
+    os.environ["LODL_DOMAIN_CAP_HOUR"] = "3"
+    try:
+        paid = new_order(email="p1@example.test")
+        new_order(email="p2@example.test"); new_order(email="p3@example.test")
+        for _ in range(2):
+            r = client.post("/api/domain/orders", json={"domain": DOMAIN, "email": "p4@example.test", "tos_accepted": True})
+            assert r.status_code == 503 and "paused" in r.json()["detail"]["message"]
+        assert len(sent) == 1 and "paused" in sent[0]["Subject"]
+        assert "@" not in sent[0].get_content().split("Reason:")[1].split("\n")[0]   # counts only, no customer data
+        assert client.get("/api/domain/config").json() == client.get("/api/domain/config").json()
+        assert client.get("/api/domain/config").json()["paused"] is True
+        # an order created before the pause can't open a new checkout, but a paid order is still built
+        assert client.post(f"/api/domain/orders/{paid['ref']}/checkout", headers={"Authorization": f"Bearer {paid['key']}"}).status_code == 503
+        sess = row(paid["ref"])["checkout_session"]
+        assert event(paid["ref"], sess, "evt_paused_pay").json()["outcome"] == "paid"
+        dr.process_queue()
+        assert row(paid["ref"])["status"] == "done"
+        dr.unpause()
+        assert client.get("/api/domain/config").json()["paused"] is False
+    finally:
+        os.environ["LODL_DOMAIN_CAP_HOUR"] = GENEROUS["LODL_DOMAIN_CAP_HOUR"]
+
+
+def test_declined_payment_spike_pauses_orders():
+    _clear_guards(); reset_net(); sent = _capture_alerts()
+    os.environ["LODL_DOMAIN_FAIL_HOUR"] = "3"
+    try:
+        o = new_order(email="tester@example.test")
+        outs = [_fail_event(o["ref"], f"evt_fail_{i}").json()["outcome"] for i in range(3)]
+        assert outs[0].startswith("payment failure recorded (1")
+        assert _fail_event(o["ref"], "evt_fail_0").json()["outcome"].startswith("duplicate event")   # replays don't count twice
+        assert dr.paused_until() and len(sent) == 1 and "card testing" in sent[0].get_content()
+        r = client.post("/api/domain/orders", json={"domain": DOMAIN, "email": "new@example.test", "tos_accepted": True})
+        assert r.status_code == 503
+        dr.unpause()
+        assert new_order(email="new@example.test")["ref"]
+    finally:
+        os.environ["LODL_DOMAIN_FAIL_HOUR"] = GENEROUS["LODL_DOMAIN_FAIL_HOUR"]
+
+
+def test_checkout_sessions_per_order_are_capped():
+    _clear_guards(); reset_net()
+    o = new_order(email="sessions@example.test")              # session 1
+    h = {"Authorization": f"Bearer {o['key']}"}
+    for _ in range(4):                                         # sessions 2-5
+        assert client.post(f"/api/domain/orders/{o['ref']}/checkout", headers=h).status_code == 200
+    r = client.post(f"/api/domain/orders/{o['ref']}/checkout", headers=h)
+    assert r.status_code == 429 and row(o["ref"])["checkout_count"] == 5

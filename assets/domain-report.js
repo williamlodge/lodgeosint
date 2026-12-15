@@ -42,7 +42,9 @@
       if (note && cfg.mode === 'live') note.textContent = 'Card payment through Stripe Checkout. Card details go to Stripe, not this site.';
       if (!cfg.open) {
         var f = document.querySelector('[data-dr-order]');
-        if (f) { f.querySelector('button[type=submit]').disabled = true; showStatus(f, 'bad', 'Orders are closed right now. You can still <a href="/request.html?service=domain-review">ask William for a private quote</a>.'); }
+        if (f) { f.querySelector('button[type=submit]').disabled = true; showStatus(f, 'bad', cfg.paused
+          ? 'New orders are paused for a short while. Nothing was charged. Please try again later, or use <button type="button" class="linkish" data-help-open="presale">Chat &amp; help</button>.'
+          : 'Orders are closed right now. You can still <a href="/request.html?service=domain-review">ask William for a private quote</a>.'); }
       }
     }).catch(function () {});
   }
