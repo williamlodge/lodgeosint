@@ -62,9 +62,17 @@ with counts and order references only. Paid orders keep being built. The order p
 for a short while. Nothing was charged." Reopen early: `python -m app.domain_report --unpause` in the engine folder.
 Stripe Checkout sessions now expire after 30 min (Stripe's minimum).
 
-Before live: the Stripe webhook endpoint must send `checkout.session.completed`, `checkout.session.expired`
-**and `payment_intent.payment_failed`** (the decline counter depends on it). In the Stripe dashboard, turn on
-Radar's card-testing protection and consider a Radar rule blocking payments with a high risk score.
+Before live: create a separate Stripe webhook destination (Workbench > Webhooks > Create new destination,
+"Events on your account") with endpoint `https://api.lodgeosint.com/api/domain/stripe-webhook` and exactly three
+events: `checkout.session.completed`, `checkout.session.expired`, `payment_intent.payment_failed` (the decline
+counter depends on the last one). Its signing secret goes in the production engine `.env` as
+`LODL_DOMAIN_WEBHOOK_SECRET`. Only declines whose payment carries `product=domain_report` count, so declines
+on other products don't pause domain orders.
+
+Stripe side: card-testing protection is automatic with Stripe Checkout on every Radar plan (rate limits, models,
+CAPTCHA when an attack is detected); there is no switch to turn on. Blocked attempts show as "Blocked by Stripe"
+under Payments. Radar settings: Settings > Radar (dashboard.stripe.com/settings/radar/risk-controls). Custom
+velocity rules need a Radar plan that supports custom rules (Radar Plus or above).
 
 Tested: 4 unit tests (per-email cap, hourly cap pause with a paid order still built, decline-spike pause with
 replayed events not double-counted, checkout-session cap). On staging, six signed decline events paused orders,

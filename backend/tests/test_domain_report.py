@@ -459,3 +459,15 @@ def test_checkout_sessions_per_order_are_capped():
         assert client.post(f"/api/domain/orders/{o['ref']}/checkout", headers=h).status_code == 200
     r = client.post(f"/api/domain/orders/{o['ref']}/checkout", headers=h)
     assert r.status_code == 429 and row(o["ref"])["checkout_count"] == 5
+
+
+def test_declines_from_other_products_do_not_count():
+    _clear_guards()
+    ev = {"id": "evt_other_decline", "type": "payment_intent.payment_failed",
+          "data": {"object": {"id": "pi_other", "metadata": {}, "last_payment_error": {"code": "card_declined"}}}}
+    p = json.dumps(ev).encode()
+    r = client.post("/api/domain/stripe-webhook", content=p,
+                    headers={"stripe-signature": dr.sign_payload(p, "whsec_test_domain")})
+    assert r.json()["outcome"] == "no such order"
+    c = dr.conn(); n = c.execute("SELECT COUNT(*) FROM domain_guard").fetchone()[0]; c.close()
+    assert n == 0

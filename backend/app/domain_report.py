@@ -1097,7 +1097,7 @@ def handle_event(payload: bytes, sig_header: str) -> str:
             return f"duplicate event {eid} ignored"
         o = _row(c, ref)
         outcome = "ignored"
-        if not o and etype == "payment_intent.payment_failed":
+        if not o and etype == "payment_intent.payment_failed" and (obj.get("metadata") or {}).get("product") == "domain_report":
             n = record_payment_failure(c, ref or "?", "failed (unknown order)")
             outcome = f"payment failure recorded ({n} in the last hour)"
         elif not o:
