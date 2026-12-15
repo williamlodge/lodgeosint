@@ -235,7 +235,7 @@ Every post links to a sample report and to one or two sibling guides.
 
 ### Supporting moves
 
-- **Cadence:** publishing 2 posts a month all 15 planned posts are published; next step is measuring them in Search Console and planning a second batch. Refresh each post's date only when its content changes.
+- **Status:** all 15 planned posts were published on 2026-12-15. Next step is measuring them in Search Console and planning a second batch. Refresh each post's date only when its content changes.
 - **Cross-linking with OSINTCompass:** add a "Want it documented?" box to the matching OSINTCompass guides (archive-web-page-as-evidence, verify-image-authenticity, is-this-website-legit) that links to the new LodgeOSINT posts, and have each post link back to the related free OSINTCompass tool page.
 - **LinkedIn:** post each guide with a short first-person note. The new share image now appears in the preview.
 - **Measure:** use GSC impressions per post at 30 and 60 days. Posts at positions 8–20 get a content refresh before new posts are written.
