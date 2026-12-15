@@ -50,6 +50,7 @@ def head(title, description, path, *, noindex=False, extra="", ld="", og_type="w
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
 {robots}<link rel="canonical" href="{SITE}{path}">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt: site summary for AI tools">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="LodgeOSINT">
 <meta property="og:title" content="{escape(title)}">

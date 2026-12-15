@@ -562,8 +562,50 @@ def llms_txt():
              f"- [About William Lodge]({SITE}/about.html): career including corporate AV project management at Cox Enterprises; LinkedIn {LINKEDIN}",
              f"- [Privacy & Trust]({SITE}/privacy.html)", "", "## Guides"]
     lines += [f"- [{p['title']}]({SITE}/blog/{p['slug']}/): {p['description']}" for p in blog.POSTS]
-    lines += ["", "## Related", f"- [OSINTCompass]({COMPASS}): William's free OSINT tools directory and guides", ""]
-    return "\n".join(lines)
+    lines += ["", "## Related", f"- [OSINTCompass]({COMPASS}): William's free OSINT tools directory and guides", "",
+              "## Optional", f"- [Full text of every guide]({SITE}/llms-full.txt): all blog guides as plain text in one file", ""]
+    return plain_ascii("\n".join(lines))
+
+
+def plain_ascii(s):
+    """llms files are served as text/plain without a charset, so keep them to ASCII punctuation."""
+    import html as _h
+    s = _h.unescape(s)
+    for a, b in {"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": " - ",
+                 "\u2026": "...", "\u00a0": " ", "\u2192": "->", "\u00b7": "-", "\u2260": "!=", "\u00a7": "sec."}.items():
+        s = s.replace(a, b)
+    return s.encode("ascii", "ignore").decode()
+
+
+def html_to_text(h):
+    import re
+    h = re.sub(r"<aside.*?</aside>", "", h, flags=re.S)                       # service call-to-action boxes
+    h = re.sub(r'<p class="ctas".*?</p>', "", h, flags=re.S)                  # download buttons
+    h = re.sub(r'<a [^>]*href="(/[^"]*)"[^>]*>(.*?)</a>', lambda m: f"[{m.group(2)}]({SITE}{m.group(1)})", h, flags=re.S)
+    h = re.sub(r'<a [^>]*href="([^"]*)"[^>]*>(.*?)</a>', r"[\2](\1)", h, flags=re.S)
+    h = re.sub(r"<h2[^>]*>(.*?)</h2>", r"\n## \1\n", h, flags=re.S)
+    h = re.sub(r"<th[^>]*>(.*?)</th>\s*<th[^>]*>(.*?)</th>", r"\n- \1 | \2", h, flags=re.S)
+    h = re.sub(r"<tr>\s*<td[^>]*>(.*?)</td>\s*<td[^>]*>(.*?)</td>\s*</tr>", r"\n- \1: \2", h, flags=re.S)
+    h = re.sub(r"<li[^>]*>(.*?)</li>", r"\n- \1", h, flags=re.S)
+    h = re.sub(r"<br\s*/?>", "\n", h)
+    h = re.sub(r"</p>", "\n\n", h)
+    h = re.sub(r"<[^>]+>", "", h)
+    h = re.sub(r"[ \t]+", " ", h)
+    h = re.sub(r"\n[ \t]+", "\n", h)
+    return re.sub(r"\n{3,}", "\n\n", h).strip()
+
+
+def llms_full_txt():
+    out = ["# LodgeOSINT guides (full text)", "",
+           "> Practical guides by William Lodge, an OSINT researcher in Denver, Colorado (William Lodge LLC). "
+           "He is not a licensed private investigator. Guides are general information, not legal advice. "
+           f"Summary and services: {SITE}/llms.txt", ""]
+    for p in blog.POSTS:
+        out += ["---", "", f"# {p['title']}", "", f"URL: {SITE}/blog/{p['slug']}/", f"Published: {p['date']}", "",
+                p["lede"], "", html_to_text(p["body"]()), ""]
+        if p.get("faq"):
+            out += ["## Questions people ask", ""] + [f"**{q}**\n{a}\n" for q, a in p["faq"]]
+    return plain_ascii("\n".join(out)) + "\n"
 
 
 def not_found():
@@ -601,5 +643,6 @@ if __name__ == "__main__":
             write(rel, html)
     write("sitemap.xml", sitemap())
     write("llms.txt", llms_txt())
+    write("llms-full.txt", llms_full_txt())
     write("404.html", not_found())
     write("backend/app/service_catalog.py", backend_catalog())

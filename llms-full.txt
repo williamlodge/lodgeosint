@@ -1,0 +1,1382 @@
+# LodgeOSINT guides (full text)
+
+> Practical guides by William Lodge, an OSINT researcher in Denver, Colorado (William Lodge LLC). He is not a licensed private investigator. Guides are general information, not legal advice. Summary and services: https://lodgeosint.com/llms.txt
+
+---
+
+# OSINT researcher or private investigator: which do you need?
+
+URL: https://lodgeosint.com/blog/osint-researcher-vs-private-investigator/
+Published: 2026-12-15
+
+Some questions can be answered from public records and the open web. Others need someone in the field, a licensed professional or a lawyer. Here is how to tell which you have, before you pay anyone.
+
+"Investigator" covers a lot of different work. Hiring the wrong kind of help wastes money, and some work legally needs a particular kind of professional. This guide explains the differences plainly. To be clear from the start: I'm an OSINT researcher, not a licensed private investigator.
+
+## The short answer
+
+- If you need to... | Usually ask
+
+- Check a business, website, seller or vendor before you pay: OSINT researcher
+
+- Document what a website, listing or post said, and when: OSINT researcher
+
+- Trace where a photo or claim first appeared: OSINT researcher
+
+- Organize documents into a timeline for your attorney: OSINT researcher or paralegal
+
+- Watch someone, follow them, or find where a person is: Licensed private investigator
+
+- Interview witnesses or serve legal papers: Licensed private investigator or process server
+
+- Recover data from a phone or computer: Digital forensics examiner
+
+- Screen a job applicant or tenant: FCRA-compliant background screening company
+
+- Decide what to do in a dispute or lawsuit: Attorney, who may hire any of the above
+
+## What OSINT research is
+
+Open-source intelligence (OSINT) research answers questions from information anyone could lawfully access: websites and their archived versions, domain and hosting records, business filings, court and property records, licensing databases, published images, and public social media. What you pay for is knowing where to look, how to read what you find, and how to document it so others can check it: sources, dates, captures and clear limits on what the evidence shows.
+
+It works well for questions about businesses, websites, online content and records. It is done remotely and can usually be scoped and priced up front.
+
+## What a licensed private investigator does
+
+Private investigators handle work that happens in the physical world or involves people directly: surveillance, locating people, interviewing witnesses, background investigations for legal matters and, in some cases, testifying about what they observed. Many have access to commercial data services that are restricted to licensed professionals with a permitted purpose, and they work under state licensing rules.
+
+In Colorado, private investigator licenses are issued by the Department of Regulatory Agencies, and only license holders may call themselves licensed private investigators. Before hiring, ask for the license number and check it in [DORA's license lookup](https://apps2.colorado.gov/dora/licensing/lookup/licenselookup.aspx). In other states, check that state's licensing board.
+
+## Two other specialists people confuse with both
+
+- Digital forensics examiners work on devices: imaging a phone or laptop, recovering deleted files, analyzing metadata in a way that holds up to scrutiny. OSINT research doesn't touch devices.
+
+- Background screening companies run checks for hiring, renting and credit decisions. Those checks are regulated by the federal Fair Credit Reporting Act, which sets rules on consent, accuracy and disputes. Use an FCRA-compliant screening company for them, not an OSINT researcher or a general web search.
+
+## What I do and don't do
+
+I research websites, businesses, images and public records, and document what I find with dated sources. From my [services page](https://lodgeosint.com/services.html#what-i-dont-do): "No doxxing or finding private people's home details, no live tracking, no getting into private accounts, and no screening people for jobs, housing or credit. I work from public sources and material you're authorized to share." If your question needs a licensed investigator, a forensic examiner or an attorney, I'll say so before you pay anything.
+
+## Questions to ask anyone you hire
+
+- What exactly will you deliver, and how will I be able to check it?
+
+- Which sources and methods will you use, and which won't you use?
+
+- Are you licensed for this work in my state, and what is your license number?
+
+- Is the price fixed, or hourly with a cap?
+
+- How do you handle my information, and how long do you keep it?
+
+- Is there anything you would refuse to do? A good professional has a clear answer.
+
+Be wary of anyone who promises to get into someone's private accounts, phone records or messages. That work is generally unlawful, and anything gathered that way can damage your position. For legal matters, talk to your attorney first; they often hire and direct the specialists themselves.
+
+## When to use both
+
+The kinds of work fit together. Public-source research often comes first because it is quicker and cheaper: it can confirm a company's history, document online statements and narrow down what is still unknown. A licensed investigator or attorney can then pick up the parts that need fieldwork or legal process, starting from a documented file instead of from scratch. See the [case timeline guide](https://lodgeosint.com/blog/case-timeline-template/) for how to hand that file over.
+
+## Questions people ask
+
+**What is OSINT research?**
+OSINT stands for open-source intelligence: information gathered from publicly available sources such as websites, archives, public records, business filings, social media that is visible to the public, and published images. Good OSINT work records where each finding came from, so someone else can check it.
+
+**Is William Lodge a private investigator?**
+No. I'm an OSINT researcher, not a licensed private investigator. I work from public sources and material clients are authorized to share, and I'll tell you when a question needs a licensed investigator instead, for example surveillance or locating a person.
+
+**How do I check whether a Colorado private investigator is licensed?**
+Colorado issues private investigator licenses through the Department of Regulatory Agencies (DORA). Ask for the license number and look it up in DORA's online license lookup before you hire.
+
+---
+
+# Did my SEO agency actually build the backlinks? How to check
+
+URL: https://lodgeosint.com/blog/backlink-audit-seo-agency/
+Published: 2026-12-15
+
+You pay an SEO agency every month, and the report lists dozens of "links built". Here is how to check whether those links exist, point where they should, and come from sites that are worth anything.
+
+Most small businesses can't easily tell whether link-building work was done. Reports list URLs, metrics and charts, and few people click through to check each one. This guide shows how to check a report yourself in an afternoon, and how to raise what you find with the agency.
+
+## 1. Get the list in writing
+
+Ask the agency for every link it built in the period you paid for, as a spreadsheet, with the full URL of the page that links to you, the page on your site it links to, and the date it went live. "We built 40 links" isn't checkable. Forty URLs are.
+
+## 2. Check that each link exists
+
+For each linking page:
+
+- Does the page load? Note any that are gone, redirected or behind a login.
+
+- Is your link on it? Use your browser's find (Ctrl+F or Cmd+F) for your domain name. If you don't see it, right-click, choose View page source, and search there; some links aren't visible on the page.
+
+- Where does it point? The right page on your site, or the home page, or somewhere else entirely?
+
+- What is the link text? Natural text such as your business name is normal. The same exact keyword on every link is a warning sign.
+
+## 3. Check how the link is marked
+
+In the page source, look at the link's rel attribute. rel="sponsored", rel="nofollow" or rel="ugc" tell Google not to treat it as an endorsement ([Google's guidance on qualifying links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)). Those links aren't worthless, since they can still send visitors, but a report that sells them as ranking links should say so.
+
+## 4. Check that Google knows about the page
+
+Search Google for the exact URL of the linking page. If the page isn't in Google, a link on it is unlikely to help your rankings. Also check your own [Search Console Links report](https://support.google.com/webmasters/answer/9049606) over the following months. It shows a sample of linking sites, not every link, but sites that never appear there after months deserve a closer look.
+
+## 5. Check that the site is real
+
+A link from a real local news site, trade association or supplier is worth far more than dozens from sites built only to sell links. Warning signs:
+
+- posts on unrelated topics side by side: casinos, CBD, roofing, crypto, wedding dresses;
+
+- every post has one or two outbound links to businesses, and nothing else;
+
+- a "write for us" or "sponsored posts" page with a price list;
+
+- no real authors, contact details or audience, and no comments or social activity;
+
+- a domain whose history shows it was a different business until recently (check the [Wayback Machine](https://web.archive.org/));
+
+- many of the agency's links coming from sites that share a design, hosting or owner ([how to spot connected websites](https://lodgeosint.com/blog/who-owns-this-website/)).
+
+## 6. Know the risk of bought links
+
+Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) treat buying or selling links for ranking purposes as link spam, unless they are marked as sponsored or nofollow. Google may simply ignore such links. In serious cases a site can receive a manual action, which appears in Search Console's [Manual actions report](https://support.google.com/webmasters/answer/9044175). If you find one, ask an experienced SEO before using the [disavow tool](https://support.google.com/webmasters/answer/2648487); Google says most sites don't need it.
+
+## 7. Record what you found
+
+Use one row per link: the URL from the report, the date you checked, whether the link was there, where it pointed, how it was marked, and a capture of the page. Links disappear, so capture each page when you check it ([how to capture pages others can verify](https://lodgeosint.com/blog/are-screenshots-enough-evidence/)). Re-check a sample a few months later to see whether links are still live.
+
+## 8. Raise it with the agency
+
+Lead with the spreadsheet, not accusations: "Of the 40 links on the October report, 31 load and link to us, 5 have no link to our site, and 4 pages no longer exist. Can you explain the 9?" Good agencies fix or replace missing work. If you are considering a billing dispute or ending a contract, your records are what you'll rely on, so check the contract terms and, for larger amounts, talk to an attorney. Choosing a new vendor? Use the [vendor due diligence checklist](https://lodgeosint.com/blog/vendor-due-diligence-checklist/).
+
+## Questions people ask
+
+**How do I see who is linking to my website?**
+Start with the Links report in Google Search Console, which is free and shows top linking sites and pages. Bing Webmaster Tools has a backlinks report too. Paid SEO tools show more, but none of them sees every link on the web.
+
+**Do I need to disavow bad backlinks?**
+Usually not. Google says most sites don't need the disavow tool, and that it is for cases where you have a large number of spammy, artificial or low-quality links pointing to your site and have received, or expect, a manual action because of them. Ask before using it, because it can remove the value of good links if misused.
+
+**Is it a problem if my agency bought links?**
+It can be. Google's spam policies treat buying or selling links for ranking purposes as link spam, unless the links are marked rel="sponsored" or rel="nofollow". Links like that can be ignored by Google or, in serious cases, lead to a manual action against your site.
+
+---
+
+# How to check your digital footprint, and what you can remove
+
+URL: https://lodgeosint.com/blog/digital-footprint-check/
+Published: 2026-12-15
+
+Your home address on a people-search site, an old forum account under your name, a photo you forgot about. Here is how to see what someone searching for you would find, and which parts you can realistically get removed.
+
+Your digital footprint is everything about you that someone can find online: what you posted, what others posted about you, what companies collected and published, and what leaked in data breaches. Checking it once a year is good housekeeping. Checking it now makes sense if you are job hunting, starting a business, leaving a difficult relationship or have been harassed.
+
+## 1. Search yourself the way a stranger would
+
+Use a private browser window, signed out, so results aren't tailored to you. Search, each in quotes:
+
+- your full name, with and without your middle name or initial, plus your city;
+
+- your email addresses and phone numbers;
+
+- your home address and any past addresses;
+
+- your usernames and handles, including old ones from school or gaming.
+
+Check the image results too, and repeat in a second search engine. Keep a simple list of what you find, with the URL and the date.
+
+## 2. Check people-search sites
+
+People-search and data broker sites combine public records, marketing data and other sources into profiles with addresses, relatives, phone numbers and ages. Search for yourself on the larger ones that appear in your results. Most have an opt-out page, often linked in small print at the bottom. Expect to verify by email, and expect the same data to reappear on sister sites run by the same company.
+
+If you live in California, the state's DROP system on privacy.ca.gov lets you send one deletion request to every registered data broker; brokers have had to process those requests since August 2026. Colorado and several other states give residents the right to ask covered businesses to delete personal data and to opt out of its sale, and a browser setting called [Global Privacy Control](https://globalprivacycontrol.org/) sends that opt-out signal automatically to sites that honor it.
+
+## 3. Use Google's own tools
+
+Google's [Results about you](https://support.google.com/websearch/answer/12719076) lets you request removal of search results that show your phone number, home address or email address, and can alert you when new ones appear. In 2026 Google added government ID numbers such as Social Security and driver's license numbers. Removal hides the result in Google Search; the page itself stays on the site unless the site removes it.
+
+## 4. Check for data breaches
+
+Enter your email addresses at [Have I Been Pwned](https://haveibeenpwned.com/) to see which known breaches included them. For each one: change that password, change it anywhere else you reused it, and turn on two-step sign-in. A password manager makes unique passwords practical.
+
+## 5. Find and close old accounts
+
+- Search your email for "welcome", "verify your account" and "confirm your email" to find services you signed up for years ago.
+
+- Delete accounts you don't use rather than leaving them dormant. Download anything you want to keep first.
+
+- On accounts you keep, review the privacy settings: who can see your friends list, tagged photos, phone number and email, and whether your profile appears in search engines.
+
+- Check [Google My Activity](https://myactivity.google.com/) and the equivalent settings in other services for location and search history you may want to delete.
+
+## 6. Know what you usually can't remove
+
+- Public records at the source: property records, court records, business filings and voter information are generally public by law. Some states, Colorado included, have address-confidentiality programs for people at risk; ask a victim advocate if that applies to you.
+
+- News articles: publishers rarely remove accurate reporting, though some will update or add context.
+
+- Other people's posts: you can report content that breaks a platform's rules, such as harassment, private information or intimate images, but not posts you simply dislike.
+
+- Archives: old copies may remain in the Wayback Machine and other archives ([how those archives work](https://lodgeosint.com/blog/website-history-past-date/)).
+
+## 7. Make it a routine
+
+- Keep your list of listings and opt-outs with the date of each request.
+
+- Re-check every three to six months. Listings return as brokers refresh their data.
+
+- Use a separate email address and a call-forwarding number for sign-ups and shopping, so fewer records tie back to your main ones.
+
+If someone is using your name, photos or business to impersonate you, that is a different problem: see [lookalike domains and brand impersonation](https://lodgeosint.com/blog/typosquatting-lookalike-domains/) and [finding where your photos have been used](https://lodgeosint.com/blog/find-original-source-of-image/). If you are in danger, contact local law enforcement or a victim advocate first.
+
+## Questions people ask
+
+**Can I remove myself from the internet completely?**
+No. You can remove a lot: people-search listings, old accounts, many search results showing your contact details. Public records such as property and court records usually stay public at the source, and new listings appear over time, so plan to check again every few months.
+
+**Does removing a Google result delete the page?**
+No. Google can remove a result from its search, but the page stays on the website. To get the page itself removed, you have to ask the site that hosts it.
+
+**Are paid removal services worth it?**
+They save time by sending opt-out requests to many people-search sites and re-checking them. They don't reach everything, and you can do the same opt-outs yourself for free. Read what a service covers before paying.
+
+---
+
+# Are screenshots enough? How to capture web evidence others can verify
+
+URL: https://lodgeosint.com/blog/are-screenshots-enough-evidence/
+Published: 2026-12-15
+
+A screenshot is the first thing most people save, and the easiest thing for the other side to question. Here is how to capture web pages, social media posts and messages so that someone else can check what you saved and when.
+
+This is a practical guide to collecting information carefully, not legal advice. Whether something is admitted as evidence depends on the court, the case and the rules that apply, and your attorney is the person to decide that.
+
+## 1. Why screenshots get challenged
+
+A screenshot is a picture of a screen. Anyone can edit one in seconds, and a cropped image usually leaves out the address, the date, who posted it and what surrounded it. In US federal courts, [Federal Rule of Evidence 901](https://www.law.cornell.edu/rules/fre/rule_901) requires evidence to be authenticated, meaning enough to support a finding that it is what you say it is. Colorado's rules follow the same approach. The more context and independent support your capture has, the easier that is.
+
+## 2. What a capture others can verify includes
+
+- The full page, not a crop, with the address bar visible.
+
+- The date and time visible on screen or recorded in your notes, with the time zone.
+
+- A second format: a PDF or a saved page as well as the image.
+
+- An independent copy made by a third party, such as the Wayback Machine's [Save Page Now](https://web.archive.org/save) or [archive.today](https://archive.ph/). A copy you didn't make yourself is harder to dispute.
+
+- A collection note: who captured it, when, on what device and browser, and whether they were signed in.
+
+## 3. Social media posts
+
+- Open the post on its own page and record its permalink, not just the profile or feed.
+
+- Capture the profile page too, showing the name, handle and profile URL. Display names change; handles and profile IDs are more stable.
+
+- Expand comments and replies you rely on, and capture them with the original post visible.
+
+- Save videos and images as files where the platform allows, as well as capturing the post around them.
+
+- Use the platform's own download your data feature for your own account; it includes dates and metadata that screenshots don't.
+
+- Many platforms can't be archived by the Wayback Machine. Note when an independent copy wasn't possible.
+
+## 4. Text messages and chats
+
+- Capture the conversation with the contact's name and phone number visible, not just a nickname.
+
+- Capture continuous runs of messages, overlapping each screenshot, so nothing in between appears to be missing.
+
+- Use the phone's or app's export feature as well where one exists.
+
+- Keep the phone and don't delete the thread. The device itself may matter later.
+
+## 5. Fingerprint your files
+
+A hash is a short code calculated from a file's contents. Change one pixel and the hash changes. List the SHA-256 hash of each original file in your log on the day you collect it, and anyone can later confirm the file is unchanged.
+
+- Windows: certutil -hashfile "file.png" SHA256
+
+- Mac: shasum -a 256 file.png
+
+Since 2017, [Federal Rule of Evidence 902(13) and (14)](https://www.law.cornell.edu/rules/fre/rule_902) have allowed some electronic records and copied data to be authenticated by a qualified person's certification, and hash values are one way to show a copy is identical. Whether that route fits your matter is for your attorney.
+
+## 6. Keep a collection log
+
+- Column | Example
+
+- Item ID: C1
+
+- URL or source: https://example.com/listing/123
+
+- Captured: 2026-12-15 14:05 America/Denver
+
+- Captured by, device, browser: Your name, laptop, Chrome, signed out
+
+- Files: C1-full.png, C1.pdf
+
+- SHA-256: The full hash. A report can quote just the first and last few characters.
+
+- Independent copy: Wayback URL, or "not possible: login required"
+
+If anyone else handles the files, note who, when and why. That is the practical meaning of chain of custody. The [document index template](https://lodgeosint.com/blog/case-timeline-template/) works for this too.
+
+## 7. What not to do
+
+- Don't edit, crop, annotate or rename the originals. Make marked-up copies.
+
+- Don't rely on a forwarded copy when you can get the original file.
+
+- Don't create fake accounts, pretend to be someone else, or access accounts or content you aren't authorized to see. It can be unlawful and can undermine everything you collected.
+
+- Don't delete your own posts or messages in a dispute without asking your attorney first.
+
+## 8. When an independent capture matters most
+
+If a page is central to a dispute, if the other side is likely to say a screenshot was faked, or if the content may be deleted once you raise it, consider having someone other than you capture it and document how. A capture made by a person with no stake in the outcome, following a written method, is easier to explain later. For pages that have already changed, see [how to see what a website said on a past date](https://lodgeosint.com/blog/website-history-past-date/).
+
+## Questions people ask
+
+**Are screenshots admissible in court?**
+Often, but not automatically. In US courts, evidence generally has to be authenticated: someone has to show it is what it claims to be, often a person who saw the page and can say the screenshot accurately shows it. A screenshot with a URL, date, independent archive copy and collection note is much easier to stand behind than a cropped image. Whether a particular capture will be admitted is for the court, so ask your attorney.
+
+**What is chain of custody for digital evidence?**
+A record of where a file came from, who has handled it and whether it has changed. For most people that means keeping the original files unedited, recording when and how each was collected, and listing a hash (a digital fingerprint) for each file so any later change can be detected.
+
+**Can I just forward the screenshots to my lawyer?**
+Send them, but keep the originals and the device they came from too. Forwarding through chat apps can compress images and strip information. Ask your attorney how they want evidence delivered.
+
+---
+
+# How to make a case timeline your lawyer can use (free template)
+
+URL: https://lodgeosint.com/blog/case-timeline-template/
+Published: 2026-12-15
+
+Your attorney, adjuster or HR investigator asks for "a timeline of what happened". A good one saves hours of billable time and stops important details getting lost. Here is how to build one that someone else can check, with a free template.
+
+A case timeline, also called a chronology of events, puts what happened in date order with a source for each step. It is useful in insurance claims, employment disputes, contractor and landlord disputes, family matters and anything else where someone has to understand months of events quickly. This is a practical guide to organizing your own information, not legal advice.
+
+Both open in Excel, Google Sheets or Numbers. The example rows are fictional; delete them before you start.
+
+## 1. Gather everything before you write
+
+Collect emails, texts, letters, contracts, invoices, photos, call logs, voicemails and notes in one folder. Export rather than screenshot where you can, so dates and senders are kept. Don't edit or rename the originals; work on copies.
+
+## 2. Give every document an ID
+
+Before building the timeline, list each document in a document index with a short ID: D1, D2, D3. Note its date, type, who sent it to whom, a one-line description, the original file name and where it is stored. The timeline then refers to "D7" instead of "that email from April", and anyone can find the document behind every line. (Your attorney may later turn some of these into numbered exhibits; that is their call.)
+
+## 3. Use these columns
+
+- Column | What goes in it
+
+- Date: 2026-03-02
+
+- Time and time zone: Only where order within a day matters. Note the time zone once.
+
+- What happened: One event per row, in plain words.
+
+- Who was involved: Names or roles: you, the adjuster, the landlord.
+
+- Source ID: The document IDs from your index: D3, D4.
+
+- Date type: Documented, message date, or recollection (see below).
+
+- Notes: Gaps, questions and your explanation, kept apart from the facts.
+
+## 4. Separate three kinds of date
+
+This one habit makes a timeline far more reliable:
+
+- Documented: the document itself shows the event happened on that date, like a signed contract or a dated inspection report.
+
+- Message date: the date an email or text was sent, which may be days after the event it describes.
+
+- Recollection: what you remember, with no document yet. Write "about May 2026" rather than guessing a precise date.
+
+When a document and your memory disagree, record both and say so in the notes. Don't quietly pick one.
+
+## 5. Write entries that can be checked
+
+- One event per row. "Sent inventory" and "insurer asked for receipts" are two rows.
+
+- Quote, don't characterize. Write the adjuster wrote "we need receipts or proof of ownership", not "the adjuster stonewalled me".
+
+- Record what didn't happen. "No reply found to D5" is often the most important line in the file.
+
+- Use consistent names for people and companies throughout.
+
+## 6. Add a one-page summary on top
+
+Above the timeline, write a short summary: the question you need answered, the key dates, what the documents show, and what is missing or disputed. Your attorney will read that first and use the timeline to check it.
+
+## 7. Include online evidence properly
+
+Posts, listings, reviews and web pages change. For each one in your timeline, save a full-page capture with the address and date visible, plus an archived copy, and give it an ID in the index like any other document. See [how to capture and date web pages](https://lodgeosint.com/blog/website-history-past-date/). Public records you request belong in the index too ([how to file a Colorado records request](https://lodgeosint.com/blog/colorado-open-records-request-cora/)).
+
+## 8. Keep it up to date, and keep it private
+
+- Add new events as they happen, the same day if you can.
+
+- Keep a dated copy each time you send a version to someone.
+
+- Share it with your attorney first, and ask before sending it to an insurer, employer or the other side.
+
+Want to see the finished format? The [sample claim chronology](https://lodgeosint.com/samples/chronology.html) shows a fictional insurance claim with a summary, source-labeled timeline, document index and list of gaps.
+
+## Questions people ask
+
+**What should a case timeline include?**
+For each entry: the date (and time where it matters), what happened, who was involved, and the document that shows it. Mark which entries come from documents and which come from memory, and keep a separate index of the documents themselves.
+
+**Should I put my opinions in the timeline?**
+Keep them out of the main entries. Write what happened and what the document says, and put your explanation or questions in a separate notes column. A timeline that reads as neutral is more useful to your attorney and easier to rely on.
+
+**Is this legal advice?**
+No. This is a way to organize your own information. Ask your attorney how they want it prepared and before sharing it with anyone else, since materials you prepare for your lawyer can be treated differently from ones you send to the other side.
+
+---
+
+# How to find where a photo came from, and who used it first
+
+URL: https://lodgeosint.com/blog/find-original-source-of-image/
+Published: 2026-12-15
+
+A photo is on a listing, a fake profile, a competitor's website or a viral post, and you want to know where it really came from. Here is how to work back to the earliest copy you can find, and how to say what you found without overclaiming.
+
+Working out where a photo came from is usually the fastest way to answer the questions that matter: is this listing real, is this profile who it claims to be, is this picture from the event it's attached to, and did someone copy my work? This guide goes deeper than the quick check in [how to tell if a photo is edited or AI-generated](https://lodgeosint.com/blog/is-this-photo-edited-or-ai/).
+
+## 1. Start with the best copy
+
+Save the image at the largest size available: open it in its own tab, or download the original file, rather than screenshotting a thumbnail. Note the page it came from, the date and who posted it. A screenshot with interface around it, captions or stickers will match far fewer copies.
+
+## 2. Search more than one engine
+
+Each reverse image search covers a different part of the web:
+
+- [Google Lens](https://lens.google/) finds the most pages and visually similar images. Where available, Google's "About this image" shows other sites that used the picture and when Google first saw it.
+
+- [TinEye](https://tineye.com/) finds exact and edited copies, and can sort results by oldest, biggest or most changed.
+
+- Bing Visual Search often finds shopping and product pages the others miss.
+
+- [Yandex](https://yandex.com/images/) is strong on buildings, landscapes and Eastern European sites.
+
+## 3. Help the search engine
+
+When a search finds nothing useful, change the image and try again:
+
+- Crop to one distinctive part: a building, a product, a sign, a piece of artwork.
+
+- Remove what was added: crop out captions, borders, watermarks and stickers.
+
+- Flip it horizontally. Copied images are often mirrored to dodge matching.
+
+- Search a video's key frames as still images, especially the first frame and any clear wide shot.
+
+## 4. Sort the matches by time
+
+A pile of matches isn't an answer. For each one, note the URL, the date it was posted and its size, then put them in date order. Be careful with dates:
+
+- A page's "published" date can be later than when the image first appeared, or updated after the fact.
+
+- The [Wayback Machine](https://web.archive.org/) can show that a page and its image existed by a certain date ([how to check what a page showed in the past](https://lodgeosint.com/blog/website-history-past-date/)).
+
+- Social posts show their own dates, but a repost can carry an earlier date than the copy you first saw.
+
+- The largest, sharpest version with the most of the scene is often closest to the original. Copies get cropped and compressed.
+
+## 5. Read the clues around the image
+
+- Watermarks and credits: a photographer's name, a stock agency, a news outlet.
+
+- The file name: camera-style names (IMG_1234) or stock-agency ID numbers can point to the source.
+
+- Captions and comments on early copies, where people often name the photographer or the place.
+
+- Metadata in the original file, if you can get it. See [reading metadata carefully](https://lodgeosint.com/blog/is-this-photo-edited-or-ai/).
+
+## 6. Work out where it was taken
+
+If no earlier copy names the place, the picture itself may. Look for signs, shop names, license plates, languages, road markings, distinctive buildings, mountains or coastlines. Search the distinctive ones, then compare with satellite and street-level views in [Google Maps](https://www.google.com/maps). Shadows and the angle of the sun can narrow the time of day.
+
+These techniques are for verifying claims about places and events, not for finding where a private person lives or spends time. Finding private people's home details is on my list of [things I don't do](https://lodgeosint.com/services.html#what-i-dont-do).
+
+## 7. Say what you found, precisely
+
+The honest conclusion is usually "earliest found", not "original":
+
+- "The earliest copy located was published on [date] at [URL], credited to [name]."
+
+- "The same image appears on [number] other listings with different business names, all dated later."
+
+- "Searches in Google Lens, TinEye, Bing and Yandex on [date] found no copy earlier than [date]."
+
+Capture every page you rely on, with its URL and the date you viewed it, because matches disappear.
+
+## 8. If the photo is yours
+
+- Document each use with captures, URLs and dates before you contact anyone.
+
+- Ask the site to remove or credit it. Many uses are careless rather than malicious.
+
+- Send a takedown notice to the hosting provider or platform under the [DMCA notice-and-takedown process](https://www.copyright.gov/512/). Marketplaces and social networks have their own copyright report forms.
+
+- Talk to a copyright attorney about licensing fees or a claim. In the US, registering the copyright matters before you can sue.
+
+If the copies are on lookalike sites using your business name, see [how to find and report lookalike domains](https://lodgeosint.com/blog/typosquatting-lookalike-domains/).
+
+## Questions people ask
+
+**Can a reverse image search find the original photographer?**
+Sometimes. It finds other public copies of the image, and the earliest or highest-quality copy often leads to the photographer, a stock agency or the first post. It can't search private accounts, deleted posts or images that were never public, so "no earlier copy found" is not the same as "this is the original".
+
+**Which reverse image search is best?**
+Use more than one. Google Lens, TinEye, Bing and Yandex each index different parts of the web and return different matches. TinEye is useful for sorting by date and finding edited versions; the others often find more pages.
+
+**Someone is using my photo without permission. What can I do?**
+Document where it appears first. Then ask the site to remove it, or send a takedown notice to the site's host under the DMCA. A copyright attorney can advise on licensing fees or a claim; in the US, registering the copyright matters before you can sue.
+
+---
+
+# How to tell if a photo is edited or AI-generated
+
+URL: https://lodgeosint.com/blog/is-this-photo-edited-or-ai/
+Published: 2026-12-15
+
+A photo shows up in a dispute, a listing, a news story or a group chat, and someone asks whether it's real. No single tool can answer that. Here is the order I check things in, and what each check can and can't tell you.
+
+"Edited" covers a lot: brightness and cropping, a removed object, a pasted-in person, a changed date on a screenshot, or a picture generated from scratch by AI. Some edits matter and many don't. The useful question is usually narrower than "is it real?": was this scene photographed where and when it is claimed, and has anything that matters been changed?
+
+## 1. Get the best copy you can
+
+Every forward, screenshot and upload throws away detail. Before checking anything, try to get the original file from whoever took it, sent as a file or document rather than as an image in a chat. Save what you received exactly as it came, note who sent it and when, and work on a copy.
+
+## 2. Search for earlier copies
+
+This is the single most useful check. Run the image through [Google Lens](https://lens.google/), [TinEye](https://tineye.com/) and Bing Visual Search. TinEye can sort results by oldest first.
+
+- If the same picture appeared years ago in a different story, it is real but being reused out of context. That is the most common kind of "fake photo".
+
+- If an earlier version exists without the object, person or text in question, you have found the edit.
+
+- If it's a stock photo, a product image from another site, or a well-known picture, you know where it came from.
+
+Crop to the main subject and search again if the full image finds nothing. ([More on finding where a photo came from.](https://lodgeosint.com/blog/find-original-source-of-image/))
+
+## 3. Read the metadata, carefully
+
+Photos from cameras and phones usually carry EXIF metadata: camera model, date and time, sometimes location and the editing software used. Free tools such as [ExifTool](https://exiftool.org/) show it all.
+
+- Missing metadata is normal for anything that went through social media or a messaging app.
+
+- An editing program's name in the software field tells you the file was opened and saved in it, not what was changed.
+
+- Dates and locations can be wrong or edited. A phone with the wrong clock gives a wrong date. Check them against other evidence.
+
+## 4. Look for Content Credentials
+
+A growing number of cameras, phones, editing apps and AI image generators attach Content Credentials (the C2PA standard): a signed record of how the file was made and edited. Upload the file to [Content Credentials Verify](https://contentcredentials.org/verify) to see it. If credentials are present and intact, they are strong evidence. If they're absent, that proves nothing, since most images still don't have them and most platforms strip them.
+
+Some AI companies also hide an invisible watermark in images their tools make. Google's [SynthID](https://deepmind.google/models/synthid/) is one; it can only identify images made with that company's own tools.
+
+## 5. Look closely at the image itself
+
+Zoom in and check whether the picture is consistent with itself:
+
+- Light and shadows: do shadows fall the same way for every object and person?
+
+- Edges: blurring, halos or mismatched sharpness around a person or object that might have been added or removed.
+
+- Repeated patterns: copied patches of grass, brick, crowd or sky used to cover something.
+
+- Text and signs: AI images often produce garbled lettering; edited screenshots often have mismatched fonts, spacing or alignment.
+
+- Hands, ears, jewelry, reflections and backgrounds: still common trouble spots for AI images, although newer models make fewer of these mistakes.
+
+- Straight lines: doorframes and walls that bend near a person can mean body-shape editing.
+
+Tools such as [FotoForensics](https://fotoforensics.com/) and [Forensically](https://29a.ch/photo-forensics/) offer error level analysis and clone detection. They can point you to areas worth a closer look, but their results are easy to misread, especially on images that have been compressed many times.
+
+## 6. Check the scene against the claim
+
+A photo can be untouched and still misleading. Compare what it shows with what is claimed:
+
+- Does the location match street views or other photos of the place: signs, buildings, skyline, terrain?
+
+- Do the weather, season, daylight and shadows fit the claimed date and time?
+
+- Do other photos, videos or records from the same event agree with it?
+
+## 7. AI detectors: one clue, never the answer
+
+AI-image detectors give a percentage, and they are wrong in both directions, especially on resized, compressed or screenshotted images. A "95% AI" result on a forwarded copy proves nothing on its own. If you use one, record which tool and version, the result and the date, and look for evidence that confirms or contradicts it.
+
+## 8. Write down what you can and can't conclude
+
+Good image checks end with careful wording, not "fake" or "real":
+
+- "The earliest copy found was posted on [date] at [URL], two years before the claimed event."
+
+- "No earlier copies were found in Google Lens, TinEye or Bing on [date]."
+
+- "The file has no metadata, which is consistent with it having been shared through a messaging app."
+
+Keep the file you received, the copies you found (captured with their URLs and dates), and a note of each check you ran. If a photo matters to a legal dispute, the original device and file may need to be preserved, which is a conversation to have with your attorney.
+
+For a step-by-step checklist with free tools, see the [image authenticity guide on OSINTCompass](https://osintcompass.com/guides/verify-image-authenticity/), my free tools site.
+
+## Questions people ask
+
+**Can an AI detector prove a photo is fake?**
+No. AI-image detectors give a probability, not proof, and they get real photos wrong as well as fake ones, especially after an image has been resized, compressed or screenshotted. Treat a detector result as one clue to follow up, never as the conclusion.
+
+**Does missing metadata mean a photo was edited?**
+No. Most social networks and messaging apps strip metadata when you upload a photo, so a missing camera model or date is normal. Metadata that is present can help, but it can also be edited, so it supports a finding rather than proving one.
+
+**What is the best evidence that a photo is genuine?**
+The original file from the person who took it, ideally with the camera's own metadata or Content Credentials, plus other photos or records from the same time and place that agree with it. A copy that has been forwarded several times is the weakest version to judge.
+
+---
+
+# How to file a Colorado open records (CORA) request, with a template
+
+URL: https://lodgeosint.com/blog/colorado-open-records-request-cora/
+Published: 2026-12-15
+
+The Colorado Open Records Act lets anyone ask a state or local government body for its records. I've filed a CORA request myself. Here is how to write one that gets a useful answer the first time.
+
+This is a practical guide, not legal advice. The [Colorado Freedom of Information Coalition's open government guide](https://coloradofoic.org/open-government-guide/) is the best free reference on the law itself. Use it alongside this.
+
+## 1. Make sure CORA is the right law
+
+- CORA covers state agencies, counties, cities, school districts, special districts and other public bodies: emails, contracts, invoices, policies, inspection reports, meeting records and more.
+
+- Police and sheriff records (incident reports, arrest records, body-camera footage) fall under the Colorado Criminal Justice Records Act. You ask the same way, but the agency has more discretion to withhold.
+
+- Court case files are requested from the court, not through CORA.
+
+- Federal agencies use the federal FOIA, not CORA.
+
+- Private businesses aren't covered. A store's security camera footage isn't a public record.
+
+## 2. Find the right custodian
+
+Every public body has a records custodian, usually listed on a "CORA" or "Open Records" page on its website. Many use an online request portal; others take email. Send the request to the body that actually holds the record. If a city contracted the work out, the city is still the place to ask.
+
+## 3. Write a request a custodian can act on
+
+Most slow or disappointing responses come from vague requests. A good request names:
+
+- the record type: emails, contracts, invoices, inspection reports, policies;
+
+- a date range: as narrow as you can honestly make it;
+
+- the people or offices involved: emails between two named positions, for example;
+
+- search terms for email searches: an address, a case number, a business name;
+
+- the format you want: electronic copies are usually faster and avoid per-page copy charges.
+
+Compare "all records about the Smith Street project" with "emails between the Public Works director and Example Paving LLC from 1 March to 30 April 2026 containing 'Smith Street'". The second is quicker and cheaper, and harder to deny.
+
+## 4. Use this template
+
+To: Records Custodian, [Agency name]
+
+Subject: Colorado Open Records Act request
+
+Under the Colorado Open Records Act, C.R.S. sec. 24-72-201 et seq., I request copies of the following records:
+
+[Record type] relating to [subject], dated [start date] to [end date], [sent to or from / created by named position or office], [containing the terms "..."].
+
+I prefer electronic copies sent to this email address. If any fees will exceed $[amount], please tell me before starting work.
+
+If any record or part of a record is withheld, please identify it and cite the specific legal basis for withholding it, and release any reasonably segregable portions.
+
+Thank you,
+[Name, email, phone]
+
+For police records, cite the Colorado Criminal Justice Records Act, C.R.S. sec. 24-72-301 et seq., in place of CORA, and include any case or incident number you have.
+
+## 5. Know the deadlines and fees
+
+- Response time: generally three working days, extendable by up to seven more working days in extenuating circumstances. The custodian must tell you about an extension in writing.
+
+- Research and retrieval: the first hour is free. State agencies currently list the maximum hourly rate after that as $41.37.
+
+- Copies: no more than 25 cents per standard page, or actual cost for other formats.
+
+- Deposits: large requests may require payment before work starts. A fee cap in your request avoids surprises.
+
+## 6. Police body-camera footage
+
+Colorado's Law Enforcement Integrity Act (SB 20-217) requires agencies to release unedited body-worn and dash camera footage of incidents involving a complaint of officer misconduct, with limited exceptions and privacy redactions. In 2026 the Colorado Court of Appeals held that agencies can't charge fees as a condition of releasing that footage ([coverage of the ruling](https://yellowscene.com/2026/04/09/court-of-appeals-colorado-law-enforcement-agencies-cannot-charge-fees-for-bodycam-footage-of-alleged-officer-misconduct/)). For other footage, the criminal justice records rules apply, and the agency can weigh privacy and investigation interests.
+
+## 7. Ask private businesses to preserve footage, quickly
+
+Security systems overwrite footage, often within days or weeks. If an incident happened at a business, ask the business in writing, the same day if possible, to preserve the footage for a specific time window and camera view. You can't make a private business hand footage over with a records request. In a dispute, that is a question for your attorney, but a timely preservation request keeps the option open.
+
+## 8. If the request is denied
+
+- Ask for the legal basis in writing. A custodian who denies a request should cite the statute or rule relied on.
+
+- Narrow or clarify. Many denials are really "too broad" or "we don't keep it that way." A narrower request often succeeds.
+
+- Ask for partial release. Exempt material can often be redacted and the rest released.
+
+- The court route. CORA lets you ask a district court to order disclosure. At least 14 days before filing, you must notify the custodian in writing, and the custodian must try to resolve the dispute with you. A prevailing applicant is generally awarded costs and reasonable attorney fees. Talk to an attorney before taking this step.
+
+## 9. Keep a log
+
+Record what you asked for, when, from whom, the reference number, every reply and every deadline. Save the records exactly as you received them, with the cover email. When the response arrives as hundreds of files, a log and an index are what make it usable. ([A free timeline and document index template.](https://lodgeosint.com/blog/case-timeline-template/)) ([The same capture-and-log habit works for web pages.](https://lodgeosint.com/blog/website-history-past-date/))
+
+## Questions people ask
+
+**Do I have to say why I want the records?**
+Generally no. CORA lets "any person" inspect public records, and you usually don't have to give a reason. Saying briefly what you're trying to find can still help the custodian search the right place.
+
+**How long does a CORA request take?**
+The custodian generally has three working days to respond, and can extend that by up to seven more working days in extenuating circumstances. Large requests may also be produced in batches, and the clock can pause while you agree on a fee.
+
+**Can I use CORA to get court records?**
+No. Court case files have their own access rules, so ask the court clerk or use the court's records system. Police and sheriff records fall under the Colorado Criminal Justice Records Act, which works a little differently.
+
+---
+
+# Typosquatting and lookalike domains: how to find sites copying your brand
+
+URL: https://lodgeosint.com/blog/typosquatting-lookalike-domains/
+Published: 2026-12-15
+
+A customer forwards an invoice from your company that you never sent, from a domain one letter off from yours. Here is how to find lookalike domains before customers do, document them, and take them down.
+
+Typosquatting means registering a domain that is a near-miss of a real one, so that people who mistype, misread or trust a familiar name end up somewhere else. The somewhere else might be ads, a competitor, a fake store, a login page that steals passwords, or an email account that sends your customers fake invoices. Cybersquatting is the broader term for registering a domain in bad faith to profit from someone else's trademark.
+
+## 1. Know what lookalikes look like
+
+- Pattern | Example for examplebakery.com
+
+- Missing, doubled or swapped letter: exampelbakery.com, examplebakkery.com
+
+- Similar-looking characters: examp1ebakery.com, rn for m
+
+- Hyphens and added words: example-bakery.com, examplebakery-orders.com
+
+- Different ending: examplebakery.co, .shop, .net
+
+- Brand plus a trust word: examplebakery-support.com, login-examplebakery.com
+
+- Non-Latin lookalike letters: A Cyrillic "" in place of a Latin "a". It looks identical, and the real address starts with xn--
+
+## 2. Find the ones that already exist
+
+- Generate and check variants. The free, open-source [dnstwist](https://github.com/elceef/dnstwist) generates hundreds of permutations of your domain and checks which ones are registered, whether they have a website or a mail server, and how similar the page is to yours.
+
+- Search the certificate logs. Most websites now get an HTTPS certificate, and every certificate is published in public logs. Search your brand name at [crt.sh](https://crt.sh/) to find new subdomains and domains that include it, often within hours of a fake site going up.
+
+- Search the web for your brand. Search your business name, product names and phone number, and set up a Google Alert for them. Copied sites often reuse your text word for word, so search a distinctive sentence from your About page in quotes.
+
+- Listen to customers and staff. Forwarded emails, odd invoices and "I paid but you never shipped" complaints are often the first sign.
+
+## 3. Sort what you find
+
+Not every similar domain is a threat. For each one, note:
+
+- Is it registered and live? A parked page with ads is a nuisance. A copy of your site or a login page is urgent.
+
+- Can it send email? A lookalike with mail (MX) records can send invoices and password resets in your name. DMARC on your own domain stops exact spoofing of your address, but it does nothing about a lookalike domain.
+
+- When was it registered? Check [ICANN Lookup](https://lookup.icann.org/). A domain registered last week that copies your site is a different matter from one a stranger has owned since 2009.
+
+- Who might hold it? Some lookalikes belong to an unrelated business with a similar name. That is a trademark question, not a scam.
+
+Don't sign in, download files or enter details on a suspicious page. Services such as [urlscan.io](https://urlscan.io/) let you see what a page shows without visiting it yourself.
+
+## 4. Document it before you report it
+
+Takedown requests move faster with evidence, and the site may vanish once it's reported. For each domain, save:
+
+- full-page captures with the address and date visible, plus an independent copy using the Wayback Machine's [Save Page Now](https://web.archive.org/save) ([how to capture pages properly](https://lodgeosint.com/blog/website-history-past-date/));
+
+- the registration data: registrar, creation date and nameservers;
+
+- any emails it sent, with full headers;
+
+- a side-by-side of your genuine page and the copy, showing the copied logo, text or photos.
+
+## 5. Report it to the right place
+
+- Phishing and fake login pages: report to [Google Safe Browsing](https://safebrowsing.google.com/safebrowsing/report_phish/), which warns Chrome users, and to the Anti-Phishing Working Group at reportphishing@apwg.org.
+
+- The registrar: the abuse contact appears in the ICANN Lookup result. Registrars act fastest on clear phishing, malware and fraud.
+
+- The hosting provider: find it from the site's IP address, and send the same evidence to its abuse address.
+
+- Payment and platform providers: if the fake store takes card payments or advertises on social media, report it to those companies too.
+
+- Trademark disputes: when the domain isn't clearly fraudulent but uses your trademark in bad faith, a trademark attorney can file a UDRP complaint. It can transfer or cancel the domain, but doesn't award money. A lawsuit under the Anticybersquatting Consumer Protection Act is the other route.
+
+## 6. Reduce the next one
+
+- Register the most obvious misspellings and endings of your main domain, and point them at your real site.
+
+- Publish SPF, DKIM and a DMARC policy on your domain, and tell customers which domain your invoices come from.
+
+- Re-run the domain and certificate checks every month or two. New lookalikes appear all the time.
+
+Customers already paying a lookalike store? Send them [the 10-minute website check](https://lodgeosint.com/blog/is-this-website-legit/).
+
+## Questions people ask
+
+**Is typosquatting illegal?**
+Registering a similar domain isn't automatically illegal. Registering or using one in bad faith to profit from someone else's trademark can be. In the US that is covered by the Anticybersquatting Consumer Protection Act, and internationally the UDRP gives trademark holders a faster dispute process. Whether a particular domain crosses the line is a question for a trademark attorney.
+
+**How much does a UDRP complaint cost?**
+WIPO's fee for one to five domains decided by a single panelist has been about US$1,500, and a three-member panel costs more. Check WIPO's current fee schedule, and remember that attorney fees are separate. A UDRP can transfer or cancel the domain but doesn't award money.
+
+**Can I just buy the lookalike domains myself?**
+For the most obvious variants, yes. Many businesses register common misspellings and other endings of their name defensively. You can't register every variant, which is why monitoring matters too.
+
+---
+
+# Who owns an LLC? How to find the people behind a company
+
+URL: https://lodgeosint.com/blog/who-owns-an-llc/
+Published: 2026-12-15
+
+State business searches often show a registered agent and nothing else. The people behind an LLC usually do appear somewhere in the public record, just not where most people look first.
+
+"Who owns this LLC?" comes up when a company is behind a lease, a lawsuit, a property next door, a contractor dispute or a website. The answer is rarely in one record. It's usually a chain: an LLC, a filing signed by a person, a deed signed by a manager, a lawsuit naming a member. Here is where I look, in order.
+
+## 1. Read the filed documents, not just the search result
+
+The business search page is a summary. Open the filing history and read the documents themselves: the articles of organization, annual or periodic reports, amendments and any statement of change.
+
+- Who formed it. Colorado's articles must give the true name and mailing address of each person forming the LLC. That person may be the owner, or a lawyer or filing service, and doesn't have to stay a member. Either way, it's a lead. Search in the [Colorado Secretary of State business database](https://www.sos.state.co.us/biz/BusinessEntityCriteriaExt.do).
+
+- Who signs later filings. Periodic reports and amendments are often filed by a member or manager, and that name may appear on the document.
+
+- Managers and members. Some states require managers or managing members in their annual reports. Nevada is the best-known example.
+
+- The registered agent. If it's a person rather than an agent service, it may be the owner, but treat that as a lead, not an answer.
+
+Some states make anonymity easy. Delaware, Wyoming and New Mexico generally don't require members' names in public filings. An LLC formed there to do business in Colorado will still register here as a foreign entity, so check both states.
+
+## 2. Follow the chain of companies
+
+An LLC is often owned by another LLC. If the filing names a company as manager or organizer, look that company up too, in its own state. Write the chain down as you go: Example Rentals LLC (CO), managed by Example Holdings LLC (WY), registered agent: a commercial agent. The chain itself is a finding, even when it ends in an anonymous state.
+
+## 3. Check property records
+
+When an LLC buys, sells or borrows against real estate, a person has to sign. Search the county assessor and the clerk and recorder for the LLC's name:
+
+- deeds and deeds of trust are signed by a manager or member, with a printed name and title;
+
+- in Colorado, entities often record a statement of authority naming who can sign for them;
+
+- the tax-bill mailing address can point to an owner's home or office.
+
+If the record you need is held by a local government rather than published online, a [Colorado open records request](https://lodgeosint.com/blog/colorado-open-records-request-cora/) is the way to ask for it.
+
+## 4. Search court records
+
+Lawsuits are where anonymity tends to break down. Search the state courts and, for federal cases and bankruptcies, PACER. Look for cases where the LLC is a party, filings verified by a member, and judgments that name individuals as well. Even an old small-claims case can show who appeared for the company.
+
+## 5. Check licenses and permits
+
+Many licenses list the people behind a business. Look at contractor and trade licenses (the qualifying person), liquor licenses (owners and officers), professional licenses and local business licenses. In Colorado, state-licensed trades are in the [DORA license lookup](https://apps2.colorado.gov/dora/licensing/lookup/licenselookup.aspx).
+
+## 6. Check federal filings
+
+- SEC filings. If the company raised money from investors, it may have filed a Form D, which lists executive officers, directors and promoters. Search [SEC EDGAR](https://www.sec.gov/edgar/search/).
+
+- Nonprofits. Tax-exempt organizations file a Form 990 listing officers and directors. [ProPublica's Nonprofit Explorer](https://projects.propublica.org/nonprofits/) makes them searchable.
+
+- Not available: beneficial-ownership reports. US companies are no longer required to report their owners to FinCEN, and those reports were never public.
+
+## 7. Look at what the company says about itself
+
+Owners often name themselves: on the company website, in press releases, in interviews, on LinkedIn, and in trade-association member lists. Look at older versions of the company website in the [Wayback Machine](https://web.archive.org/) too. Early "About us" pages are often more personal. ([How to trace who runs a website](https://lodgeosint.com/blog/who-owns-this-website/).)
+
+## What you can and can't conclude
+
+Be precise about what each record shows. A deed signed by "Jane Doe, Manager" documents that Jane Doe signed as manager on that date. It doesn't prove she owns the LLC, because managers can be hired. Someone who formed an LLC in 2019 may have sold out by 2022. Write each finding with its source and date, and keep "owner" for records that actually say so.
+
+If public records run out, the remaining answer usually sits in the company's operating agreement or bank records. Those are private, and in a dispute your attorney can tell you whether there's a way to get them.
+
+A note on purpose: this guide is for understanding a business you're dealing with. It isn't for locating or targeting a private person, and LodgeOSINT doesn't take on that kind of work.
+
+## Questions people ask
+
+**Is there a free LLC owner lookup?**
+There's no single database of LLC owners. The free sources are the state business registry and its filed documents, county property records, court records, license lookups and SEC filings. Paid "LLC owner lookup" sites mostly combine those same records, and they're sometimes out of date.
+
+**Can an LLC be completely anonymous?**
+In its public filings, often yes. States such as Delaware, Wyoming and New Mexico generally don't require members' names in public records, and a filing service can act as organizer and registered agent. But an LLC that owns property, signs contracts, gets sued or holds licenses tends to leave a trail.
+
+**Is the registered agent the owner?**
+Not necessarily. A registered agent is whoever accepts legal papers for the company. It's often a commercial agent service or a lawyer. Sometimes it is the owner, but you need another record to confirm that.
+
+---
+
+# Vendor due diligence checklist for small businesses
+
+URL: https://lodgeosint.com/blog/vendor-due-diligence-checklist/
+Published: 2026-12-15
+
+Big companies have vendor-risk teams. Small businesses have an owner and an inbox. This is a checklist sized for the second case: what to check before you sign, where to check it, and what should make you stop.
+
+The point of vendor due diligence isn't paperwork. It is making sure that, before money or data leaves your business, the vendor is who it says it is, can legally do the work, and won't leave you exposed if something goes wrong. For one-off purchases, [the deposit check](https://lodgeosint.com/blog/is-this-company-legit/) is enough. This checklist is for vendors you'll rely on.
+
+## Step 1: Decide how much checking each vendor needs
+
+A vendor risk assessment can be one honest question: what is the worst realistic outcome if this vendor fails, disappears or turns out to be fake? Then sort vendors into three tiers.
+
+- Tier | Typical vendorWhat to check
+
+- Low: Small or one-time purchases, paid by cardIdentity, contact channel, payee name
+
+- Medium: Recurring supplier, moderate spend, depositsEverything in sections 1-5 below
+
+- High: Large prepayments, overseas suppliers, anyone with access to your systems, customer data or moneyThe full checklist, documented, and repeated at renewal
+
+## Step 2: Run the checklist
+
+1. Identity and registration
+
+- Get a completed Form W-9 from US vendors. If you file 1099s, the IRS's free [TIN Matching](https://www.irs.gov/tax-professionals/taxpayer-identification-number-tin-matching) service (through IRS e-Services, for eligible payers) confirms that the name and tax ID match IRS records.
+
+- Look the legal name up in the secretary of state registry where the vendor is formed. Check status, formation date, trade names and recent changes. In Colorado, use the [Secretary of State business database](https://www.sos.state.co.us/biz/BusinessEntityCriteriaExt.do).
+
+- Confirm the name on the W-9, the contract and the bank account all match.
+
+Don't expect a public list of owners. US companies are not required to report their beneficial owners to FinCEN, and state filings often name only an agent. ([How to find the people behind an LLC](https://lodgeosint.com/blog/who-owns-an-llc/).)
+
+2. Sanctions and exclusions
+
+- Search overseas vendors, and their owners if you know them, in OFAC's [Sanctions List Search](https://sanctionssearch.ofac.treas.gov/).
+
+- If you work on federal contracts, check the vendor against the exclusions list on [SAM.gov](https://sam.gov/).
+
+3. Licenses and insurance
+
+- Verify every license the work requires, with the agency that issues it, not from a number on a quote.
+
+- Ask for a certificate of insurance showing the coverage your contract requires. If you need to be named as an additional insured, ask for that too.
+
+- Call the agent or insurer named on the certificate to confirm the policy is active. From my years co-owning an insurance agency: a certificate only shows coverage on the day it was printed.
+
+4. Financial and legal history
+
+- Search the vendor's state UCC filings for liens. In Colorado, the Secretary of State runs a separate UCC search.
+
+- Search court records in the counties where it operates for judgments, collections suits and contract disputes.
+
+- Ask for two references from clients like you, and call them.
+
+5. Contact and payment controls
+
+- Record the vendor's phone number from an independent source, such as its official website or state filing, when you onboard it.
+
+- Make a rule: any change to bank details is confirmed by calling that recorded number, never a number in the request. The FBI's Internet Crime Complaint Center has warned repeatedly about payment-change fraud that uses real vendors' names.
+
+- Check the vendor's email domain. A lookalike domain, or one registered recently (search it at [ICANN Lookup](https://lookup.icann.org/)), is a reason to stop.
+
+6. Data and system access (high tier)
+
+- Write down exactly which data or systems the vendor will touch, and give it no more access than the job needs.
+
+- Ask how it protects that data: where it's stored, who can access it, and whether it uses multi-factor authentication. Ask for a security report such as a SOC 2 if it has one.
+
+- Search the vendor's name with "breach" and "data incident" in the news.
+
+7. Reputation and online footprint
+
+- Search the name with "complaint", "lawsuit" and "scam", and check the Better Business Bureau and your state attorney general's consumer complaints.
+
+- Open the vendor's website in the [Wayback Machine](https://web.archive.org/). Look for name changes, a new address, or a history much shorter than claimed. ([How to read a website's history](https://lodgeosint.com/blog/website-history-past-date/).)
+
+- Reverse-search a few portfolio or product photos to make sure the work is really theirs.
+
+8. Contract basics
+Before you sign, make sure the contract covers the scope, the payment schedule, insurance requirements, data handling and how either side can end the agreement. Have your attorney review contracts for high-tier vendors.
+
+## Step 3: Keep a record and check again
+
+Write down what you checked, where, and on what date, with a link or a saved copy. A short note in the vendor file ("SOS good standing, checked 15 Dec 2026; COI confirmed by phone with the agent") protects you later and makes the next review quicker.
+
+Re-check high-tier vendors at each renewal, and any vendor whose name, address, ownership or bank details change. Most of the risk shows up in those changes.
+
+## Red flags that should stop the process
+
+- The names on the W-9, the contract and the bank account don't match
+
+- The entity is dissolved or delinquent, or was formed recently despite a claimed long history
+
+- A license or insurance policy can't be confirmed with the issuer
+
+- Pressure to skip checks, pay early, or pay a new or personal account
+
+- The vendor won't say who will have access to your data
+
+## Questions people ask
+
+**What's the difference between vendor due diligence and a vendor risk assessment?**
+The risk assessment decides how much checking a vendor needs, based on what it could cost you if things go wrong. Due diligence is the checking itself. Do the assessment first, so a one-off supply order doesn't get the same work as a vendor that holds your customer data.
+
+**Does a small business need to screen vendors against sanctions lists?**
+US law prohibits US persons, including small businesses, from dealing with sanctioned parties. OFAC doesn't prescribe one screening program for every business, but searching an overseas vendor's name in OFAC's free Sanctions List Search takes a minute and is a sensible safeguard.
+
+**How long does vendor due diligence take?**
+For a low-risk vendor, under an hour with this checklist. For a high-risk vendor (large prepayments, access to your systems or data, or an overseas supplier), plan on a few days, mostly spent waiting for documents and callbacks.
+
+---
+
+# Is this company legit? How to check a business before you pay a deposit
+
+URL: https://lodgeosint.com/blog/is-this-company-legit/
+Published: 2026-12-15
+
+A contractor, supplier or event vendor wants a deposit before they start. Here is how I check that the business is real, in good standing, and actually the one you'll be paying.
+
+"Is this company legit?" usually hides two questions. Is the business real and in good standing? And is the person asking for your money actually that business? Most deposit losses I hear about fail the second test, not the first.
+
+This guide is about businesses you deal with directly: contractors, suppliers, event vendors and service providers. For an online store, start with [the 10-minute website check](https://lodgeosint.com/blog/is-this-website-legit/).
+
+## 1. Pin down exactly who you would be paying
+
+Put three names side by side:
+
+- the brand on the website, truck or business card,
+
+- the legal name on the quote, contract or invoice,
+
+- the payee on the bank details, payment link or check instructions.
+
+They don't have to match word for word, since many businesses trade under a different name. But you should be able to explain every difference. A deposit going to a person's own account, or to a company name that appears nowhere else, needs an answer before you pay.
+
+## 2. Look the business up with the secretary of state
+
+Search the legal name in the business registry of the state where the company says it is based. In Colorado, the [Secretary of State business database](https://www.sos.state.co.us/biz/BusinessEntityCriteriaExt.do) lets you search by name, trade name or ID number. For each match, read:
+
+- Status: "good standing" is what you want; "delinquent", "dissolved" or "withdrawn" is worth a question.
+
+- Formation date: compare it with "serving the area for 20 years." A newer entity isn't necessarily a problem, since businesses re-form, but the story should fit.
+
+- Filing history: name changes, a recent change of registered agent or address, or a dissolution followed by a new entity with a similar name.
+
+- Trade names: whether the brand you know is filed as a trade name of this entity.
+
+Keep the limits in mind. The registry shows what was filed, not whether the business is honest. A registered agent is often a service company, not the owner. ([What filings can and can't tell you about ownership](https://lodgeosint.com/blog/who-owns-this-website/).)
+
+## 3. Check the licenses the job needs
+
+Licensing depends on the work and the place. In Colorado, for example:
+
+- electricians and plumbers are licensed by the state, and you can check them in the [DORA license lookup](https://apps2.colorado.gov/dora/licensing/lookup/licenselookup.aspx);
+
+- there is no statewide general contractor license, so contractors are licensed by cities and counties. Ask the building department where the work will happen, such as Denver or Aurora, how to check a contractor.
+
+Look up the license yourself rather than trusting a number on a quote. Check that the name on the license matches the business you're paying and that it's current.
+
+## 4. Confirm the insurance with the insurer
+
+For contractors and event vendors, ask for a certificate of insurance. I co-owned an independent insurance agency for years, and the habit I'd pass on is this: a certificate is a snapshot from the day it was printed. Call the agent or insurer named on it, using a number you find yourself, and confirm the policy is active and covers the kind of work you're hiring for.
+
+## 5. Search complaints, court records and liens
+
+- Complaints: the Better Business Bureau, your state attorney general's consumer complaints, and a web search of the business name with "complaint", "lawsuit" and "scam". Look for patterns, such as several people describing the same unfinished job.
+
+- Court records: search the courts in the county where the business operates. Some states offer free online search, and others go through approved vendors or the clerk's office.
+
+- Liens: state UCC filings show whether lenders hold claims against the business's assets. In Colorado, the Secretary of State has a separate UCC search.
+
+One lawsuit or a single bad review means little on its own. Many judgments, a string of identical complaints, or a dissolved entity that keeps taking deposits mean a lot.
+
+## 6. Verify the contact channel, especially for payment changes
+
+This is where most deposit fraud happens. A real company's name is used by someone who isn't that company, or a real vendor's email account is hijacked and an "updated bank details" message arrives just before you pay.
+
+- Find the company's phone number yourself, from its official website or state filing, and call it to confirm the quote and the payment details.
+
+- Never confirm a bank change by replying to the email, or by calling a number that came with it.
+
+- Check the email domain. A free webmail address, or a lookalike domain registered last week (search it at [ICANN Lookup](https://lookup.icann.org/)), is a reason to slow down.
+
+## 7. Check their online history and past work
+
+Open the company's website in the [Wayback Machine](https://web.archive.org/) to see how long it has existed and whether the name, address or phone number changed. Run two or three portfolio photos through a reverse image search. A contractor's "recent projects" that also appear on other companies' sites is a clear warning sign.
+
+## 8. Pay in a way you can trace
+
+Keep the deposit proportionate to the job, put the payment terms in writing, and pay the business, not an individual, by a method you can dispute or trace: a credit card, or a check made out to the business's legal name. Pressure to wire money, pay in gift cards or crypto, or pay a personal account "to save on fees" is a reason to stop.
+
+## Red flags at a glance
+
+- Payee name doesn't match the business on the contract
+
+- Entity dissolved, delinquent, or formed weeks ago despite claims of long history
+
+- No license on record for work that needs one
+
+- Certificate of insurance the insurer can't confirm
+
+- A last-minute email changing the bank details
+
+- Portfolio photos that appear on other companies' websites
+
+Hiring a vendor your business will rely on for months? Use the [vendor due diligence checklist](https://lodgeosint.com/blog/vendor-due-diligence-checklist/). If a check turns up something you can't explain, or the business's history involves name changes and transferred brands, see [businesses and vendors](https://lodgeosint.com/services.html#businesses-vendors). A dated filing history is often the fastest way to settle it.
+
+## Questions people ask
+
+**Is there a free business background check?**
+Most of it is free. State business filings, license lookups, court indexes and complaint records are public. Paid "business background check" reports mostly repackage those records, sometimes out of date, so check the original source for anything you plan to rely on.
+
+**What if the business isn't registered with the state?**
+A sole proprietor working under their own legal name may not have to register, so a missing filing isn't proof of a scam by itself. A business using a brand name, or calling itself an LLC or corporation, should appear in the state's records. If it doesn't, ask why before you pay.
+
+**Is this the same as a background check on a person?**
+No. This guide is about checking a business you're about to pay. Screening a person for a job, housing or credit is regulated separately, and LodgeOSINT doesn't do it.
+
+---
+
+# How to find out who owns a website, even when WHOIS is private
+
+URL: https://lodgeosint.com/blog/who-owns-this-website/
+Published: 2026-12-15
+
+Most website owners can be identified from public records, but rarely from one lookup. Here is the order I check things in, and what each source can and can't prove.
+
+When someone asks me "who owns this website?", they usually mean one of three things: who registered the domain, which business operates the site, or which person is behind it. Those can be three different answers. Separating them is the first step to getting one you can rely on.
+
+## 1. Start with what the site says about itself
+
+Before any lookup tool, read the website. Operators disclose more than people expect, especially if they take payments.
+
+- Terms of service and privacy policy. Look for "this site is operated by", a company name with "LLC" or "Inc.", and the governing-law state. Privacy laws push many sites to name the business responsible for your data.
+
+- Checkout and receipts. The merchant name on a card statement or payment page is often the legal entity, not the brand.
+
+- Contact, returns and shipping pages. A returns address tells you more than a contact form.
+
+- The footer. Copyright lines (" 2025 Example Holdings LLC") are easy to overlook.
+
+Save a copy of anything useful now. Pages change, and a disclosure you can't show later is hard to rely on. ([How to capture and date a web page](https://lodgeosint.com/blog/website-history-past-date/).)
+
+## 2. Check WHOIS (RDAP) for the domain
+
+Use [ICANN Lookup](https://lookup.icann.org/), which queries the official RDAP registration data. Since 2018, registrant names and emails for most domains are redacted, so don't expect a name. You will still get:
+
+- the creation date (a store claiming "since 1998" on a domain registered last spring has some explaining to do),
+
+- the registrar and its abuse contact,
+
+- the nameservers, which show where DNS is managed,
+
+- the status codes, such as a domain that is locked, on hold or about to expire.
+
+Some registrations, often older ones or those under certain country-code domains, still show an organization name. If it's there, it's a documented fact, but only about who registered the domain.
+
+## 3. Look at the domain's history
+
+A domain that is private today may not always have been. Commercial historical-WHOIS services keep snapshots of earlier records, sometimes from before privacy redaction. Treat them as leads: confirm what they show against another source before relying on it.
+
+The [Wayback Machine](https://web.archive.org/) is free and often more useful. Open archived copies of the site's old contact, about and terms pages. Early versions of a site are frequently less careful about naming the people behind it.
+
+## 4. Search official business records
+
+If the site names a business, look it up with the secretary of state where it claims to be based. In Colorado that is the [Secretary of State business database](https://www.sos.state.co.us/biz/BusinessEntityCriteriaExt.do). Filings show the entity's status, formation date, registered agent, and sometimes trade names and the person who filed the documents.
+
+Keep two limits in mind. A registered agent is a service address, not necessarily the owner. And some states let LLCs form without naming their members in public filings. ([How to find the people behind an LLC](https://lodgeosint.com/blog/who-owns-an-llc/).)
+
+## 5. Compare technical fingerprints, carefully
+
+Websites run by the same operator often share technical details:
+
+- the same analytics or advertising account IDs in the page source,
+
+- the same contact email, phone number or mailing address,
+
+- certificates that cover several domains (search the certificate-transparency logs at [crt.sh](https://crt.sh/)),
+
+- identical policy text with another store's name accidentally left in.
+
+These details are evidence of a connection, not proof of ownership. Thousands of unrelated sites share a server on shared hosting, and agencies reuse templates across clients. In my reports, a shared fingerprint is labeled a supported inference unless a source states the connection directly.
+
+## 6. Know when public records run out
+
+Sometimes the honest answer is "public sources don't settle this." The registrar, the hosting company and the payment processor hold the account details, and they generally disclose them only in response to legal process. If you're in a dispute, that is a question for your attorney. A clear, dated summary of what public records already show makes that conversation shorter.
+
+## What you can prove at the end
+
+Write your findings in three columns, the way I do in every report:
+
+- Documented: a source states it directly, for example a terms page naming Example LLC on a captured date.
+
+- Supported inference: the documented facts point to it, for example two stores sharing an analytics ID and a returns address.
+
+- Unresolved: nothing public settles it, and you name the record that would.
+
+That last column is not a failure. It tells you, or your attorney, exactly what to ask for next.
+
+## Questions people ask
+
+**Is it legal to look up who owns a website?**
+Yes. WHOIS and RDAP records, archived pages and business registrations are public. What matters is how you use the result: this guide is about documenting who runs a website, not about locating a private person.
+
+**Can I find the owner of a domain with WHOIS privacy for free?**
+Often, yes, but not from WHOIS. The site's own legal pages, its checkout, older archived copies of its contact page and state business filings frequently name the operator even when the registration is redacted.
+
+**Will the registrar tell me who owns the domain?**
+Usually not. Registrars and hosts generally release a customer's private details only in response to legal process. If you're in a dispute, ask your attorney how to request it.
+
+---
+
+# Is this website legit? A 10-minute check before you pay
+
+URL: https://lodgeosint.com/blog/is-this-website-legit/
+Published: 2026-12-15
+
+Automated "scam checkers" give a score. This is the manual check I'd run myself before paying a store or vendor I've never used, and it takes about ten minutes.
+
+Most fake stores fail several of these checks at once. One failed check isn't proof of a scam, but three or four should stop you.
+
+## 1. Read the address bar
+
+Check the exact spelling. Lookalike domains swap letters (rn for m), add words ("-official", "-outlet") or use a different ending (.shop or .co instead of .com). If you reached the store through an ad or a text message, type the brand's address yourself and compare. ([More on lookalike domains](https://lodgeosint.com/blog/typosquatting-lookalike-domains/).)
+
+## 2. Check how old the domain is
+
+Search the domain at [ICANN Lookup](https://lookup.icann.org/) and read the creation date. A store that claims decades of history on a domain registered a few months ago is a red flag. Then open the domain in the [Wayback Machine](https://web.archive.org/): a "family business since 1985" with no archived pages before this year deserves questions.
+
+## 3. Find the business behind the brand
+
+A legitimate store tells you who it is: a legal business name, a physical address and a working phone number, usually in the terms, returns or contact pages. Look the business up in the secretary of state database for the state it names. Check that it exists, is in good standing, and was formed before the store claims it was.
+
+No legal name anywhere on a site that takes payments is a warning sign in its own right.
+
+Paying a contractor or supplier rather than a web store? [How to check a business before you pay a deposit](https://lodgeosint.com/blog/is-this-company-legit/) goes further.
+
+## 4. Reverse-search the product photos
+
+Fake stores rarely photograph their own products. Run two or three product images through [Google Lens](https://lens.google/), [TinEye](https://tineye.com/) or Bing Visual Search. If the same photos appear on a well-known brand's site, or on dozens of storefronts with different names, you are probably looking at stolen photos or a dropshipping operation. ([How to tell whether those storefronts share an operator](https://lodgeosint.com/blog/who-owns-this-website/), and [how to tell whether a photo is edited or AI-generated](https://lodgeosint.com/blog/is-this-photo-edited-or-ai/).)
+
+## 5. Read the policies, not just the headlines
+
+- Is the returns address in a different country from the one the store implies?
+
+- Do you have to pay to ship returns overseas, or get "store credit only"?
+
+- Does the policy text mention a different store name? Copy-pasted policies often do.
+
+- Is there any way to contact the store besides a form?
+
+## 6. Watch how they want to be paid
+
+Pay by credit card when you can: US federal law gives cardholders billing-dispute rights. Be wary when a store pushes a wire transfer, gift cards, cryptocurrency, or a payment app "for a discount". It also helps to check whether the checkout shows a different merchant name than the store.
+
+## 7. Look for reviews somewhere else
+
+Reviews on the store's own site prove little. Search the store name with "scam", "review" and "reddit", and check the Better Business Bureau. Look at the pattern: a cluster of five-star reviews written in the same week, or complaints that all describe the same non-delivery, tells you more than an average rating.
+
+## 8. Run two quick safety checks
+
+Enter the address in Google's [Safe Browsing site status](https://transparencyreport.google.com/safe-browsing/search) tool, and ask the store a specific question by email before you order. A real business answers the question. A scam answers with a discount code, or doesn't answer.
+
+## If you already paid
+
+- Call your card issuer or bank and dispute the charge. Speed matters.
+
+- Save the evidence: full-page captures of the store, the order confirmation, emails and the tracking number they gave you.
+
+- Report it to the FTC at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/) and to the FBI's Internet Crime Complaint Center at [ic3.gov](https://www.ic3.gov/).
+
+- If the store used someone else's brand, tell that brand. They have reporting routes you don't.
+
+If two stores look like the same operation, or you need the pattern documented for a bank, platform or attorney, that is the kind of question I take on. See [businesses and vendors](https://lodgeosint.com/services.html#businesses-vendors).
+
+## Questions people ask
+
+**Are website scam checkers accurate?**
+They're a useful first signal, but they score patterns such as domain age and traffic. New legitimate businesses can score badly, and a scam on an older, purchased domain can score well. Use them alongside the manual checks.
+
+**What is the safest way to pay an unfamiliar store?**
+A credit card. US federal law gives credit card holders billing-dispute rights. Requests to pay by wire, gift card, cryptocurrency or a payment app are a strong warning sign, because that money is hard to recover.
+
+**I already paid a scam website. What now?**
+Contact your card issuer or bank immediately, save captures of the site and your messages, and report it at ReportFraud.ftc.gov and to the FBI's IC3 at ic3.gov.
+
+---
+
+# How to see what a website said on a past date, and prove it
+
+URL: https://lodgeosint.com/blog/website-history-past-date/
+Published: 2026-12-15
+
+A return policy, a warranty or a sales page changed after you relied on it. Here is how to find what it said before, and how to capture pages so someone else can check your work.
+
+I'm not a lawyer, and this isn't legal advice. It's the practical side: where old versions of web pages live, how to date them, and how to record what you find so it holds up when someone else checks it.
+
+## 1. Search the Wayback Machine properly
+
+Go to [web.archive.org](https://web.archive.org/) and paste the exact page address, not just the homepage. The calendar shows every date the page was captured. Two tips:
+
+- Put an asterisk after a path, such as example.com/policies/*, to list every archived address under it. Policy pages often move.
+
+- Read the timestamp in the capture's own address. In web.archive.org/web/20250314093000/... it is 14 March 2025 at 09:30:00, in UTC.
+
+To find when wording changed, open the captures on either side of the date that matters. The Wayback Machine's Changes tool highlights differences between two captures. The honest result is often a range: "the 60-day policy appears in the 2 April capture, and the 30-day wording first appears on 19 June."
+
+## 2. Check the other archives
+
+- [archive.today](https://archive.ph/) holds snapshots that people saved by hand, often of exactly the page in dispute.
+
+- The site's own files: its sitemap (/sitemap.xml) may list when pages were last modified, and RSS feeds keep old post text.
+
+- Copies elsewhere: marketplace listings, press releases, forum quotes and social posts often repeat policy wording, with their own dates.
+
+Google's cached pages are no longer an option. Google retired cache links in 2024.
+
+## 3. Work out how old a website is
+
+Three sources, each answering a slightly different question:
+
+- the domain creation date at [ICANN Lookup](https://lookup.icann.org/), which tells you when the name was registered (it may have changed owners since),
+
+- the earliest Wayback capture, which shows when the site was publicly visible,
+
+- the first certificate in the certificate-transparency logs at [crt.sh](https://crt.sh/), which shows when the site first set up HTTPS.
+
+## 4. Capture what is there today
+
+If a page matters, capture it before it changes. I use the same routine on every project:
+
+- Make an independent copy. Use [Save Page Now](https://web.archive.org/save) so a third party holds a dated copy that you didn't create.
+
+- Save your own copy. Take a full-page screenshot and a PDF with the address bar and date visible.
+
+- Write a collection note. Record the URL, the date and time with time zone, the browser, and whether you were signed in.
+
+- Keep the originals unedited. Crop or annotate copies, never the original files. A list of SHA-256 file hashes shows later that nothing changed. ([More on capturing evidence others can verify.](https://lodgeosint.com/blog/are-screenshots-enough-evidence/))
+
+## 5. Know the limits
+
+Archives miss things. Some sites block archiving, prices and stock levels drawn by scripts may not appear in a capture, and a capture shows what the archive's crawler received, which isn't always what you saw in your region or account. A good write-up says so plainly: the gaps are part of the finding.
+
+If you need the history assembled into something a lawyer, insurer or platform can follow, see [websites, domains and disputed content](https://lodgeosint.com/services.html#websites-domains), or read [how I label each finding](https://lodgeosint.com/method.html).
+
+## Questions people ask
+
+**Can I see a website as it looked years ago?**
+Usually. The Wayback Machine has archived much of the public web since 1996. Coverage is uneven: popular pages are captured often, small sites rarely, and some pages are excluded or captured without their images and scripts.
+
+**Is the Google cache still available?**
+No. Google retired its cached-page links in 2024, so use the Wayback Machine, archive.today and the other sources in this guide.
+
+**Are screenshots accepted as evidence?**
+That depends on the court and the case, and it is a question for your attorney. In US courts, evidence generally has to be authenticated, meaning someone shows it is what it claims to be. Dated captures with a source URL, plus an independent archive copy, make that easier.
+

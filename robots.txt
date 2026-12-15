@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# AI tools: a plain-text site summary is at https://lodgeosint.com/llms.txt
+# and the full text of every guide at https://lodgeosint.com/llms-full.txt
+
 Sitemap: https://lodgeosint.com/sitemap.xml
