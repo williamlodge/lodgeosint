@@ -224,7 +224,7 @@ Every post links to a sample report and to one or two sibling guides.
 | 5 | ✅ **Published 2026-12-15:** [Vendor due diligence checklist for small businesses](https://lodgeosint.com/blog/vendor-due-diligence-checklist/) | vendor due diligence (260, KD 4, **$39.59**), vendor risk assessment (260, KD 15), vendor verification (90, $30) | vendor-verification, contact-verification | Highest commercial value per visitor |
 | 6 | ✅ **Published 2026-12-15:** [Who owns an LLC? How to find the people behind a company](https://lodgeosint.com/blog/who-owns-an-llc/) | who owns an llc (1,600, **KD 0**), find owner of llc (260), how to find out who owns a company (210) | company-history | KD 0 with steady volume; reuses William's Colorado SOS know-how |
 | 7 | ✅ **Published 2026-12-15:** [Typosquatting and lookalike domains: how to find sites copying your brand](https://lodgeosint.com/blog/typosquatting-lookalike-domains/) | typosquatting (4,400, KD 17), cybersquatting (1,600), brand impersonation ($36), impersonation scam (320) | brand-impersonation | Business owners with budgets; CPC shows buyers |
-| 8 | How to file a Colorado Open Records Act (CORA) request | cora request colorado (210), open records request (2,400, KD 21), colorado open records request, public records request template | records-request | William has filed one himself (first-hand experience); local authority |
+| 8 | ✅ **Published 2026-12-15:** [How to file a Colorado open records (CORA) request, with a template](https://lodgeosint.com/blog/colorado-open-records-request-cora/) | cora request colorado (210), open records request (2,400, KD 21), colorado open records request, public records request template | records-request | William has filed one himself (first-hand experience); local authority |
 | 9 | How to tell if a photo is edited or AI-generated | how to tell if a picture is photoshopped (480, KD 13), how to tell if an image is ai generated (1,600), image verification (320) | image-provenance, screenshot-check | OSINTCompass already shows demand; cross-link both sites |
 | 10 | How to find where a photo came from (and who used it first) | find original image source (210), how to find the original source of an image (170), find where a photo was taken (140) | image-provenance | Pairs with #9 |
 | 11 | How to make a case timeline your lawyer can use (free template) | case timeline (720, KD 12), exhibit list template (170, KD 0), chronology of events template | claim-chronology + sample chronology | A free template earns links; matches William's own filings |
@@ -235,7 +235,7 @@ Every post links to a sample report and to one or two sibling guides.
 
 ### Supporting moves
 
-- **Cadence:** publishing 2 posts a month finishes the 8 remaining posts by about April 2027. Refresh each post's date only when its content changes.
+- **Cadence:** publishing 2 posts a month finishes the 7 remaining posts by about April 2027. Refresh each post's date only when its content changes.
 - **Cross-linking with OSINTCompass:** add a "Want it documented?" box to the matching OSINTCompass guides (archive-web-page-as-evidence, verify-image-authenticity, is-this-website-legit) that links to the new LodgeOSINT posts, and have each post link back to the related free OSINTCompass tool page.
 - **LinkedIn:** post each guide with a short first-person note. The new share image now appears in the preview.
 - **Measure:** use GSC impressions per post at 30 and 60 days. Posts at positions 8–20 get a content refresh before new posts are written.

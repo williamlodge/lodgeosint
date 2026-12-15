@@ -25,6 +25,91 @@ def cta(service, title, text, sample=None):
 # ---------------------------------------------------------------------------------------------- posts ----
 POSTS = [
 dict(
+    slug="colorado-open-records-request-cora",
+    title="How to file a Colorado open records (CORA) request, with a template",
+    seo_title="How to file a CORA request in Colorado (with template) | LodgeOSINT",
+    description="How to file a Colorado Open Records Act request: who to ask, what to write, deadlines, fees, police records and body-camera footage, and what to do if denied.",
+    keywords=["cora request colorado", "colorado open records request", "open records request",
+              "how to file an open records request", "open records request template", "public records request template",
+              "how to get police body camera footage"],
+    date="2026-12-15",
+    service="records-request",
+    lede="The Colorado Open Records Act lets anyone ask a state or local government body for its records. I’ve filed a CORA request myself. Here is how to write one that gets a useful answer the first time.",
+    faq=[
+        ("Do I have to say why I want the records?",
+         "Generally no. CORA lets “any person” inspect public records, and you usually don’t have to give a reason. Saying briefly what you’re trying to find can still help the custodian search the right place."),
+        ("How long does a CORA request take?",
+         "The custodian generally has three working days to respond, and can extend that by up to seven more working days in extenuating circumstances. Large requests may also be produced in batches, and the clock can pause while you agree on a fee."),
+        ("Can I use CORA to get court records?",
+         "No. Court case files have their own access rules, so ask the court clerk or use the court’s records system. Police and sheriff records fall under the Colorado Criminal Justice Records Act, which works a little differently."),
+    ],
+    body=lambda: f"""
+<p>This is a practical guide, not legal advice. The <a href="https://coloradofoic.org/open-government-guide/" rel="noopener">Colorado Freedom of Information Coalition’s open government guide</a> is the best free reference on the law itself. Use it alongside this.</p>
+
+<h2>1. Make sure CORA is the right law</h2>
+<ul>
+  <li><strong>CORA covers</strong> state agencies, counties, cities, school districts, special districts and other public bodies: emails, contracts, invoices, policies, inspection reports, meeting records and more.</li>
+  <li><strong>Police and sheriff records</strong> (incident reports, arrest records, body-camera footage) fall under the <strong>Colorado Criminal Justice Records Act</strong>. You ask the same way, but the agency has more discretion to withhold.</li>
+  <li><strong>Court case files</strong> are requested from the court, not through CORA.</li>
+  <li><strong>Federal agencies</strong> use the federal FOIA, not CORA.</li>
+  <li><strong>Private businesses</strong> aren’t covered. A store’s security camera footage isn’t a public record.</li>
+</ul>
+
+<h2>2. Find the right custodian</h2>
+<p>Every public body has a records custodian, usually listed on a “CORA” or “Open Records” page on its website. Many use an online request portal; others take email. Send the request to the body that actually holds the record. If a city contracted the work out, the city is still the place to ask.</p>
+
+<h2>3. Write a request a custodian can act on</h2>
+<p>Most slow or disappointing responses come from vague requests. A good request names:</p>
+<ul>
+  <li><strong>the record type:</strong> emails, contracts, invoices, inspection reports, policies;</li>
+  <li><strong>a date range:</strong> as narrow as you can honestly make it;</li>
+  <li><strong>the people or offices involved:</strong> emails between two named positions, for example;</li>
+  <li><strong>search terms</strong> for email searches: an address, a case number, a business name;</li>
+  <li><strong>the format you want:</strong> electronic copies are usually faster and avoid per-page copy charges.</li>
+</ul>
+<p>Compare “all records about the Smith Street project” with “emails between the Public Works director and Example Paving LLC from 1 March to 30 April 2026 containing ‘Smith Street’”. The second is quicker and cheaper, and harder to deny.</p>
+
+<h2>4. Use this template</h2>
+<div class="callout" style="margin-top:14px"><p class="mono" style="font-size:14px;line-height:1.6;color:var(--ink)">To: Records Custodian, [Agency name]<br>
+Subject: Colorado Open Records Act request<br><br>
+Under the Colorado Open Records Act, C.R.S. § 24-72-201 et seq., I request copies of the following records:<br><br>
+[Record type] relating to [subject], dated [start date] to [end date], [sent to or from / created by named position or office], [containing the terms “…”].<br><br>
+I prefer electronic copies sent to this email address. If any fees will exceed $[amount], please tell me before starting work.<br><br>
+If any record or part of a record is withheld, please identify it and cite the specific legal basis for withholding it, and release any reasonably segregable portions.<br><br>
+Thank you,<br>[Name, email, phone]</p></div>
+<p>For police records, cite the Colorado Criminal Justice Records Act, C.R.S. § 24-72-301 et seq., in place of CORA, and include any case or incident number you have.</p>
+
+<h2>5. Know the deadlines and fees</h2>
+<ul>
+  <li><strong>Response time:</strong> generally three working days, extendable by up to seven more working days in extenuating circumstances. The custodian must tell you about an extension in writing.</li>
+  <li><strong>Research and retrieval:</strong> the first hour is free. State agencies currently list the maximum hourly rate after that as $41.37.</li>
+  <li><strong>Copies:</strong> no more than 25 cents per standard page, or actual cost for other formats.</li>
+  <li><strong>Deposits:</strong> large requests may require payment before work starts. A fee cap in your request avoids surprises.</li>
+</ul>
+
+<h2>6. Police body-camera footage</h2>
+<p>Colorado’s Law Enforcement Integrity Act (SB 20-217) requires agencies to release unedited body-worn and dash camera footage of incidents involving a complaint of officer misconduct, with limited exceptions and privacy redactions. In 2026 the Colorado Court of Appeals held that agencies can’t charge fees as a condition of releasing that footage (<a href="https://yellowscene.com/2026/04/09/court-of-appeals-colorado-law-enforcement-agencies-cannot-charge-fees-for-bodycam-footage-of-alleged-officer-misconduct/" rel="noopener">coverage of the ruling</a>). For other footage, the criminal justice records rules apply, and the agency can weigh privacy and investigation interests.</p>
+
+<h2>7. Ask private businesses to preserve footage, quickly</h2>
+<p>Security systems overwrite footage, often within days or weeks. If an incident happened at a business, ask the business in writing, the same day if possible, to preserve the footage for a specific time window and camera view. You can’t make a private business hand footage over with a records request. In a dispute, that is a question for your attorney, but a timely preservation request keeps the option open.</p>
+
+{cta("records-request", "Not sure which office holds the record?",
+     "I identify the custodian, the official request channel and the exact record description, draft the request with you, and keep a tracker of deadlines and responses. You send it in your own name.",
+     ("/samples/chronology.html", "See a sample records chronology"))}
+
+<h2>8. If the request is denied</h2>
+<ol>
+  <li><strong>Ask for the legal basis in writing.</strong> A custodian who denies a request should cite the statute or rule relied on.</li>
+  <li><strong>Narrow or clarify.</strong> Many denials are really “too broad” or “we don’t keep it that way.” A narrower request often succeeds.</li>
+  <li><strong>Ask for partial release.</strong> Exempt material can often be redacted and the rest released.</li>
+  <li><strong>The court route.</strong> CORA lets you ask a district court to order disclosure. At least 14 days before filing, you must notify the custodian in writing, and the custodian must try to resolve the dispute with you. A prevailing applicant is generally awarded costs and reasonable attorney fees. Talk to an attorney before taking this step.</li>
+</ol>
+
+<h2>9. Keep a log</h2>
+<p>Record what you asked for, when, from whom, the reference number, every reply and every deadline. Save the records exactly as you received them, with the cover email. When the response arrives as hundreds of files, a log and an index are what make it usable. (<a href="/blog/website-history-past-date/">The same capture-and-log habit works for web pages.</a>)</p>
+"""),
+
+dict(
     slug="typosquatting-lookalike-domains",
     title="Typosquatting and lookalike domains: how to find sites copying your brand",
     seo_title="Typosquatting: find lookalike domains copying your brand | LodgeOSINT",
@@ -148,6 +233,7 @@ dict(
   <li>in Colorado, entities often record a <em>statement of authority</em> naming who can sign for them;</li>
   <li>the tax-bill mailing address can point to an owner’s home or office.</li>
 </ul>
+<p>If the record you need is held by a local government rather than published online, a <a href="/blog/colorado-open-records-request-cora/">Colorado open records request</a> is the way to ask for it.</p>
 
 <h2>4. Search court records</h2>
 <p>Lawsuits are where anonymity tends to break down. Search the state courts and, for federal cases and bankruptcies, PACER. Look for cases where the LLC is a party, filings verified by a member, and judgments that name individuals as well. Even an old small-claims case can show who appeared for the company.</p>
