@@ -25,6 +25,96 @@ def cta(service, title, text, sample=None):
 # ---------------------------------------------------------------------------------------------- posts ----
 POSTS = [
 dict(
+    slug="is-this-company-legit",
+    title="Is this company legit? How to check a business before you pay a deposit",
+    seo_title="Is this company legit? Check a business before you pay | LodgeOSINT",
+    description="How to check if a company is legit before you pay: who you are paying, state business filings, licenses, insurance, complaints and payment-change scams.",
+    keywords=["is this company legit", "how to check if a business is legit", "business background check",
+              "company background check", "verify a business", "how to verify a business"],
+    date="2026-12-15",
+    service="vendor-verification",
+    lede="A contractor, supplier or event vendor wants a deposit before they start. Here is how I check that the business is real, in good standing, and actually the one you’ll be paying.",
+    faq=[
+        ("Is there a free business background check?",
+         "Most of it is free. State business filings, license lookups, court indexes and complaint records are public. Paid “business background check” reports mostly repackage those records, sometimes out of date, so check the original source for anything you plan to rely on."),
+        ("What if the business isn’t registered with the state?",
+         "A sole proprietor working under their own legal name may not have to register, so a missing filing isn’t proof of a scam by itself. A business using a brand name, or calling itself an LLC or corporation, should appear in the state’s records. If it doesn’t, ask why before you pay."),
+        ("Is this the same as a background check on a person?",
+         "No. This guide is about checking a business you’re about to pay. Screening a person for a job, housing or credit is regulated separately, and LodgeOSINT doesn’t do it."),
+    ],
+    body=lambda: f"""
+<p>“Is this company legit?” usually hides two questions. Is the business real and in good standing? And is the person asking for your money actually that business? Most deposit losses I hear about fail the second test, not the first.</p>
+<p>This guide is about businesses you deal with directly: contractors, suppliers, event vendors and service providers. For an online store, start with <a href="/blog/is-this-website-legit/">the 10-minute website check</a>.</p>
+
+<h2>1. Pin down exactly who you would be paying</h2>
+<p>Put three names side by side:</p>
+<ul>
+  <li>the <strong>brand</strong> on the website, truck or business card,</li>
+  <li>the <strong>legal name</strong> on the quote, contract or invoice,</li>
+  <li>the <strong>payee</strong> on the bank details, payment link or check instructions.</li>
+</ul>
+<p>They don’t have to match word for word, since many businesses trade under a different name. But you should be able to explain every difference. A deposit going to a person’s own account, or to a company name that appears nowhere else, needs an answer before you pay.</p>
+
+<h2>2. Look the business up with the secretary of state</h2>
+<p>Search the legal name in the business registry of the state where the company says it is based. In Colorado, the <a href="https://www.sos.state.co.us/biz/BusinessEntityCriteriaExt.do" rel="noopener">Secretary of State business database</a> lets you search by name, trade name or ID number. For each match, read:</p>
+<ul>
+  <li><strong>Status:</strong> “good standing” is what you want; “delinquent”, “dissolved” or “withdrawn” is worth a question.</li>
+  <li><strong>Formation date:</strong> compare it with “serving the area for 20 years.” A newer entity isn’t necessarily a problem, since businesses re-form, but the story should fit.</li>
+  <li><strong>Filing history:</strong> name changes, a recent change of registered agent or address, or a dissolution followed by a new entity with a similar name.</li>
+  <li><strong>Trade names:</strong> whether the brand you know is filed as a trade name of this entity.</li>
+</ul>
+<p>Keep the limits in mind. The registry shows what was filed, not whether the business is honest. A registered agent is often a service company, not the owner. (<a href="/blog/who-owns-this-website/">What filings can and can’t tell you about ownership</a>.)</p>
+
+<h2>3. Check the licenses the job needs</h2>
+<p>Licensing depends on the work and the place. In Colorado, for example:</p>
+<ul>
+  <li>electricians and plumbers are licensed by the state, and you can check them in the <a href="https://apps2.colorado.gov/dora/licensing/lookup/licenselookup.aspx" rel="noopener">DORA license lookup</a>;</li>
+  <li>there is no statewide general contractor license, so contractors are licensed by cities and counties. Ask the building department where the work will happen, such as Denver or Aurora, how to check a contractor.</li>
+</ul>
+<p>Look up the license yourself rather than trusting a number on a quote. Check that the name on the license matches the business you’re paying and that it’s current.</p>
+
+<h2>4. Confirm the insurance with the insurer</h2>
+<p>For contractors and event vendors, ask for a certificate of insurance. I co-owned an independent insurance agency for years, and the habit I’d pass on is this: a certificate is a snapshot from the day it was printed. Call the agent or insurer named on it, using a number you find yourself, and confirm the policy is active and covers the kind of work you’re hiring for.</p>
+
+<h2>5. Search complaints, court records and liens</h2>
+<ul>
+  <li><strong>Complaints:</strong> the Better Business Bureau, your state attorney general’s consumer complaints, and a web search of the business name with “complaint”, “lawsuit” and “scam”. Look for patterns, such as several people describing the same unfinished job.</li>
+  <li><strong>Court records:</strong> search the courts in the county where the business operates. Some states offer free online search, and others go through approved vendors or the clerk’s office.</li>
+  <li><strong>Liens:</strong> state UCC filings show whether lenders hold claims against the business’s assets. In Colorado, the Secretary of State has a separate UCC search.</li>
+</ul>
+<p>One lawsuit or a single bad review means little on its own. Many judgments, a string of identical complaints, or a dissolved entity that keeps taking deposits mean a lot.</p>
+
+<h2>6. Verify the contact channel, especially for payment changes</h2>
+<p>This is where most deposit fraud happens. A real company’s name is used by someone who isn’t that company, or a real vendor’s email account is hijacked and an “updated bank details” message arrives just before you pay.</p>
+<ul>
+  <li>Find the company’s phone number yourself, from its official website or state filing, and call it to confirm the quote and the payment details.</li>
+  <li>Never confirm a bank change by replying to the email, or by calling a number that came with it.</li>
+  <li>Check the email domain. A free webmail address, or a lookalike domain registered last week (search it at <a href="https://lookup.icann.org/" rel="noopener">ICANN Lookup</a>), is a reason to slow down.</li>
+</ul>
+
+{cta("vendor-verification", "Big deposit, unfamiliar vendor?",
+     "I check the vendor’s state filings, trade names, licenses, public contact channels and online history, and compare them with your quote or invoice. You get a short written summary with dated sources, before you pay.",
+     ("/services.html#businesses-vendors", "See business & vendor checks"))}
+
+<h2>7. Check their online history and past work</h2>
+<p>Open the company’s website in the <a href="https://web.archive.org/" rel="noopener">Wayback Machine</a> to see how long it has existed and whether the name, address or phone number changed. Run two or three portfolio photos through a reverse image search. A contractor’s “recent projects” that also appear on other companies’ sites is a clear warning sign.</p>
+
+<h2>8. Pay in a way you can trace</h2>
+<p>Keep the deposit proportionate to the job, put the payment terms in writing, and pay the business, not an individual, by a method you can dispute or trace: a credit card, or a check made out to the business’s legal name. Pressure to wire money, pay in gift cards or crypto, or pay a personal account “to save on fees” is a reason to stop.</p>
+
+<h2>Red flags at a glance</h2>
+<ul>
+  <li>Payee name doesn’t match the business on the contract</li>
+  <li>Entity dissolved, delinquent, or formed weeks ago despite claims of long history</li>
+  <li>No license on record for work that needs one</li>
+  <li>Certificate of insurance the insurer can’t confirm</li>
+  <li>A last-minute email changing the bank details</li>
+  <li>Portfolio photos that appear on other companies’ websites</li>
+</ul>
+<p>If a check turns up something you can’t explain, or the business’s history involves name changes and transferred brands, see <a href="/services.html#businesses-vendors">businesses and vendors</a>. A dated filing history is often the fastest way to settle it.</p>
+"""),
+
+dict(
     slug="who-owns-this-website",
     title="How to find out who owns a website, even when WHOIS is private",
     seo_title="Who owns this website? How to find a website owner | LodgeOSINT",
@@ -105,8 +195,8 @@ dict(
     title="Is this website legit? A 10-minute check before you pay",
     seo_title="Is this website legit? How to check before you pay | LodgeOSINT",
     description="How to check if a website or online store is legit: domain age, business records, product photos, policies, payment red flags, and what to do if you paid.",
-    keywords=["is this website legit", "how to check if a website is legit", "is this company legit",
-              "how to check if a business is legit", "online store scam", "dropshipping scam", "is this seller legit"],
+    keywords=["is this website legit", "how to check if a website is legit", "is this website a scam",
+              "how to tell if a website is a scam", "online store scam", "dropshipping scam", "is this seller legit"],
     date="2026-12-15",
     service="vendor-verification",
     lede="Automated “scam checkers” give a score. This is the manual check I’d run myself before paying a store or vendor I’ve never used, and it takes about ten minutes.",
@@ -130,6 +220,7 @@ dict(
 <h2>3. Find the business behind the brand</h2>
 <p>A legitimate store tells you who it is: a legal business name, a physical address and a working phone number, usually in the terms, returns or contact pages. Look the business up in the secretary of state database for the state it names. Check that it exists, is in good standing, and was formed before the store claims it was.</p>
 <p>No legal name anywhere on a site that takes payments is a warning sign in its own right.</p>
+<p>Paying a contractor or supplier rather than a web store? <a href="/blog/is-this-company-legit/">How to check a business before you pay a deposit</a> goes further.</p>
 
 <h2>4. Reverse-search the product photos</h2>
 <p>Fake stores rarely photograph their own products. Run two or three product images through <a href="https://lens.google/" rel="noopener">Google Lens</a>, <a href="https://tineye.com/" rel="noopener">TinEye</a> or Bing Visual Search. If the same photos appear on a well-known brand’s site, or on dozens of storefronts with different names, you are probably looking at stolen photos or a dropshipping operation. (<a href="/blog/who-owns-this-website/">How to tell whether those storefronts share an operator</a>.)</p>

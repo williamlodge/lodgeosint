@@ -11,6 +11,7 @@
 - [Privacy & Trust](https://lodgeosint.com/privacy.html)
 
 ## Guides
+- [Is this company legit? How to check a business before you pay a deposit](https://lodgeosint.com/blog/is-this-company-legit/): How to check if a company is legit before you pay: who you are paying, state business filings, licenses, insurance, complaints and payment-change scams.
 - [How to find out who owns a website, even when WHOIS is private](https://lodgeosint.com/blog/who-owns-this-website/): Find out who owns a website: what the site discloses, WHOIS and RDAP, domain history, business records and technical clues, and what each can prove.
 - [Is this website legit? A 10-minute check before you pay](https://lodgeosint.com/blog/is-this-website-legit/): How to check if a website or online store is legit: domain age, business records, product photos, policies, payment red flags, and what to do if you paid.
 - [How to see what a website said on a past date, and prove it](https://lodgeosint.com/blog/website-history-past-date/): See old versions of a website in the Wayback Machine and other archives, find out how old a site is, and capture pages so others can verify them.
