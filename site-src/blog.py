@@ -25,6 +25,92 @@ def cta(service, title, text, sample=None):
 # ---------------------------------------------------------------------------------------------- posts ----
 POSTS = [
 dict(
+    slug="find-original-source-of-image",
+    title="How to find where a photo came from, and who used it first",
+    seo_title="How to find the original source of an image | LodgeOSINT",
+    description="How to find the original source of a photo: reverse image search tricks, sorting matches by date, archives, clues in the scene, and what to do if it’s yours.",
+    keywords=["find original image source", "how to find the original source of an image", "find where a photo was taken",
+              "reverse image search", "who posted this photo first", "someone stole my photo"],
+    date="2026-12-15",
+    service="image-provenance",
+    lede="A photo is on a listing, a fake profile, a competitor’s website or a viral post, and you want to know where it really came from. Here is how to work back to the earliest copy you can find, and how to say what you found without overclaiming.",
+    faq=[
+        ("Can a reverse image search find the original photographer?",
+         "Sometimes. It finds other public copies of the image, and the earliest or highest-quality copy often leads to the photographer, a stock agency or the first post. It can’t search private accounts, deleted posts or images that were never public, so “no earlier copy found” is not the same as “this is the original”."),
+        ("Which reverse image search is best?",
+         "Use more than one. Google Lens, TinEye, Bing and Yandex each index different parts of the web and return different matches. TinEye is useful for sorting by date and finding edited versions; the others often find more pages."),
+        ("Someone is using my photo without permission. What can I do?",
+         "Document where it appears first. Then ask the site to remove it, or send a takedown notice to the site’s host under the DMCA. A copyright attorney can advise on licensing fees or a claim; in the US, registering the copyright matters before you can sue."),
+    ],
+    body=lambda: f"""
+<p>Working out where a photo came from is usually the fastest way to answer the questions that matter: is this listing real, is this profile who it claims to be, is this picture from the event it’s attached to, and did someone copy my work? This guide goes deeper than the quick check in <a href="/blog/is-this-photo-edited-or-ai/">how to tell if a photo is edited or AI-generated</a>.</p>
+
+<h2>1. Start with the best copy</h2>
+<p>Save the image at the largest size available: open it in its own tab, or download the original file, rather than screenshotting a thumbnail. Note the page it came from, the date and who posted it. A screenshot with interface around it, captions or stickers will match far fewer copies.</p>
+
+<h2>2. Search more than one engine</h2>
+<p>Each reverse image search covers a different part of the web:</p>
+<ul>
+  <li><strong><a href="https://lens.google/" rel="noopener">Google Lens</a></strong> finds the most pages and visually similar images. Where available, Google’s “About this image” shows other sites that used the picture and when Google first saw it.</li>
+  <li><strong><a href="https://tineye.com/" rel="noopener">TinEye</a></strong> finds exact and edited copies, and can sort results by oldest, biggest or most changed.</li>
+  <li><strong>Bing Visual Search</strong> often finds shopping and product pages the others miss.</li>
+  <li><strong><a href="https://yandex.com/images/" rel="noopener">Yandex</a></strong> is strong on buildings, landscapes and Eastern European sites.</li>
+</ul>
+
+<h2>3. Help the search engine</h2>
+<p>When a search finds nothing useful, change the image and try again:</p>
+<ul>
+  <li><strong>Crop</strong> to one distinctive part: a building, a product, a sign, a piece of artwork.</li>
+  <li><strong>Remove what was added:</strong> crop out captions, borders, watermarks and stickers.</li>
+  <li><strong>Flip it horizontally.</strong> Copied images are often mirrored to dodge matching.</li>
+  <li><strong>Search a video’s key frames</strong> as still images, especially the first frame and any clear wide shot.</li>
+</ul>
+
+<h2>4. Sort the matches by time</h2>
+<p>A pile of matches isn’t an answer. For each one, note the URL, the date it was posted and its size, then put them in date order. Be careful with dates:</p>
+<ul>
+  <li>A page’s “published” date can be later than when the image first appeared, or updated after the fact.</li>
+  <li>The <a href="https://web.archive.org/" rel="noopener">Wayback Machine</a> can show that a page and its image existed by a certain date (<a href="/blog/website-history-past-date/">how to check what a page showed in the past</a>).</li>
+  <li>Social posts show their own dates, but a repost can carry an earlier date than the copy you first saw.</li>
+  <li>The largest, sharpest version with the most of the scene is often closest to the original. Copies get cropped and compressed.</li>
+</ul>
+
+<h2>5. Read the clues around the image</h2>
+<ul>
+  <li><strong>Watermarks and credits:</strong> a photographer’s name, a stock agency, a news outlet.</li>
+  <li><strong>The file name:</strong> camera-style names (IMG_1234) or stock-agency ID numbers can point to the source.</li>
+  <li><strong>Captions and comments</strong> on early copies, where people often name the photographer or the place.</li>
+  <li><strong>Metadata</strong> in the original file, if you can get it. See <a href="/blog/is-this-photo-edited-or-ai/">reading metadata carefully</a>.</li>
+</ul>
+
+<h2>6. Work out where it was taken</h2>
+<p>If no earlier copy names the place, the picture itself may. Look for signs, shop names, license plates, languages, road markings, distinctive buildings, mountains or coastlines. Search the distinctive ones, then compare with satellite and street-level views in <a href="https://www.google.com/maps" rel="noopener">Google Maps</a>. Shadows and the angle of the sun can narrow the time of day.</p>
+<p>These techniques are for verifying claims about places and events, not for finding where a private person lives or spends time.</p>
+
+{cta("image-provenance", "Need the earliest appearance of a photo, documented?",
+     "I search across engines and archives, put every match in date order with side-by-side crops, and report the earliest public appearance I could locate, with each source captured and dated.",
+     ("/services.html#images-identity", "See image & identity research"))}
+
+<h2>7. Say what you found, precisely</h2>
+<p>The honest conclusion is usually “earliest found”, not “original”:</p>
+<ul>
+  <li>“The earliest copy located was published on [date] at [URL], credited to [name].”</li>
+  <li>“The same image appears on [number] other listings with different business names, all dated later.”</li>
+  <li>“Searches in Google Lens, TinEye, Bing and Yandex on [date] found no copy earlier than [date].”</li>
+</ul>
+<p>Capture every page you rely on, with its URL and the date you viewed it, because matches disappear.</p>
+
+<h2>8. If the photo is yours</h2>
+<ol>
+  <li><strong>Document each use</strong> with captures, URLs and dates before you contact anyone.</li>
+  <li><strong>Ask the site to remove or credit it.</strong> Many uses are careless rather than malicious.</li>
+  <li><strong>Send a takedown notice</strong> to the hosting provider or platform under the <a href="https://www.copyright.gov/512/" rel="noopener">DMCA notice-and-takedown process</a>. Marketplaces and social networks have their own copyright report forms.</li>
+  <li><strong>Talk to a copyright attorney</strong> about licensing fees or a claim. In the US, registering the copyright matters before you can sue.</li>
+</ol>
+<p>If the copies are on lookalike sites using your business name, see <a href="/blog/typosquatting-lookalike-domains/">how to find and report lookalike domains</a>.</p>
+"""),
+
+dict(
     slug="is-this-photo-edited-or-ai",
     title="How to tell if a photo is edited or AI-generated",
     seo_title="How to tell if a photo is edited or AI-generated | LodgeOSINT",
@@ -55,7 +141,7 @@ dict(
   <li>If an earlier version exists without the object, person or text in question, you have found the edit.</li>
   <li>If it’s a stock photo, a product image from another site, or a well-known picture, you know where it came from.</li>
 </ul>
-<p>Crop to the main subject and search again if the full image finds nothing. (<a href="/blog/website-history-past-date/">How to check what a web page showed on an earlier date.</a>)</p>
+<p>Crop to the main subject and search again if the full image finds nothing. (<a href="/blog/find-original-source-of-image/">More on finding where a photo came from.</a>)</p>
 
 <h2>3. Read the metadata, carefully</h2>
 <p>Photos from cameras and phones usually carry EXIF metadata: camera model, date and time, sometimes location and the editing software used. Free tools such as <a href="https://exiftool.org/" rel="noopener">ExifTool</a> show it all.</p>
