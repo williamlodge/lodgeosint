@@ -25,6 +25,89 @@ def cta(service, title, text, sample=None):
 # ---------------------------------------------------------------------------------------------- posts ----
 POSTS = [
 dict(
+    slug="typosquatting-lookalike-domains",
+    title="Typosquatting and lookalike domains: how to find sites copying your brand",
+    seo_title="Typosquatting: find lookalike domains copying your brand | LodgeOSINT",
+    description="How to find typosquatting and lookalike domains using your brand, document them, and get them taken down through registrars, hosts, UDRP or counsel.",
+    keywords=["typosquatting", "cybersquatting", "lookalike domain", "brand impersonation", "impersonation scam",
+              "someone is using my company name", "fake website using my business name"],
+    date="2026-12-15",
+    service="brand-impersonation",
+    lede="A customer forwards an invoice from your company that you never sent, from a domain one letter off from yours. Here is how to find lookalike domains before customers do, document them, and take them down.",
+    faq=[
+        ("Is typosquatting illegal?",
+         "Registering a similar domain isn’t automatically illegal. Registering or using one in bad faith to profit from someone else’s trademark can be. In the US that is covered by the Anticybersquatting Consumer Protection Act, and internationally the UDRP gives trademark holders a faster dispute process. Whether a particular domain crosses the line is a question for a trademark attorney."),
+        ("How much does a UDRP complaint cost?",
+         "WIPO’s fee for one to five domains decided by a single panelist has been about US$1,500, and a three-member panel costs more. Check WIPO’s current fee schedule, and remember that attorney fees are separate. A UDRP can transfer or cancel the domain but doesn’t award money."),
+        ("Can I just buy the lookalike domains myself?",
+         "For the most obvious variants, yes. Many businesses register common misspellings and other endings of their name defensively. You can’t register every variant, which is why monitoring matters too."),
+    ],
+    body=lambda: f"""
+<p>Typosquatting means registering a domain that is a near-miss of a real one, so that people who mistype, misread or trust a familiar name end up somewhere else. The somewhere else might be ads, a competitor, a fake store, a login page that steals passwords, or an email account that sends your customers fake invoices. Cybersquatting is the broader term for registering a domain in bad faith to profit from someone else’s trademark.</p>
+
+<h2>1. Know what lookalikes look like</h2>
+<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th scope="col">Pattern</th><th scope="col">Example for <span class="mono">examplebakery.com</span></th></tr></thead>
+  <tbody>
+    <tr><td>Missing, doubled or swapped letter</td><td class="mono">exampelbakery.com, examplebakkery.com</td></tr>
+    <tr><td>Similar-looking characters</td><td class="mono">examp1ebakery.com, rn for m</td></tr>
+    <tr><td>Hyphens and added words</td><td class="mono">example-bakery.com, examplebakery-orders.com</td></tr>
+    <tr><td>Different ending</td><td class="mono">examplebakery.co, .shop, .net</td></tr>
+    <tr><td>Brand plus a trust word</td><td class="mono">examplebakery-support.com, login-examplebakery.com</td></tr>
+    <tr><td>Non-Latin lookalike letters</td><td>A Cyrillic “а” in place of a Latin “a”. It looks identical, and the real address starts with <span class="mono">xn--</span></td></tr>
+  </tbody>
+</table></div>
+
+<h2>2. Find the ones that already exist</h2>
+<ul>
+  <li><strong>Generate and check variants.</strong> The free, open-source <a href="https://github.com/elceef/dnstwist" rel="noopener">dnstwist</a> generates hundreds of permutations of your domain and checks which ones are registered, whether they have a website or a mail server, and how similar the page is to yours.</li>
+  <li><strong>Search the certificate logs.</strong> Most websites now get an HTTPS certificate, and every certificate is published in public logs. Search your brand name at <a href="https://crt.sh/" rel="noopener">crt.sh</a> to find new subdomains and domains that include it, often within hours of a fake site going up.</li>
+  <li><strong>Search the web for your brand.</strong> Search your business name, product names and phone number, and set up a Google Alert for them. Copied sites often reuse your text word for word, so search a distinctive sentence from your About page in quotes.</li>
+  <li><strong>Listen to customers and staff.</strong> Forwarded emails, odd invoices and “I paid but you never shipped” complaints are often the first sign.</li>
+</ul>
+
+<h2>3. Sort what you find</h2>
+<p>Not every similar domain is a threat. For each one, note:</p>
+<ul>
+  <li><strong>Is it registered and live?</strong> A parked page with ads is a nuisance. A copy of your site or a login page is urgent.</li>
+  <li><strong>Can it send email?</strong> A lookalike with mail (MX) records can send invoices and password resets in your name. DMARC on your own domain stops exact spoofing of your address, but it does nothing about a lookalike domain.</li>
+  <li><strong>When was it registered?</strong> Check <a href="https://lookup.icann.org/" rel="noopener">ICANN Lookup</a>. A domain registered last week that copies your site is a different matter from one a stranger has owned since 2009.</li>
+  <li><strong>Who might hold it?</strong> Some lookalikes belong to an unrelated business with a similar name. That is a trademark question, not a scam.</li>
+</ul>
+<p>Don’t sign in, download files or enter details on a suspicious page. Services such as <a href="https://urlscan.io/" rel="noopener">urlscan.io</a> let you see what a page shows without visiting it yourself.</p>
+
+<h2>4. Document it before you report it</h2>
+<p>Takedown requests move faster with evidence, and the site may vanish once it’s reported. For each domain, save:</p>
+<ul>
+  <li>full-page captures with the address and date visible, plus an independent copy using the Wayback Machine’s <a href="https://web.archive.org/save" rel="noopener">Save Page Now</a> (<a href="/blog/website-history-past-date/">how to capture pages properly</a>);</li>
+  <li>the registration data: registrar, creation date and nameservers;</li>
+  <li>any emails it sent, with full headers;</li>
+  <li>a side-by-side of your genuine page and the copy, showing the copied logo, text or photos.</li>
+</ul>
+
+{cta("brand-impersonation", "Someone is using your name, logo or photos?",
+     "I find where your brand, text and images are being used, document each instance with URLs, captures and registration data, and organize it for the registrar, the platform or your counsel.",
+     ("/services.html#images-identity", "See brand & identity research"))}
+
+<h2>5. Report it to the right place</h2>
+<ol>
+  <li><strong>Phishing and fake login pages:</strong> report to <a href="https://safebrowsing.google.com/safebrowsing/report_phish/" rel="noopener">Google Safe Browsing</a>, which warns Chrome users, and to the Anti-Phishing Working Group at reportphishing@apwg.org.</li>
+  <li><strong>The registrar:</strong> the abuse contact appears in the ICANN Lookup result. Registrars act fastest on clear phishing, malware and fraud.</li>
+  <li><strong>The hosting provider:</strong> find it from the site’s IP address, and send the same evidence to its abuse address.</li>
+  <li><strong>Payment and platform providers:</strong> if the fake store takes card payments or advertises on social media, report it to those companies too.</li>
+  <li><strong>Trademark disputes:</strong> when the domain isn’t clearly fraudulent but uses your trademark in bad faith, a trademark attorney can file a UDRP complaint. It can transfer or cancel the domain, but doesn’t award money. A lawsuit under the Anticybersquatting Consumer Protection Act is the other route.</li>
+</ol>
+
+<h2>6. Reduce the next one</h2>
+<ul>
+  <li>Register the most obvious misspellings and endings of your main domain, and point them at your real site.</li>
+  <li>Publish SPF, DKIM and a DMARC policy on your domain, and tell customers which domain your invoices come from.</li>
+  <li>Re-run the domain and certificate checks every month or two. New lookalikes appear all the time.</li>
+</ul>
+<p>Customers already paying a lookalike store? Send them <a href="/blog/is-this-website-legit/">the 10-minute website check</a>.</p>
+"""),
+
+dict(
     slug="who-owns-an-llc",
     title="Who owns an LLC? How to find the people behind a company",
     seo_title="Who owns an LLC? How to find the owner of a company | LodgeOSINT",
@@ -384,7 +467,7 @@ dict(
 <p>Most fake stores fail several of these checks at once. One failed check isn’t proof of a scam, but three or four should stop you.</p>
 
 <h2>1. Read the address bar</h2>
-<p>Check the exact spelling. Lookalike domains swap letters (rn for m), add words (“-official”, “-outlet”) or use a different ending (.shop or .co instead of .com). If you reached the store through an ad or a text message, type the brand’s address yourself and compare.</p>
+<p>Check the exact spelling. Lookalike domains swap letters (rn for m), add words (“-official”, “-outlet”) or use a different ending (.shop or .co instead of .com). If you reached the store through an ad or a text message, type the brand’s address yourself and compare. (<a href="/blog/typosquatting-lookalike-domains/">More on lookalike domains</a>.)</p>
 
 <h2>2. Check how old the domain is</h2>
 <p>Search the domain at <a href="https://lookup.icann.org/" rel="noopener">ICANN Lookup</a> and read the creation date. A store that claims decades of history on a domain registered a few months ago is a red flag. Then open the domain in the <a href="https://web.archive.org/" rel="noopener">Wayback Machine</a>: a “family business since 1985” with no archived pages before this year deserves questions.</p>

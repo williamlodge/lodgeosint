@@ -296,3 +296,6 @@ ins{background:rgba(212,255,0,.55);text-decoration:none}
 @media(max-width:1100px){.career-list{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.career-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.career-list li{transition:none}.career-list li:hover{transform:none}}
+.post-body table.tbl{min-width:0}
+.post-body .tbl td{padding-right:14px}
+.post-body .tbl .mono{overflow-wrap:anywhere;font-size:13.5px}
