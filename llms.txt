@@ -11,6 +11,7 @@
 - [Privacy & Trust](https://lodgeosint.com/privacy.html)
 
 ## Guides
+- [OSINT researcher or private investigator: which do you need?](https://lodgeosint.com/blog/osint-researcher-vs-private-investigator/): The difference between OSINT research and a licensed private investigator, what each can and can’t do, how to check a Colorado PI license, and who to hire.
 - [Did my SEO agency actually build the backlinks? How to check](https://lodgeosint.com/blog/backlink-audit-seo-agency/): How to check the backlinks in your SEO agency’s report: is each link live, does it point to you, is it followed and indexed, and is the site a link farm?
 - [How to check your digital footprint, and what you can remove](https://lodgeosint.com/blog/digital-footprint-check/): How to check your digital footprint: search yourself, find people-search listings, check breaches and old accounts, and what you can actually get removed.
 - [Are screenshots enough? How to capture web evidence others can verify](https://lodgeosint.com/blog/are-screenshots-enough-evidence/): Why screenshots get challenged, and how to capture web pages, social posts and texts so others can verify them: URLs, archives, hashes and a collection log.

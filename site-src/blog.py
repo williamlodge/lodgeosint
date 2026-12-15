@@ -25,6 +25,79 @@ def cta(service, title, text, sample=None):
 # ---------------------------------------------------------------------------------------------- posts ----
 POSTS = [
 dict(
+    slug="osint-researcher-vs-private-investigator",
+    title="OSINT researcher or private investigator: which do you need?",
+    seo_title="OSINT researcher vs private investigator: which to hire | LodgeOSINT",
+    description="The difference between OSINT research and a licensed private investigator, what each can and can’t do, how to check a Colorado PI license, and who to hire.",
+    keywords=["osint investigator", "osint researcher", "digital investigator", "private investigator online",
+              "social media investigator", "do i need a private investigator", "osint vs private investigator"],
+    date="2026-12-15",
+    service="other",
+    lede="Some questions can be answered from public records and the open web. Others need someone in the field, a licensed professional or a lawyer. Here is how to tell which you have, before you pay anyone.",
+    faq=[
+        ("What is OSINT research?",
+         "OSINT stands for open-source intelligence: information gathered from publicly available sources such as websites, archives, public records, business filings, social media that is visible to the public, and published images. Good OSINT work records where each finding came from, so someone else can check it."),
+        ("Is William Lodge a private investigator?",
+         "No. I’m an OSINT researcher, not a licensed private investigator. I work from public sources and material clients are authorized to share, and I’ll tell you when a question needs a licensed investigator instead, for example surveillance or locating a person."),
+        ("How do I check whether a Colorado private investigator is licensed?",
+         "Colorado issues private investigator licenses through the Department of Regulatory Agencies (DORA). Ask for the license number and look it up in DORA’s online license lookup before you hire."),
+    ],
+    body=lambda: f"""
+<p>“Investigator” covers a lot of different work. Hiring the wrong kind of help wastes money, and some work legally needs a particular kind of professional. This guide explains the differences plainly. To be clear from the start: <strong>I’m an OSINT researcher, not a licensed private investigator.</strong></p>
+
+<h2>The short answer</h2>
+<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th scope="col">If you need to…</th><th scope="col">Usually ask</th></tr></thead>
+  <tbody>
+    <tr><td>Check a business, website, seller or vendor before you pay</td><td>OSINT researcher</td></tr>
+    <tr><td>Document what a website, listing or post said, and when</td><td>OSINT researcher</td></tr>
+    <tr><td>Trace where a photo or claim first appeared</td><td>OSINT researcher</td></tr>
+    <tr><td>Organize documents into a timeline for your attorney</td><td>OSINT researcher or paralegal</td></tr>
+    <tr><td>Watch someone, follow them, or find where a person is</td><td>Licensed private investigator</td></tr>
+    <tr><td>Interview witnesses or serve legal papers</td><td>Licensed private investigator or process server</td></tr>
+    <tr><td>Recover data from a phone or computer</td><td>Digital forensics examiner</td></tr>
+    <tr><td>Screen a job applicant or tenant</td><td>FCRA-compliant background screening company</td></tr>
+    <tr><td>Decide what to do in a dispute or lawsuit</td><td>Attorney, who may hire any of the above</td></tr>
+  </tbody>
+</table></div>
+
+<h2>What OSINT research is</h2>
+<p>Open-source intelligence (OSINT) research answers questions from information anyone could lawfully access: websites and their archived versions, domain and hosting records, business filings, court and property records, licensing databases, published images, and public social media. What you pay for is knowing where to look, how to read what you find, and how to document it so others can check it: sources, dates, captures and clear limits on what the evidence shows.</p>
+<p>It works well for questions about businesses, websites, online content and records. It is done remotely and can usually be scoped and priced up front.</p>
+
+<h2>What a licensed private investigator does</h2>
+<p>Private investigators handle work that happens in the physical world or involves people directly: surveillance, locating people, interviewing witnesses, background investigations for legal matters and, in some cases, testifying about what they observed. Many have access to commercial data services that are restricted to licensed professionals with a permitted purpose, and they work under state licensing rules.</p>
+<p>In Colorado, private investigator licenses are issued by the Department of Regulatory Agencies, and only license holders may call themselves licensed private investigators. Before hiring, ask for the license number and check it in <a href="https://apps2.colorado.gov/dora/licensing/lookup/licenselookup.aspx" rel="noopener">DORA’s license lookup</a>. In other states, check that state’s licensing board.</p>
+
+<h2>Two other specialists people confuse with both</h2>
+<ul>
+  <li><strong>Digital forensics examiners</strong> work on devices: imaging a phone or laptop, recovering deleted files, analyzing metadata in a way that holds up to scrutiny. OSINT research doesn’t touch devices.</li>
+  <li><strong>Background screening companies</strong> run checks for hiring, renting and credit decisions. Those checks are regulated by the federal Fair Credit Reporting Act, which sets rules on consent, accuracy and disputes. Use an FCRA-compliant screening company for them, not an OSINT researcher or a general web search.</li>
+</ul>
+
+<h2>What I do and don’t do</h2>
+<p>I research websites, businesses, images and public records, and document what I find with dated sources. From my <a href="/services.html#what-i-dont-do">services page</a>: “No doxxing or finding private people’s home details, no live tracking, no getting into private accounts, and no screening people for jobs, housing or credit. I work from public sources and material you’re authorized to share.” If your question needs a licensed investigator, a forensic examiner or an attorney, I’ll say so before you pay anything.</p>
+
+{cta("other", "Not sure which kind of help your question needs?",
+     "Describe it in your own words. I’ll tell you whether it can be answered from public sources, what it would cost, and if it can’t, what kind of professional to look for. There’s no charge for that answer.",
+     ("/samples/", "See sample reports"))}
+
+<h2>Questions to ask anyone you hire</h2>
+<ul>
+  <li>What exactly will you deliver, and how will I be able to check it?</li>
+  <li>Which sources and methods will you use, and which won’t you use?</li>
+  <li>Are you licensed for this work in my state, and what is your license number?</li>
+  <li>Is the price fixed, or hourly with a cap?</li>
+  <li>How do you handle my information, and how long do you keep it?</li>
+  <li>Is there anything you would refuse to do? A good professional has a clear answer.</li>
+</ul>
+<p>Be wary of anyone who promises to get into someone’s private accounts, phone records or messages. That work is generally unlawful, and anything gathered that way can damage your position. For legal matters, talk to your attorney first; they often hire and direct the specialists themselves.</p>
+
+<h2>When to use both</h2>
+<p>The kinds of work fit together. Public-source research often comes first because it is quicker and cheaper: it can confirm a company’s history, document online statements and narrow down what is still unknown. A licensed investigator or attorney can then pick up the parts that need fieldwork or legal process, starting from a documented file instead of from scratch. See the <a href="/blog/case-timeline-template/">case timeline guide</a> for how to hand that file over.</p>
+"""),
+
+dict(
     slug="backlink-audit-seo-agency",
     title="Did my SEO agency actually build the backlinks? How to check",
     seo_title="Backlink audit: did your SEO agency build the links? | LodgeOSINT",
@@ -391,7 +464,7 @@ dict(
 
 <h2>6. Work out where it was taken</h2>
 <p>If no earlier copy names the place, the picture itself may. Look for signs, shop names, license plates, languages, road markings, distinctive buildings, mountains or coastlines. Search the distinctive ones, then compare with satellite and street-level views in <a href="https://www.google.com/maps" rel="noopener">Google Maps</a>. Shadows and the angle of the sun can narrow the time of day.</p>
-<p>These techniques are for verifying claims about places and events, not for finding where a private person lives or spends time.</p>
+<p>These techniques are for verifying claims about places and events, not for finding where a private person lives or spends time. Finding private people’s home details is on my list of <a href="/services.html#what-i-dont-do">things I don’t do</a>.</p>
 
 {cta("image-provenance", "Need the earliest appearance of a photo, documented?",
      "I search across engines and archives, put every match in date order with side-by-side crops, and report the earliest public appearance I could locate, with each source captured and dated.",

@@ -324,7 +324,7 @@ def services_page():
   </div>
 </header>
 {''.join(cats)}
-<div class="callout" style="margin:10px 0 18px">
+<div class="callout" id="what-i-dont-do" style="margin:10px 0 18px">
   <h3>What I don’t do</h3>
   <p>No doxxing or finding private people’s home details, no live tracking, no getting into private accounts, and no screening people for jobs, housing or credit. I work from public sources and material you’re authorized to share.</p>
 </div>
