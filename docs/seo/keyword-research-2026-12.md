@@ -221,7 +221,7 @@ Every post links to a sample report and to one or two sibling guides.
 | # | Working title | Primary keywords | Service | Why this order |
 |---|---|---|---|---|
 | 4 | ✅ **Published 2026-12-15:** [Is this company legit? How to check a business before you pay a deposit](https://lodgeosint.com/blog/is-this-company-legit/) | is this company legit (14,800, **KD 0**), how to check if a business is legit (880), business background check (590, $52 CPC) | vendor-verification | Huge volume at KD 0, and close to the deposit-check service |
-| 5 | Vendor due diligence checklist for small businesses | vendor due diligence (260, KD 4, **$39.59**), vendor risk assessment (260, KD 15), vendor verification (90, $30) | vendor-verification, contact-verification | Highest commercial value per visitor |
+| 5 | ✅ **Published 2026-12-15:** [Vendor due diligence checklist for small businesses](https://lodgeosint.com/blog/vendor-due-diligence-checklist/) | vendor due diligence (260, KD 4, **$39.59**), vendor risk assessment (260, KD 15), vendor verification (90, $30) | vendor-verification, contact-verification | Highest commercial value per visitor |
 | 6 | Who owns an LLC? How to find the people behind a company | who owns an llc (1,600, **KD 0**), find owner of llc (260), how to find out who owns a company (210) | company-history | KD 0 with steady volume; reuses William's Colorado SOS know-how |
 | 7 | Typosquatting and lookalike domains: how to find sites copying your brand | typosquatting (4,400, KD 17), cybersquatting (1,600), brand impersonation ($36), impersonation scam (320) | brand-impersonation | Business owners with budgets; CPC shows buyers |
 | 8 | How to file a Colorado Open Records Act (CORA) request | cora request colorado (210), open records request (2,400, KD 21), colorado open records request, public records request template | records-request | William has filed one himself (first-hand experience); local authority |
@@ -235,7 +235,7 @@ Every post links to a sample report and to one or two sibling guides.
 
 ### Supporting moves
 
-- **Cadence:** publishing 2 posts a month finishes the 11 remaining posts by about June 2027. Refresh each post's date only when its content changes.
+- **Cadence:** publishing 2 posts a month finishes the 10 remaining posts by about May 2027. Refresh each post's date only when its content changes.
 - **Cross-linking with OSINTCompass:** add a "Want it documented?" box to the matching OSINTCompass guides (archive-web-page-as-evidence, verify-image-authenticity, is-this-website-legit) that links to the new LodgeOSINT posts, and have each post link back to the related free OSINTCompass tool page.
 - **LinkedIn:** post each guide with a short first-person note. The new share image now appears in the preview.
 - **Measure:** use GSC impressions per post at 30 and 60 days. Posts at positions 8–20 get a content refresh before new posts are written.

@@ -25,6 +25,110 @@ def cta(service, title, text, sample=None):
 # ---------------------------------------------------------------------------------------------- posts ----
 POSTS = [
 dict(
+    slug="vendor-due-diligence-checklist",
+    title="Vendor due diligence checklist for small businesses",
+    seo_title="Vendor due diligence checklist for small businesses | LodgeOSINT",
+    description="A practical vendor due diligence checklist: identity, tax ID, sanctions, licenses, insurance, payment controls, data access and reputation, scaled to the risk.",
+    keywords=["vendor due diligence", "vendor due diligence checklist", "vendor risk assessment", "vendor verification",
+              "third party due diligence", "supplier verification", "how to vet a vendor"],
+    date="2026-12-15",
+    service="vendor-verification",
+    lede="Big companies have vendor-risk teams. Small businesses have an owner and an inbox. This is a checklist sized for the second case: what to check before you sign, where to check it, and what should make you stop.",
+    faq=[
+        ("What’s the difference between vendor due diligence and a vendor risk assessment?",
+         "The risk assessment decides how much checking a vendor needs, based on what it could cost you if things go wrong. Due diligence is the checking itself. Do the assessment first, so a one-off supply order doesn’t get the same work as a vendor that holds your customer data."),
+        ("Does a small business need to screen vendors against sanctions lists?",
+         "US law prohibits US persons, including small businesses, from dealing with sanctioned parties. OFAC doesn’t prescribe one screening program for every business, but searching an overseas vendor’s name in OFAC’s free Sanctions List Search takes a minute and is a sensible safeguard."),
+        ("How long does vendor due diligence take?",
+         "For a low-risk vendor, under an hour with this checklist. For a high-risk vendor (large prepayments, access to your systems or data, or an overseas supplier), plan on a few days, mostly spent waiting for documents and callbacks."),
+    ],
+    body=lambda: f"""
+<p>The point of vendor due diligence isn’t paperwork. It is making sure that, before money or data leaves your business, the vendor is who it says it is, can legally do the work, and won’t leave you exposed if something goes wrong. For one-off purchases, <a href="/blog/is-this-company-legit/">the deposit check</a> is enough. This checklist is for vendors you’ll rely on.</p>
+
+<h2>Step 1: Decide how much checking each vendor needs</h2>
+<p>A vendor risk assessment can be one honest question: <strong>what is the worst realistic outcome if this vendor fails, disappears or turns out to be fake?</strong> Then sort vendors into three tiers.</p>
+<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th scope="col">Tier</th><th scope="col">Typical vendor</th><th scope="col">What to check</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Low</strong></td><td>Small or one-time purchases, paid by card</td><td>Identity, contact channel, payee name</td></tr>
+    <tr><td><strong>Medium</strong></td><td>Recurring supplier, moderate spend, deposits</td><td>Everything in sections 1–5 below</td></tr>
+    <tr><td><strong>High</strong></td><td>Large prepayments, overseas suppliers, anyone with access to your systems, customer data or money</td><td>The full checklist, documented, and repeated at renewal</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Step 2: Run the checklist</h2>
+
+<h3 class="q">1. Identity and registration</h3>
+<ul>
+  <li>Get a completed <strong>Form W-9</strong> from US vendors. If you file 1099s, the IRS’s free <a href="https://www.irs.gov/tax-professionals/taxpayer-identification-number-tin-matching" rel="noopener">TIN Matching</a> service (through IRS e-Services, for eligible payers) confirms that the name and tax ID match IRS records.</li>
+  <li>Look the legal name up in the <strong>secretary of state</strong> registry where the vendor is formed. Check status, formation date, trade names and recent changes. In Colorado, use the <a href="https://www.sos.state.co.us/biz/BusinessEntityCriteriaExt.do" rel="noopener">Secretary of State business database</a>.</li>
+  <li>Confirm the name on the W-9, the contract and the bank account all match.</li>
+</ul>
+<p>Don’t expect a public list of owners. US companies are not required to report their beneficial owners to FinCEN, and state filings often name only an agent. (<a href="/blog/who-owns-this-website/">What public records can show about who runs a business</a>.)</p>
+
+<h3 class="q">2. Sanctions and exclusions</h3>
+<ul>
+  <li>Search overseas vendors, and their owners if you know them, in OFAC’s <a href="https://sanctionssearch.ofac.treas.gov/" rel="noopener">Sanctions List Search</a>.</li>
+  <li>If you work on federal contracts, check the vendor against the exclusions list on <a href="https://sam.gov/" rel="noopener">SAM.gov</a>.</li>
+</ul>
+
+<h3 class="q">3. Licenses and insurance</h3>
+<ul>
+  <li>Verify every license the work requires, with the agency that issues it, not from a number on a quote.</li>
+  <li>Ask for a certificate of insurance showing the coverage your contract requires. If you need to be named as an additional insured, ask for that too.</li>
+  <li>Call the agent or insurer named on the certificate to confirm the policy is active. From my years co-owning an insurance agency: a certificate only shows coverage on the day it was printed.</li>
+</ul>
+
+<h3 class="q">4. Financial and legal history</h3>
+<ul>
+  <li>Search the vendor’s state UCC filings for liens. In Colorado, the Secretary of State runs a separate UCC search.</li>
+  <li>Search court records in the counties where it operates for judgments, collections suits and contract disputes.</li>
+  <li>Ask for two references from clients like you, and call them.</li>
+</ul>
+
+<h3 class="q">5. Contact and payment controls</h3>
+<ul>
+  <li>Record the vendor’s phone number <strong>from an independent source</strong>, such as its official website or state filing, when you onboard it.</li>
+  <li>Make a rule: any change to bank details is confirmed by calling that recorded number, never a number in the request. The FBI’s Internet Crime Complaint Center has warned repeatedly about payment-change fraud that uses real vendors’ names.</li>
+  <li>Check the vendor’s email domain. A lookalike domain, or one registered recently (search it at <a href="https://lookup.icann.org/" rel="noopener">ICANN Lookup</a>), is a reason to stop.</li>
+</ul>
+
+<h3 class="q">6. Data and system access (high tier)</h3>
+<ul>
+  <li>Write down exactly which data or systems the vendor will touch, and give it no more access than the job needs.</li>
+  <li>Ask how it protects that data: where it’s stored, who can access it, and whether it uses multi-factor authentication. Ask for a security report such as a SOC 2 if it has one.</li>
+  <li>Search the vendor’s name with “breach” and “data incident” in the news.</li>
+</ul>
+
+<h3 class="q">7. Reputation and online footprint</h3>
+<ul>
+  <li>Search the name with “complaint”, “lawsuit” and “scam”, and check the Better Business Bureau and your state attorney general’s consumer complaints.</li>
+  <li>Open the vendor’s website in the <a href="https://web.archive.org/" rel="noopener">Wayback Machine</a>. Look for name changes, a new address, or a history much shorter than claimed. (<a href="/blog/website-history-past-date/">How to read a website’s history</a>.)</li>
+  <li>Reverse-search a few portfolio or product photos to make sure the work is really theirs.</li>
+</ul>
+
+<h3 class="q">8. Contract basics</h3>
+<p>Before you sign, make sure the contract covers the scope, the payment schedule, insurance requirements, data handling and how either side can end the agreement. Have your attorney review contracts for high-tier vendors.</p>
+
+{cta("vendor-verification", "Want the checks done and documented?",
+     "I run the public-record side of vendor due diligence: state filings, trade names, licenses, liens and court indexes, contact channels and online history. You get a dated written summary you can keep in the vendor file.",
+     ("/services.html#businesses-vendors", "See business & vendor checks"))}
+
+<h2>Step 3: Keep a record and check again</h2>
+<p>Write down what you checked, where, and on what date, with a link or a saved copy. A short note in the vendor file (“SOS good standing, checked 15 Dec 2026; COI confirmed by phone with the agent”) protects you later and makes the next review quicker.</p>
+<p>Re-check high-tier vendors at each renewal, and any vendor whose name, address, ownership or bank details change. Most of the risk shows up in those changes.</p>
+
+<h2>Red flags that should stop the process</h2>
+<ul>
+  <li>The names on the W-9, the contract and the bank account don’t match</li>
+  <li>The entity is dissolved or delinquent, or was formed recently despite a claimed long history</li>
+  <li>A license or insurance policy can’t be confirmed with the issuer</li>
+  <li>Pressure to skip checks, pay early, or pay a new or personal account</li>
+  <li>The vendor won’t say who will have access to your data</li>
+</ul>
+"""),
+
+dict(
     slug="is-this-company-legit",
     title="Is this company legit? How to check a business before you pay a deposit",
     seo_title="Is this company legit? Check a business before you pay | LodgeOSINT",
@@ -111,7 +215,7 @@ dict(
   <li>A last-minute email changing the bank details</li>
   <li>Portfolio photos that appear on other companies’ websites</li>
 </ul>
-<p>If a check turns up something you can’t explain, or the business’s history involves name changes and transferred brands, see <a href="/services.html#businesses-vendors">businesses and vendors</a>. A dated filing history is often the fastest way to settle it.</p>
+<p>Hiring a vendor your business will rely on for months? Use the <a href="/blog/vendor-due-diligence-checklist/">vendor due diligence checklist</a>. If a check turns up something you can’t explain, or the business’s history involves name changes and transferred brands, see <a href="/services.html#businesses-vendors">businesses and vendors</a>. A dated filing history is often the fastest way to settle it.</p>
 """),
 
 dict(
