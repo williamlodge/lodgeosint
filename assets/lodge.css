@@ -301,3 +301,9 @@ ins{background:rgba(212,255,0,.55);text-decoration:none}
 .post-body .tbl .mono{overflow-wrap:anywhere;font-size:13.5px}
 .post-body a.btn-solid{color:var(--paper)}
 .post-body a.btn-solid:hover{color:var(--ink)}
+
+.price-strip{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(16px,2.5vw,28px);padding:18px clamp(18px,2.5vw,28px);border:1px dashed rgba(240,240,240,.35)}
+.price-strip .pn{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#f0f0f0}
+.price-strip p{font-size:14.5px;color:var(--w1);margin-top:6px}
+.price-strip .btn{flex:none;border-color:rgba(240,240,240,.6);color:#f0f0f0}
+@media(max-width:700px){.price-strip{flex-direction:column;align-items:flex-start}}

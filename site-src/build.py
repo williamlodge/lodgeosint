@@ -143,11 +143,11 @@ def examples_json():
 
 def nine_card():
     if NINE_DOLLAR_OPEN:
-        return """<div class="price-card"><div class="pn">Username Report (automated)</div><div class="pv">$5 <small>fixed</small></div>
-        <p>One username checked across 60 curated sites, delivered as a dated PDF. No human review. Pay once at checkout.</p>
-        <a class="btn" href="/username-report.html">See the $5 Username Report</a></div>"""
-    return """<div class="price-card"><div class="pn">Username Report (automated) · coming soon</div><div class="pv">$5 <small>soon</small></div>
-        <p>One username checked across 60 curated sites, delivered as a dated PDF, without a person reviewing it. Not open for orders yet.</p>
+        return """<div class="price-strip"><div><span class="pn">Automated · Username Report · $5</span>
+        <p>One username checked across 60 curated sites and emailed as a dated PDF. Software only, no human review. Pay once at checkout.</p></div>
+        <a class="btn" href="/username-report.html">See the $5 report</a></div>"""
+    return """<div class="price-strip"><div><span class="pn">Automated · Username Report · $5 · coming soon</span>
+        <p>One username checked across 60 curated sites, delivered as a dated PDF, without a person reviewing it. Not open for orders yet.</p></div>
         <a class="btn" href="/username-report.html">What it will include</a></div>"""
 
 
@@ -237,19 +237,25 @@ def home():
     </div>
     <div class="prices">
       <div class="price-card hot">
-        <div class="pn">Focused question</div>
-        <div class="pv">from $95</div>
-        <p>One clear question about one website, business, image or record. I confirm the exact price and turnaround in writing before you pay.</p>
+        <div class="pn">Focused Research Check</div>
+        <div class="pv"><small>from</small> $95</div>
+        <p>One narrow question, such as “What did this warranty page say when I bought the product?” A concise written answer with dated sources and any gaps.</p>
         <a class="btn btn-lime" href="/request.html">Ask for a quote</a>
       </div>
       <div class="price-card">
-        <div class="pn">Larger project</div>
-        <div class="pv">Quoted</div>
-        <p>Several sites, a chronology, a records review or an exhibit set. You get a written scope and a fixed price for that scope.</p>
+        <div class="pn">Documented Assessment</div>
+        <div class="pv"><small>from</small> $295</div>
+        <p>One defined issue that needs several sources compared, such as “What connects these two websites?” A written report with a chronology, exhibits, findings and what remains uncertain. <a href="/samples/two-websites.html" style="color:inherit">See a fictional example</a>.</p>
+        <a class="btn" href="/request.html">Request an assessment</a>
+      </div>
+      <div class="price-card">
+        <div class="pn">Extended Research Project</div>
+        <div class="pv">Custom <small>fixed quote</small></div>
+        <p>A larger record set, several entities, or follow-up research with counsel. We agree on the questions, deliverables, fee and turnaround before work begins.</p>
         <a class="btn" href="/request.html?service=other">Describe the project</a>
       </div>
-      {nine_card()}
     </div>
+    {nine_card()}
     <p class="price-note">Custom work is paid by a Stripe invoice after you approve the scope. I never ask for card details on this site.</p>
   </div>
 </section>
@@ -321,7 +327,7 @@ def services_page():
   <div>
     <div class="eyebrow">Services · William Lodge LLC</div>
     <h1 style="font-size:clamp(2.5rem,5.6vw,5rem)">What people <span class="u">ask me</span> to document.</h1>
-    <p class="lede">Each example shows a kind of question and what I’d deliver, subject to feasibility. Tap one to open the request form with it filled in, then edit it to fit. Focused questions start at $95; I quote every job before you pay.</p>
+    <p class="lede">Each example shows a kind of question and what I’d deliver, subject to feasibility. Tap one to open the request form with it filled in, then edit it to fit. Focused research checks start at $95 and documented assessments at $295. I quote every job before you pay.</p>
     <nav class="svc-index" aria-label="Service categories">{jump}<a href="/request.html?service=other">Describe something else</a></nav>
   </div>
 </header>
@@ -359,7 +365,7 @@ def request_page():
       {intake_form("req")}
     </div>
     <aside>
-      <div class="aside-box"><h3>How it works</h3><ul><li>William checks whether the question can be answered.</li><li>He replies with a scope, price and turnaround estimate. Focused questions start at $95.</li><li>If you go ahead, Stripe emails you an invoice you can pay by card. No card details are collected on this site.</li></ul></div>
+      <div class="aside-box"><h3>How it works</h3><ul><li>William checks whether the question can be answered.</li><li>He replies with a scope, price and turnaround estimate. Focused research checks start at $95; documented assessments at $295.</li><li>If you go ahead, Stripe emails you an invoice you can pay by card. No card details are collected on this site.</li></ul></div>
       <div class="aside-box"><h3>How the work is done</h3><p><a href="/method.html">The Lodge OSINT Method</a> · <a href="/samples/two-websites.html">a fictional demonstration</a></p></div>
       <div class="aside-box"><h3>Not on the menu</h3><p>No doxxing, no private-account access, no location tracking and no screening for jobs, housing or credit.</p></div>
       <div class="aside-box"><h3>Privacy</h3><p>Your question goes to William and is stored on our server, not in analytics or ad tools. <a href="/privacy.html">Privacy &amp; Trust</a></p></div>
@@ -559,7 +565,7 @@ def llms_txt():
              "Factual research, not legal advice or representation. No doxxing, tracking or private-account access.", "",
              "## Hire research",
              f"- [Services]({SITE}/services.html): example questions in six categories",
-             f"- [Start a research request]({SITE}/request.html): scope and price are confirmed in writing before work starts; focused questions from $95",
+             f"- [Start a research request]({SITE}/request.html): scope and price are confirmed in writing before work starts; focused research checks from $95, documented assessments from $295, larger projects by fixed quote",
              f"- [The Lodge OSINT Method]({SITE}/method.html): five stages; every claim labeled documented, supported inference or unresolved",
              f"- [Sample reports]({SITE}/samples/): fictional, labeled examples",
              f"- [About William Lodge]({SITE}/about.html): career including 12 years managing audiovisual technology at Cox Enterprises; LinkedIn {LINKEDIN}",
