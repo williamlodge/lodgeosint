@@ -14,6 +14,10 @@ LIME = (212, 255, 0)
 GREY = (110, 118, 112)
 WHITE = (255, 255, 255)
 
+ASSETS = Path(__file__).resolve().parent / "assets"
+LOCKUP_SVG = ASSETS / "report-lockup.svg"
+LOCKUP_PNG = ASSETS / "report-lockup.png"
+
 FOOTER = "Defensive OSINT - authorized use only  |  account existence != identity  |  lodgeosint.com"
 
 
@@ -71,10 +75,19 @@ class ReportPDF(FPDF):
         self.set_fill_color(*INK)
         self.rect(0, 14, self.w, 1.2, style="F")
 
-        self.set_y(30)
-        self.set_font("helvetica", "B", 11)
-        self.cell(0, 6, "L O D G E O S I N T")
-        self.ln(10)
+        # Brand kit 2026-12-15: report-cover lockup ("Lodge OSINT" + "Research by William Lodge").
+        # Vector SVG first; the transparent PNG is the fallback; plain text if both fail.
+        lw = 74
+        try:
+            self.image(str(LOCKUP_SVG), x=self.l_margin, y=25, w=lw)
+        except Exception:  # noqa: BLE001
+            try:
+                self.image(str(LOCKUP_PNG), x=self.l_margin, y=25, w=lw)
+            except Exception:  # noqa: BLE001
+                self.set_xy(self.l_margin, 30)
+                self.set_font("helvetica", "B", 11)
+                self.cell(0, 6, "Lodge OSINT  -  Research by William Lodge")
+        self.set_y(25 + lw * 395 / 1200 + 6)
 
         self.set_font("helvetica", "", 9)
         self.set_text_color(*GREY)
