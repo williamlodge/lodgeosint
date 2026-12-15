@@ -25,6 +25,96 @@ def cta(service, title, text, sample=None):
 # ---------------------------------------------------------------------------------------------- posts ----
 POSTS = [
 dict(
+    slug="are-screenshots-enough-evidence",
+    title="Are screenshots enough? How to capture web evidence others can verify",
+    seo_title="Are screenshots admissible? Capture web evidence properly | LodgeOSINT",
+    description="Why screenshots get challenged, and how to capture web pages, social posts and texts so others can verify them: URLs, archives, hashes and a collection log.",
+    keywords=["are screenshots admissible in court", "screenshots as evidence", "chain of custody digital evidence",
+              "web page capture", "how to preserve social media evidence", "how to save text messages for court"],
+    date="2026-12-15",
+    service="capture-today",
+    lede="A screenshot is the first thing most people save, and the easiest thing for the other side to question. Here is how to capture web pages, social media posts and messages so that someone else can check what you saved and when.",
+    faq=[
+        ("Are screenshots admissible in court?",
+         "Often, but not automatically. In US courts, evidence generally has to be authenticated: someone has to show it is what it claims to be, often a person who saw the page and can say the screenshot accurately shows it. A screenshot with a URL, date, independent archive copy and collection note is much easier to stand behind than a cropped image. Whether a particular capture will be admitted is for the court, so ask your attorney."),
+        ("What is chain of custody for digital evidence?",
+         "A record of where a file came from, who has handled it and whether it has changed. For most people that means keeping the original files unedited, recording when and how each was collected, and listing a hash (a digital fingerprint) for each file so any later change can be detected."),
+        ("Can I just forward the screenshots to my lawyer?",
+         "Send them, but keep the originals and the device they came from too. Forwarding through chat apps can compress images and strip information. Ask your attorney how they want evidence delivered."),
+    ],
+    body=lambda: f"""
+<p>This is a practical guide to collecting information carefully, not legal advice. Whether something is admitted as evidence depends on the court, the case and the rules that apply, and your attorney is the person to decide that.</p>
+
+<h2>1. Why screenshots get challenged</h2>
+<p>A screenshot is a picture of a screen. Anyone can edit one in seconds, and a cropped image usually leaves out the address, the date, who posted it and what surrounded it. In US federal courts, <a href="https://www.law.cornell.edu/rules/fre/rule_901" rel="noopener">Federal Rule of Evidence 901</a> requires evidence to be authenticated, meaning enough to support a finding that it is what you say it is. Colorado’s rules follow the same approach. The more context and independent support your capture has, the easier that is.</p>
+
+<h2>2. What a capture others can verify includes</h2>
+<ul>
+  <li><strong>The full page</strong>, not a crop, with the address bar visible.</li>
+  <li><strong>The date and time</strong> visible on screen or recorded in your notes, with the time zone.</li>
+  <li><strong>A second format:</strong> a PDF or a saved page as well as the image.</li>
+  <li><strong>An independent copy</strong> made by a third party, such as the Wayback Machine’s <a href="https://web.archive.org/save" rel="noopener">Save Page Now</a> or <a href="https://archive.ph/" rel="noopener">archive.today</a>. A copy you didn’t make yourself is harder to dispute.</li>
+  <li><strong>A collection note:</strong> who captured it, when, on what device and browser, and whether they were signed in.</li>
+</ul>
+
+<h2>3. Social media posts</h2>
+<ul>
+  <li>Open the post on its own page and record its <strong>permalink</strong>, not just the profile or feed.</li>
+  <li>Capture the <strong>profile page</strong> too, showing the name, handle and profile URL. Display names change; handles and profile IDs are more stable.</li>
+  <li>Expand comments and replies you rely on, and capture them with the original post visible.</li>
+  <li>Save videos and images as files where the platform allows, as well as capturing the post around them.</li>
+  <li>Use the platform’s own <strong>download your data</strong> feature for your own account; it includes dates and metadata that screenshots don’t.</li>
+  <li>Many platforms can’t be archived by the Wayback Machine. Note when an independent copy wasn’t possible.</li>
+</ul>
+
+<h2>4. Text messages and chats</h2>
+<ul>
+  <li>Capture the conversation with the <strong>contact’s name and phone number</strong> visible, not just a nickname.</li>
+  <li>Capture continuous runs of messages, overlapping each screenshot, so nothing in between appears to be missing.</li>
+  <li>Use the phone’s or app’s <strong>export</strong> feature as well where one exists.</li>
+  <li><strong>Keep the phone</strong> and don’t delete the thread. The device itself may matter later.</li>
+</ul>
+
+<h2>5. Fingerprint your files</h2>
+<p>A hash is a short code calculated from a file’s contents. Change one pixel and the hash changes. List the SHA-256 hash of each original file in your log on the day you collect it, and anyone can later confirm the file is unchanged.</p>
+<ul>
+  <li><strong>Windows:</strong> <span class="mono">certutil -hashfile "file.png" SHA256</span></li>
+  <li><strong>Mac:</strong> <span class="mono">shasum -a 256 file.png</span></li>
+</ul>
+<p>Since 2017, <a href="https://www.law.cornell.edu/rules/fre/rule_902" rel="noopener">Federal Rule of Evidence 902(13) and (14)</a> have allowed some electronic records and copied data to be authenticated by a qualified person’s certification, and hash values are one way to show a copy is identical. Whether that route fits your matter is for your attorney.</p>
+
+<h2>6. Keep a collection log</h2>
+<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th scope="col">Column</th><th scope="col">Example</th></tr></thead>
+  <tbody>
+    <tr><td>Item ID</td><td class="mono">C1</td></tr>
+    <tr><td>URL or source</td><td class="mono">https://example.com/listing/123</td></tr>
+    <tr><td>Captured</td><td class="mono">2026-12-15 14:05 America/Denver</td></tr>
+    <tr><td>Captured by, device, browser</td><td>Your name, laptop, Chrome, signed out</td></tr>
+    <tr><td>Files</td><td class="mono">C1-full.png, C1.pdf</td></tr>
+    <tr><td>SHA-256</td><td>The full hash. A report can quote just the first and last few characters.</td></tr>
+    <tr><td>Independent copy</td><td>Wayback URL, or “not possible: login required”</td></tr>
+  </tbody>
+</table></div>
+<p>If anyone else handles the files, note who, when and why. That is the practical meaning of chain of custody. The <a href="/blog/case-timeline-template/">document index template</a> works for this too.</p>
+
+<h2>7. What not to do</h2>
+<ul>
+  <li>Don’t edit, crop, annotate or rename the originals. Make marked-up copies.</li>
+  <li>Don’t rely on a forwarded copy when you can get the original file.</li>
+  <li>Don’t create fake accounts, pretend to be someone else, or access accounts or content you aren’t authorized to see. It can be unlawful and can undermine everything you collected.</li>
+  <li>Don’t delete your own posts or messages in a dispute without asking your attorney first.</li>
+</ul>
+
+{cta("capture-today", "Need it captured properly today?",
+     "I capture the pages and posts you identify with full-page images, PDFs and independent archive copies where possible, a collection log with hashes, and a file index another reviewer can follow.",
+     ("/samples/website-history.html", "See a sample website history report"))}
+
+<h2>8. When an independent capture matters most</h2>
+<p>If a page is central to a dispute, if the other side is likely to say a screenshot was faked, or if the content may be deleted once you raise it, consider having someone other than you capture it and document how. A capture made by a person with no stake in the outcome, following a written method, is easier to explain later. For pages that have already changed, see <a href="/blog/website-history-past-date/">how to see what a website said on a past date</a>.</p>
+"""),
+
+dict(
     slug="case-timeline-template",
     title="How to make a case timeline your lawyer can use (free template)",
     seo_title="Case timeline template: build a chronology of events | LodgeOSINT",
@@ -852,7 +942,7 @@ dict(
     seo_title="See an old version of a website and document it | LodgeOSINT",
     description="See old versions of a website in the Wayback Machine and other archives, find out how old a site is, and capture pages so others can verify them.",
     keywords=["see old version of website", "check website history", "website history", "how to use wayback machine",
-              "how old is a website", "when was a website created", "are screenshots admissible in court"],
+              "how old is a website", "when was a website created"],
     date="2026-12-15",
     service="website-history",
     lede="A return policy, a warranty or a sales page changed after you relied on it. Here is how to find what it said before, and how to capture pages so someone else can check your work.",
@@ -897,7 +987,7 @@ dict(
   <li><strong>Make an independent copy.</strong> Use <a href="https://web.archive.org/save" rel="noopener">Save Page Now</a> so a third party holds a dated copy that you didn’t create.</li>
   <li><strong>Save your own copy.</strong> Take a full-page screenshot and a PDF with the address bar and date visible.</li>
   <li><strong>Write a collection note.</strong> Record the URL, the date and time with time zone, the browser, and whether you were signed in.</li>
-  <li><strong>Keep the originals unedited.</strong> Crop or annotate copies, never the original files. A list of SHA-256 file hashes shows later that nothing changed.</li>
+  <li><strong>Keep the originals unedited.</strong> Crop or annotate copies, never the original files. A list of SHA-256 file hashes shows later that nothing changed. (<a href="/blog/are-screenshots-enough-evidence/">More on capturing evidence others can verify.</a>)</li>
 </ol>
 
 {cta("website-history", "Need a dated record of what a page said?",
