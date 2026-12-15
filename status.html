@@ -24,8 +24,8 @@
 html,body{overflow-x:clip}
 body{background:var(--paper);color:var(--ink);font-family:'Instrument Sans',sans-serif;line-height:1.55}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px}
-.topbar{background:var(--acid);border-bottom:2px solid var(--ink)}
-.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:9px;padding-bottom:9px}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(242,245,240,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;padding-top:8px;padding-bottom:8px}
 .brand{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.14em;font-size:13px;text-decoration:none;color:var(--ink)}
 .navback{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:5px 12px}
 .navback:hover{background:var(--ink);color:var(--acid)}
