@@ -25,6 +25,76 @@ def cta(service, title, text, sample=None):
 # ---------------------------------------------------------------------------------------------- posts ----
 POSTS = [
 dict(
+    slug="digital-footprint-check",
+    title="How to check your digital footprint, and what you can remove",
+    seo_title="Digital footprint check: what’s online about you | LodgeOSINT",
+    description="How to check your digital footprint: search yourself, find people-search listings, check breaches and old accounts, and what you can actually get removed.",
+    keywords=["digital footprint check", "how to check your digital footprint", "remove my information from the internet",
+              "people search opt out", "remove personal information from google", "what is online about me"],
+    date="2026-12-15",
+    service="directory-removal",
+    lede="Your home address on a people-search site, an old forum account under your name, a photo you forgot about. Here is how to see what someone searching for you would find, and which parts you can realistically get removed.",
+    faq=[
+        ("Can I remove myself from the internet completely?",
+         "No. You can remove a lot: people-search listings, old accounts, many search results showing your contact details. Public records such as property and court records usually stay public at the source, and new listings appear over time, so plan to check again every few months."),
+        ("Does removing a Google result delete the page?",
+         "No. Google can remove a result from its search, but the page stays on the website. To get the page itself removed, you have to ask the site that hosts it."),
+        ("Are paid removal services worth it?",
+         "They save time by sending opt-out requests to many people-search sites and re-checking them. They don’t reach everything, and you can do the same opt-outs yourself for free. Read what a service covers before paying."),
+    ],
+    body=lambda: f"""
+<p>Your digital footprint is everything about you that someone can find online: what you posted, what others posted about you, what companies collected and published, and what leaked in data breaches. Checking it once a year is good housekeeping. Checking it now makes sense if you are job hunting, starting a business, leaving a difficult relationship or have been harassed.</p>
+
+<h2>1. Search yourself the way a stranger would</h2>
+<p>Use a private browser window, signed out, so results aren’t tailored to you. Search, each in quotes:</p>
+<ul>
+  <li>your full name, with and without your middle name or initial, plus your city;</li>
+  <li>your email addresses and phone numbers;</li>
+  <li>your home address and any past addresses;</li>
+  <li>your usernames and handles, including old ones from school or gaming.</li>
+</ul>
+<p>Check the image results too, and repeat in a second search engine. Keep a simple list of what you find, with the URL and the date.</p>
+
+<h2>2. Check people-search sites</h2>
+<p>People-search and data broker sites combine public records, marketing data and other sources into profiles with addresses, relatives, phone numbers and ages. Search for yourself on the larger ones that appear in your results. Most have an opt-out page, often linked in small print at the bottom. Expect to verify by email, and expect the same data to reappear on sister sites run by the same company.</p>
+<p>If you live in California, the state’s <strong>DROP</strong> system on privacy.ca.gov lets you send one deletion request to every registered data broker; brokers have had to process those requests since August 2026. Colorado and several other states give residents the right to ask covered businesses to delete personal data and to opt out of its sale, and a browser setting called <a href="https://globalprivacycontrol.org/" rel="noopener">Global Privacy Control</a> sends that opt-out signal automatically to sites that honor it.</p>
+
+<h2>3. Use Google’s own tools</h2>
+<p>Google’s <a href="https://support.google.com/websearch/answer/12719076" rel="noopener">Results about you</a> lets you request removal of search results that show your phone number, home address or email address, and can alert you when new ones appear. In 2026 Google added government ID numbers such as Social Security and driver’s license numbers. Removal hides the result in Google Search; the page itself stays on the site unless the site removes it.</p>
+
+<h2>4. Check for data breaches</h2>
+<p>Enter your email addresses at <a href="https://haveibeenpwned.com/" rel="noopener">Have I Been Pwned</a> to see which known breaches included them. For each one: change that password, change it anywhere else you reused it, and turn on two-step sign-in. A password manager makes unique passwords practical.</p>
+
+<h2>5. Find and close old accounts</h2>
+<ul>
+  <li>Search your email for “welcome”, “verify your account” and “confirm your email” to find services you signed up for years ago.</li>
+  <li>Delete accounts you don’t use rather than leaving them dormant. Download anything you want to keep first.</li>
+  <li>On accounts you keep, review the privacy settings: who can see your friends list, tagged photos, phone number and email, and whether your profile appears in search engines.</li>
+  <li>Check <a href="https://myactivity.google.com/" rel="noopener">Google My Activity</a> and the equivalent settings in other services for location and search history you may want to delete.</li>
+</ul>
+
+<h2>6. Know what you usually can’t remove</h2>
+<ul>
+  <li><strong>Public records at the source:</strong> property records, court records, business filings and voter information are generally public by law. Some states, Colorado included, have address-confidentiality programs for people at risk; ask a victim advocate if that applies to you.</li>
+  <li><strong>News articles:</strong> publishers rarely remove accurate reporting, though some will update or add context.</li>
+  <li><strong>Other people’s posts:</strong> you can report content that breaks a platform’s rules, such as harassment, private information or intimate images, but not posts you simply dislike.</li>
+  <li><strong>Archives:</strong> old copies may remain in the Wayback Machine and other archives (<a href="/blog/website-history-past-date/">how those archives work</a>).</li>
+</ul>
+
+{cta("directory-removal", "Want the list made for you?",
+     "I search for your details across search engines and people-search sites, and give you a private inventory of where they appear, the official opt-out link for each, and a sheet to track your requests.",
+     None)}
+
+<h2>7. Make it a routine</h2>
+<ul>
+  <li>Keep your list of listings and opt-outs with the date of each request.</li>
+  <li>Re-check every three to six months. Listings return as brokers refresh their data.</li>
+  <li>Use a separate email address and a call-forwarding number for sign-ups and shopping, so fewer records tie back to your main ones.</li>
+</ul>
+<p>If someone is using your name, photos or business to impersonate you, that is a different problem: see <a href="/blog/typosquatting-lookalike-domains/">lookalike domains and brand impersonation</a> and <a href="/blog/find-original-source-of-image/">finding where your photos have been used</a>. If you are in danger, contact local law enforcement or a victim advocate first.</p>
+"""),
+
+dict(
     slug="are-screenshots-enough-evidence",
     title="Are screenshots enough? How to capture web evidence others can verify",
     seo_title="Are screenshots admissible? Capture web evidence properly | LodgeOSINT",
