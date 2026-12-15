@@ -25,6 +25,72 @@ def cta(service, title, text, sample=None):
 # ---------------------------------------------------------------------------------------------- posts ----
 POSTS = [
 dict(
+    slug="backlink-audit-seo-agency",
+    title="Did my SEO agency actually build the backlinks? How to check",
+    seo_title="Backlink audit: did your SEO agency build the links? | LodgeOSINT",
+    description="How to check the backlinks in your SEO agency’s report: is each link live, does it point to you, is it followed and indexed, and is the site a link farm?",
+    keywords=["backlink audit", "check backlinks", "who is linking to my website", "seo agency backlinks",
+              "toxic backlinks", "spam backlinks", "did my seo company do anything"],
+    date="2026-12-15",
+    service="backlink-review",
+    lede="You pay an SEO agency every month, and the report lists dozens of “links built”. Here is how to check whether those links exist, point where they should, and come from sites that are worth anything.",
+    faq=[
+        ("How do I see who is linking to my website?",
+         "Start with the Links report in Google Search Console, which is free and shows top linking sites and pages. Bing Webmaster Tools has a backlinks report too. Paid SEO tools show more, but none of them sees every link on the web."),
+        ("Do I need to disavow bad backlinks?",
+         "Usually not. Google says most sites don’t need the disavow tool, and that it is for cases where you have a large number of spammy, artificial or low-quality links pointing to your site and have received, or expect, a manual action because of them. Ask before using it, because it can remove the value of good links if misused."),
+        ("Is it a problem if my agency bought links?",
+         "It can be. Google’s spam policies treat buying or selling links for ranking purposes as link spam, unless the links are marked rel=\"sponsored\" or rel=\"nofollow\". Links like that can be ignored by Google or, in serious cases, lead to a manual action against your site."),
+    ],
+    body=lambda: f"""
+<p>Most small businesses can’t easily tell whether link-building work was done. Reports list URLs, metrics and charts, and few people click through to check each one. This guide shows how to check a report yourself in an afternoon, and how to raise what you find with the agency.</p>
+
+<p class="ctas" style="margin:18px 0 8px"><a class="btn btn-solid" href="/assets/templates/backlink-check-template.csv" download>Download the backlink check sheet (CSV)</a></p>
+
+<h2>1. Get the list in writing</h2>
+<p>Ask the agency for every link it built in the period you paid for, as a spreadsheet, with the full URL of the page that links to you, the page on your site it links to, and the date it went live. “We built 40 links” isn’t checkable. Forty URLs are.</p>
+
+<h2>2. Check that each link exists</h2>
+<p>For each linking page:</p>
+<ul>
+  <li><strong>Does the page load?</strong> Note any that are gone, redirected or behind a login.</li>
+  <li><strong>Is your link on it?</strong> Use your browser’s find (Ctrl+F or Cmd+F) for your domain name. If you don’t see it, right-click, choose View page source, and search there; some links aren’t visible on the page.</li>
+  <li><strong>Where does it point?</strong> The right page on your site, or the home page, or somewhere else entirely?</li>
+  <li><strong>What is the link text?</strong> Natural text such as your business name is normal. The same exact keyword on every link is a warning sign.</li>
+</ul>
+
+<h2>3. Check how the link is marked</h2>
+<p>In the page source, look at the link’s <span class="mono">rel</span> attribute. <span class="mono">rel="sponsored"</span>, <span class="mono">rel="nofollow"</span> or <span class="mono">rel="ugc"</span> tell Google not to treat it as an endorsement (<a href="https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links" rel="noopener">Google’s guidance on qualifying links</a>). Those links aren’t worthless, since they can still send visitors, but a report that sells them as ranking links should say so.</p>
+
+<h2>4. Check that Google knows about the page</h2>
+<p>Search Google for the exact URL of the linking page. If the page isn’t in Google, a link on it is unlikely to help your rankings. Also check your own <a href="https://support.google.com/webmasters/answer/9049606" rel="noopener">Search Console Links report</a> over the following months. It shows a sample of linking sites, not every link, but sites that never appear there after months deserve a closer look.</p>
+
+<h2>5. Check that the site is real</h2>
+<p>A link from a real local news site, trade association or supplier is worth far more than dozens from sites built only to sell links. Warning signs:</p>
+<ul>
+  <li>posts on unrelated topics side by side: casinos, CBD, roofing, crypto, wedding dresses;</li>
+  <li>every post has one or two outbound links to businesses, and nothing else;</li>
+  <li>a “write for us” or “sponsored posts” page with a price list;</li>
+  <li>no real authors, contact details or audience, and no comments or social activity;</li>
+  <li>a domain whose history shows it was a different business until recently (check the <a href="https://web.archive.org/" rel="noopener">Wayback Machine</a>);</li>
+  <li>many of the agency’s links coming from sites that share a design, hosting or owner (<a href="/blog/who-owns-this-website/">how to spot connected websites</a>).</li>
+</ul>
+
+<h2>6. Know the risk of bought links</h2>
+<p>Google’s <a href="https://developers.google.com/search/docs/essentials/spam-policies" rel="noopener">spam policies</a> treat buying or selling links for ranking purposes as link spam, unless they are marked as sponsored or nofollow. Google may simply ignore such links. In serious cases a site can receive a manual action, which appears in Search Console’s <a href="https://support.google.com/webmasters/answer/9044175" rel="noopener">Manual actions report</a>. If you find one, ask an experienced SEO before using the <a href="https://support.google.com/webmasters/answer/2648487" rel="noopener">disavow tool</a>; Google says most sites don’t need it.</p>
+
+{cta("backlink-review", "Want an independent check of the report?",
+     "I check each placement on your vendor’s report: whether the page exists, whether it links to the right page on your site, how the link is marked, and what changed since it was reported, with dated captures for each one.",
+     None)}
+
+<h2>7. Record what you found</h2>
+<p>Use one row per link: the URL from the report, the date you checked, whether the link was there, where it pointed, how it was marked, and a capture of the page. Links disappear, so capture each page when you check it (<a href="/blog/are-screenshots-enough-evidence/">how to capture pages others can verify</a>). Re-check a sample a few months later to see whether links are still live.</p>
+
+<h2>8. Raise it with the agency</h2>
+<p>Lead with the spreadsheet, not accusations: “Of the 40 links on the October report, 31 load and link to us, 5 have no link to our site, and 4 pages no longer exist. Can you explain the 9?” Good agencies fix or replace missing work. If you are considering a billing dispute or ending a contract, your records are what you’ll rely on, so check the contract terms and, for larger amounts, talk to an attorney. Choosing a new vendor? Use the <a href="/blog/vendor-due-diligence-checklist/">vendor due diligence checklist</a>.</p>
+"""),
+
+dict(
     slug="digital-footprint-check",
     title="How to check your digital footprint, and what you can remove",
     seo_title="Digital footprint check: what’s online about you | LodgeOSINT",

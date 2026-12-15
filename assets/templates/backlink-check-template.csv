@@ -1,0 +1,3 @@
+Item,Linking page URL (from the report),Invoice or report date,Checked on,Page loads?,Link to your site found?,Destination URL,Anchor text,rel attribute (none / nofollow / sponsored / ugc),Page in Google?,Site looks real?,Archived copy URL,Notes
+1,https://example-blog.com/post-about-kitchens/,2026-10-31,2026-12-15,Yes,Yes,https://yourbusiness.com/remodeling/,kitchen remodeling Denver,none,Yes,Yes,,Example row: delete before use
+2,https://example-directory.net/listing/123,2026-10-31,2026-12-15,Yes,No,,,,,,,"Example row: link not found on page"
