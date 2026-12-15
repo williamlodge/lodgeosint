@@ -66,7 +66,7 @@ def settings() -> dict:
         mode = "off"
     return dict(
         mode=mode,
-        price_cents=int(env("LODL_DOMAIN_PRICE_CENTS", "900")),
+        price_cents=int(env("LODL_DOMAIN_PRICE_CENTS", "500")),
         price_approved=env("LODL_DOMAIN_PRICE_APPROVED", "0") == "1",
         live_approved=env("LODL_DOMAIN_LIVE_APPROVED", "0") == "1",
         stripe_secret=env("LODL_DOMAIN_STRIPE_SECRET", ""),

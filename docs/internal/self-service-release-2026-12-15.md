@@ -18,7 +18,7 @@ Customer path to try on a phone:
 1. https://staging.lodgeosint.com/compass-preview/is-this-website-legit/ (preview copy of the live Compass guide;
    only the "Want a dated record you can keep?" box is new) → **Get a domain report**.
 2. Domain report page → **See an example report first** → back.
-3. Enter a domain you own, your email, tick the permitted-use box → **Continue to payment** → simulator → **Pay $9.00 (simulated)**.
+3. Enter a domain you own, your email, tick the permitted-use box → **Continue to payment** → simulator → **Pay $5.00 (simulated)**.
 4. Report page builds itself: sources, findings, coverage gaps; **Download PDF**; **Ask about F2** opens help with
    that finding; **Ask William to review these findings** opens the private quote form linked to the report.
 5. **Chat & help** on any page → Question before buying → message → reference number. Reply from /ops/i/<ref>.
@@ -27,7 +27,7 @@ Customer path to try on a phone:
 
 | Question | Offer | Buyer | Deliverable | Price shown | Action |
 |---|---|---|---|---|---|
-| Can I trust this website? | Domain Record Report (automated) | Shoppers before paying an unfamiliar store; small businesses checking a partner site | Web report + PDF, 7 sources, findings with supports / does-not-show, coverage gaps, no verdict | $9, labeled "staging price" | Check a website |
+| Can I trust this website? | Domain Record Report (automated) | Shoppers before paying an unfamiliar store; small businesses checking a partner site | Web report + PDF, 7 sources, findings with supports / does-not-show, coverage gaps, no verdict | $5 per report | Check a website |
 | Can I verify this vendor? | Manual research (existing private inquiry) | Small businesses, landlords, event organizers, anyone paying a new supplier | Written memo with dated sources, confirmed vs open | Focused Research Check from $95 · Documented Assessment from $295 | Get a private quote |
 | What personal information about me is public? | Personal footprint audit (manual) | The requester, or someone with documented consent | Private inventory of what was found and opt-out routes | Focused Research Check from $95 | Get a private quote (consent choice required, enforced server-side) |
 
@@ -45,9 +45,9 @@ They stay open until William supplies the catalog.
 
 ## Pricing notes (internal only)
 
-- Domain Record Report: **$9 is a staging placeholder** (`LODL_DOMAIN_PRICE_CENTS=900`, `LODL_DOMAIN_PRICE_APPROVED=0`
-  shows the "staging price" flag). Lodge had no configured domain-product price. Compass already sells a
-  **$1 website check** (Square credits; not saved, no PDF); decide how the two relate before launch.
+- Domain Record Report: **$5 per report, set by William 2026-12-15** (`LODL_DOMAIN_PRICE_CENTS=500`,
+  `LODL_DOMAIN_PRICE_APPROVED=1`, which hides the "staging price" flag). Compass also sells a **$1 website check**
+  (Square credits; warnings only, not saved, no PDF).
 - Focused Research Check from $95; Documented Assessment from $295 (live, unchanged).
 - **Proposed $59 Snapshot: internal only until William approves its scope.** Not shown anywhere on the site.
 - Three-product draft prices (Website & Domain Legitimacy Check $59/$189/$650; Vendor Verification $95/$395/$1,450;
@@ -81,7 +81,7 @@ instantly". These were left as they are; flagged for William.
 
 ## Decisions needed before live payments
 
-1. Domain report price (replace the $9 placeholder) and how it sits next to Compass's $1 website check.
+1. ~~Domain report price~~: decided, $5 (2026-12-15).
 2. A Stripe **test** key (`sk_test_...`) and test webhook secret to replace the simulator for a Stripe test-mode run,
    then a live webhook endpoint `/api/domain/stripe-webhook` and `LODL_DOMAIN_LIVE_APPROVED=1`.
 3. Approve or drop the $59 Snapshot scope.

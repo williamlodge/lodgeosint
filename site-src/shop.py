@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "backend"))
 from app.domain_report import render_html  # noqa: E402  (the same renderer the paid report uses)
 
-STAGING_PRICE = "$9"   # placeholder shown until /api/domain/config answers; William sets the real price
+STAGING_PRICE = "$5"   # William set the price 2026-12-15; the page also reads /api/domain/config
 
 SOURCES = [
     ("Domain registry (RDAP)", "registration and expiry dates, registrar, name servers"),
@@ -43,7 +43,7 @@ def three_questions(h="h2"):
              who="Shoppers about to pay an unfamiliar store; small businesses checking a partner or supplier site.",
              get="A dated web report and PDF covering seven sources. Each finding says what the record supports and "
                  "what it does not. No safe or unsafe verdict.",
-             price=f'<span data-dr-price>{STAGING_PRICE}</span> per report <span class="flag">staging price</span>',
+             price=f'<span data-dr-price>{STAGING_PRICE}</span> per report',
              act=('/domain-report.html', 'Check a website'),
              more="Want a person to look? Ask William to review the findings (Focused Research Check, from $95)."),
         dict(q="Can I verify this vendor?", id="q-vendor",
@@ -98,7 +98,7 @@ def _domain_page():
 <div class="dr-layout">
   <section class="dr-order" aria-labelledby="order-h">
     <h2 id="order-h">Check a website</h2>
-    <p class="dr-price-line"><span class="dr-price" data-dr-price>{STAGING_PRICE}</span> per report <span class="flag" data-dr-flag>staging price</span></p>
+    <p class="dr-price-line"><span class="dr-price" data-dr-price>{STAGING_PRICE}</span> per report <span class="flag" data-dr-flag hidden>staging price</span></p>
     <p class="quote-note" style="margin:-8px 0 14px">Questions first? <button type="button" class="linkish" data-help-open="presale">Chat &amp; help</button> · no account or order needed.</p>
     <form id="dr-form" novalidate data-dr-order data-help-avoid>
       <div class="form-status" role="alert" aria-live="assertive" tabindex="-1"></div>

@@ -172,7 +172,7 @@ button{{width:100%;min-height:52px;font-size:17px;margin-top:12px;border-radius:
 .pay{{background:#111;color:#fff}}.cancel{{background:#fff}}</style></head><body><div class="box">
 <p class="warn">STAGING PAYMENT SIMULATOR. No card is taken and no money moves. In test or live mode this page is Stripe Checkout.</p>
 <h1 style="font-size:22px">Lodge OSINT Domain Record Report</h1>
-<p>Domain: <strong>{dr._e(o['domain'])}</strong><br>Order: {dr._e(o['ref'])}<br>Amount: <strong>{price}</strong> (staging price)</p>
+<p>Domain: <strong>{dr._e(o['domain'])}</strong><br>Order: {dr._e(o['ref'])}<br>Amount: <strong>{price}</strong> (simulated: no money moves)</p>
 <form method="post" action="/api/domain/sim/{dr._e(session)}"><button class="pay" name="action" value="pay">Pay {price} (simulated)</button>
 <button class="cancel" name="action" value="cancel">Cancel and go back</button></form></div></body></html>""", headers=NOSTORE)
 

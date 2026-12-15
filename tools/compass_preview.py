@@ -28,7 +28,7 @@ if box is None:   # same markup as the Compass branch, kept here so the preview 
            '<strong>Want a dated record you can keep?</strong>'
            '<p>LodgeOSINT’s Domain Record Report checks seven public sources for one domain and saves the result as a '
            'web report and PDF. Each source is marked found, no record, or unavailable, and nothing is turned into a '
-           'safe-or-scam verdict. $9 per report (price not final). If something looks off, you can ask William Lodge '
+           'safe-or-scam verdict. $5 per report. If something looks off, you can ask William Lodge '
            'to review the findings.</p>'
            f'<p><a href="{lodge}/domain-report.html?from=osintcompass"><strong>Get a domain report</strong></a> · '
            f'<a href="{lodge}/samples/domain-report-example.html">See an example report</a></p>'
