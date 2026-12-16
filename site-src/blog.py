@@ -22,8 +22,102 @@ def cta(service, title, text, sample=None):
 </aside>"""
 
 
+OSINT_DEF_TEXT = ("Research that answers questions using only information anyone can lawfully see: websites and their "
+                  "past versions, public records, business filings, published photos and public social media. Each "
+                  "finding is written down with where it came from and when, so someone else can check it.")
+
+
+def osint_def(link=True):
+    """The plain-language definition shown near the top of every blog page, for readers new to the word."""
+    more = ' <a href="/blog/what-is-osint/">What OSINT is, with examples →</a>' if link else ""
+    return f"""<aside class="osint-def" aria-label="What OSINT means">
+  <p class="osint-def-term"><strong>OSINT</strong> = <strong>Open-Source Intelligence</strong></p>
+  <p>{escape(OSINT_DEF_TEXT)}{more}</p>
+</aside>"""
+
+
 # ---------------------------------------------------------------------------------------------- posts ----
 POSTS = [
+dict(
+    slug="what-is-osint",
+    title="What is OSINT? Open-source intelligence, explained in plain English",
+    seo_title="What is OSINT? Open-source intelligence explained | LodgeOSINT",
+    description="OSINT means open-source intelligence: answering questions from public information. What it covers, everyday examples, what it isn’t, and how to tell good OSINT work from bad.",
+    keywords=["what is osint", "osint meaning", "what does osint stand for", "open source intelligence",
+              "osint definition", "osint examples", "what is open source intelligence"],
+    date="2026-12-15",
+    service="other",
+    lede="OSINT stands for open-source intelligence. It means answering a question using information that is already public, and showing where every piece of it came from. Here is what that looks like in everyday terms.",
+    faq=[
+        ("What does OSINT stand for?",
+         "OSINT stands for open-source intelligence. “Open source” here means publicly available, not open-source software. “Intelligence” means information that has been checked and organized to answer a question."),
+        ("Is OSINT legal?",
+         "Looking at information that is lawfully public is generally legal. How the information is gathered and used still matters: getting into private accounts, pretending to be someone else, or using findings to harass someone is not acceptable, and screening people for jobs, housing or credit is regulated. This is general information, not legal advice."),
+        ("Is OSINT the same as hacking?",
+         "No. OSINT uses only what anyone could lawfully see. It does not involve breaking into accounts, guessing passwords, or getting around privacy settings."),
+        ("Who uses OSINT?",
+         "Journalists, fraud and security teams, attorneys and their staff, researchers, small business owners and ordinary people checking a seller or a website before they pay."),
+    ],
+    body=lambda: f"""
+<p>Many people have done some OSINT without knowing the word. If you have looked up a company before hiring it, checked reviews and the business registration, or searched a photo to see where else it appears, you have used open-source intelligence.</p>
+
+<h2>What the words mean</h2>
+<ul>
+  <li><strong>Open source</strong> means the information is publicly available: anyone could lawfully find it. It has nothing to do with open-source software.</li>
+  <li><strong>Intelligence</strong> means information that has been checked, compared and organized to answer a specific question. A pile of search results is not intelligence. A short, sourced answer is.</li>
+</ul>
+<p>So OSINT is the practice of answering a question from public information, and recording where each finding came from so someone else can check it.</p>
+
+<h2>Where OSINT information comes from</h2>
+<ul>
+  <li>Websites, and their past versions saved in web archives</li>
+  <li>Domain and hosting records</li>
+  <li>State business filings and licensing databases</li>
+  <li>Court, property and other public records</li>
+  <li>Published photos and videos</li>
+  <li>Social media posts and profiles that are visible to the public</li>
+  <li>News articles, press releases and government publications</li>
+</ul>
+
+<h2>Everyday questions OSINT can answer</h2>
+<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th scope="col">The question</th><th scope="col">Guide</th></tr></thead>
+  <tbody>
+    <tr><td>Is this online store or website real?</td><td><a href="/blog/is-this-website-legit/">Is this website legit?</a></td></tr>
+    <tr><td>Is this contractor or vendor a real, registered business?</td><td><a href="/blog/is-this-company-legit/">Is this company legit?</a></td></tr>
+    <tr><td>Who is behind this website?</td><td><a href="/blog/who-owns-this-website/">Who owns this website?</a></td></tr>
+    <tr><td>Who owns this LLC?</td><td><a href="/blog/who-owns-an-llc/">Who owns an LLC?</a></td></tr>
+    <tr><td>Where did this photo first appear?</td><td><a href="/blog/find-original-source-of-image/">Find the original source of an image</a></td></tr>
+    <tr><td>What did this page say before it was changed?</td><td><a href="/blog/website-history-past-date/">See an old version of a website</a></td></tr>
+    <tr><td>What can people find about me online?</td><td><a href="/blog/digital-footprint-check/">Digital footprint check</a></td></tr>
+  </tbody>
+</table></div>
+
+<h2>What OSINT is not</h2>
+<ul>
+  <li><strong>Not hacking.</strong> No getting into private accounts, guessing passwords or getting around privacy settings.</li>
+  <li><strong>Not tracking people.</strong> Following someone’s location or finding a private person’s home is not something I do. Work in the physical world, like surveillance, belongs to licensed private investigators. See <a href="/blog/osint-researcher-vs-private-investigator/">OSINT researcher or private investigator</a>.</li>
+  <li><strong>Not a background screening service.</strong> Checking a person for a job, an apartment or credit is regulated by the Fair Credit Reporting Act and needs an FCRA-compliant screening company.</li>
+  <li><strong>Not a guess.</strong> A finding without a source is an opinion. Good OSINT says what the evidence shows and what it can’t prove.</li>
+</ul>
+
+<h2>How to tell good OSINT work from bad</h2>
+<p>Whether you do it yourself or pay someone, good work has the same marks:</p>
+<ul>
+  <li>Every finding has a source link and the date it was checked.</li>
+  <li>Important pages are captured, so the finding still holds if the page changes. See <a href="/blog/are-screenshots-enough-evidence/">capturing web evidence</a>.</li>
+  <li>It separates what is confirmed from what is likely and what is unknown.</li>
+  <li>It answers the question that was asked, not everything that could be found.</li>
+</ul>
+
+<h2>Try it yourself</h2>
+<p>Most of the guides on this blog walk through free checks you can do on your own. For free tools grouped by task, see <a href="https://osintcompass.com/tools/" rel="noopener">the OSINTCompass tools directory</a>, my free tools site, and its <a href="https://osintcompass.com/guides/what-is-osint/" rel="noopener">beginner’s guide to OSINT</a>.</p>
+
+{cta("other", "Have a question you’d like answered from public sources?",
+     "Describe it in your own words. I’ll tell you whether public sources can answer it and what it would cost, before you pay anything. I’m an OSINT researcher, not a licensed private investigator.",
+     ("/samples/", "See sample reports"))}
+"""),
+
 dict(
     slug="osint-researcher-vs-private-investigator",
     title="OSINT researcher or private investigator: which do you need?",
@@ -1245,6 +1339,7 @@ def post_page(p):
   <header>
     <h1>{escape(p['title'])}</h1>
     <p class="lede">{escape(p['lede'])}</p>
+    {osint_def() if p['slug'] != 'what-is-osint' else osint_def(link=False)}
     <p class="byline meta">By <a href="/about.html" rel="author">William Lodge</a> · <time datetime="{p['date']}">{_fmt(p['date'])}</time></p>
   </header>
   <div class="post-body prose">
@@ -1284,7 +1379,8 @@ def index_page():
 <header class="hero" style="grid-template-columns:1fr;padding-bottom:20px">
   <div><div class="eyebrow">Blog</div>
   <h1 style="font-size:clamp(2.5rem,5.6vw,5rem)">Check it <span class="u">yourself</span> first.</h1>
-  <p class="lede">Practical guides to checking websites, businesses, images and public records, written from the way I work on client projects. When a question needs more than a guide, <a href="/request.html">ask me to research it</a>.</p></div>
+  <p class="lede">Practical guides to checking websites, businesses, images and public records, written from the way I work on client projects. When a question needs more than a guide, <a href="/request.html">ask me to research it</a>.</p>
+  {osint_def()}</div>
 </header>
 <div class="qgrid">{cards}</div>
 </div>

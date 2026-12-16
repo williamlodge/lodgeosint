@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Umami (cookie-free analytics) -->
+<script defer src="https://stats.williamlodge.com/script.js" data-website-id="f9a92383-93f5-4a4f-8992-6f5bea326b9f"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8NRM13VQM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y8NRM13VQM');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is OSINT? Open-source intelligence explained | LodgeOSINT</title>
+<meta name="description" content="OSINT means open-source intelligence: answering questions from public information. What it covers, everyday examples, what it isn’t, and how to tell good OSINT work from bad.">
+<link rel="stylesheet" href="/assets/lodge-app.css?v=2026-12-15s6">
+<link rel="canonical" href="https://lodgeosint.com/blog/what-is-osint/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt: site summary for AI tools">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LodgeOSINT">
+<meta property="og:title" content="What is OSINT? Open-source intelligence explained | LodgeOSINT">
+<meta property="og:description" content="OSINT means open-source intelligence: answering questions from public information. What it covers, everyday examples, what it isn’t, and how to tell good OSINT work from bad.">
+<meta property="og:url" content="https://lodgeosint.com/blog/what-is-osint/">
+<meta property="og:image" content="https://lodgeosint.com/brand/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What is OSINT? Open-source intelligence, explained in plain English">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@williamlodgex">
+<meta name="twitter:image" content="https://lodgeosint.com/brand/social.png">
+<meta name="theme-color" content="#f2f5f0">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/brand/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/lodge.css?v=2026-12-15i">
+<script>document.documentElement.classList.add('js')</script>
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:author" content="https://lodgeosint.com/about.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://lodgeosint.com/blog/what-is-osint/#article", "headline": "What is OSINT? Open-source intelligence, explained in plain English", "description": "OSINT means open-source intelligence: answering questions from public information. What it covers, everyday examples, what it isn’t, and how to tell good OSINT work from bad.", "url": "https://lodgeosint.com/blog/what-is-osint/", "mainEntityOfPage": "https://lodgeosint.com/blog/what-is-osint/", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Person", "@id": "https://williamlodge.com/#person", "name": "William Lodge", "url": "https://lodgeosint.com/about.html"}, "publisher": {"@id": "https://lodgeosint.com/#organization"}, "inLanguage": "en-US", "image": "https://lodgeosint.com/brand/social.png", "keywords": "what is osint, osint meaning, what does osint stand for, open source intelligence, osint definition, osint examples, what is open source intelligence"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lodgeosint.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://lodgeosint.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "What is OSINT? Open-source intelligence, explained in plain English", "item": "https://lodgeosint.com/blog/what-is-osint/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does OSINT stand for?", "acceptedAnswer": {"@type": "Answer", "text": "OSINT stands for open-source intelligence. “Open source” here means publicly available, not open-source software. “Intelligence” means information that has been checked and organized to answer a question."}}, {"@type": "Question", "name": "Is OSINT legal?", "acceptedAnswer": {"@type": "Answer", "text": "Looking at information that is lawfully public is generally legal. How the information is gathered and used still matters: getting into private accounts, pretending to be someone else, or using findings to harass someone is not acceptable, and screening people for jobs, housing or credit is regulated. This is general information, not legal advice."}}, {"@type": "Question", "name": "Is OSINT the same as hacking?", "acceptedAnswer": {"@type": "Answer", "text": "No. OSINT uses only what anyone could lawfully see. It does not involve breaking into accounts, guessing passwords, or getting around privacy settings."}}, {"@type": "Question", "name": "Who uses OSINT?", "acceptedAnswer": {"@type": "Answer", "text": "Journalists, fraud and security teams, attorneys and their staff, researchers, small business owners and ordinary people checking a seller or a website before they pay."}}]}, {"@type": "Organization", "@id": "https://lodgeosint.com/#organization", "name": "LodgeOSINT", "url": "https://lodgeosint.com/", "legalName": "William Lodge LLC"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main">
+  <a class="wordmark" href="/" aria-label="Lodge OSINT home"><img src="/brand/wordmark.svg" alt="Lodge OSINT" width="190" height="47"></a>
+  <div class="navlinks">
+    <a href="/services.html">Services</a><a href="/samples/">Samples</a><a href="/method.html">Method</a><a href="/blog/" aria-current="page">Blog</a><a href="/about.html">About</a><a href="/#how">Pricing</a>
+    <a class="btn btn-solid" href="/request.html">Start a request</a>
+  </div>
+  <details class="menu">
+    <summary aria-label="Menu">Menu</summary>
+    <div class="menu-panel">
+      <a class="hot" href="/request.html">Start a research request<small>William replies with scope and price</small></a>
+      <a href="/services.html">Services<small>What I research and what you get</small></a>
+      <a href="/samples/">Sample reports</a>
+      <a href="/method.html">The Lodge OSINT Method</a>
+      <a href="/blog/">Blog<small>Guides to checking websites, businesses and records</small></a>
+      <a href="/about.html">About William</a>
+      <a href="/#how">How hiring works &amp; pricing</a>
+      <a href="/privacy.html">Privacy &amp; Trust</a>
+      <a href="/username-report.html">$5 Username Report<small>Automated, $5 PDF</small></a>
+      <a href="https://osintcompass.com/">Free OSINT tools &amp; guides<small>osintcompass.com</small></a>
+    </div>
+  </details>
+</nav>
+<main id="main">
+<div class="wrap">
+<article class="post">
+  <nav class="crumbs meta" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+  <header>
+    <h1>What is OSINT? Open-source intelligence, explained in plain English</h1>
+    <p class="lede">OSINT stands for open-source intelligence. It means answering a question using information that is already public, and showing where every piece of it came from. Here is what that looks like in everyday terms.</p>
+    <aside class="osint-def" aria-label="What OSINT means">
+  <p class="osint-def-term"><strong>OSINT</strong> = <strong>Open-Source Intelligence</strong></p>
+  <p>Research that answers questions using only information anyone can lawfully see: websites and their past versions, public records, business filings, published photos and public social media. Each finding is written down with where it came from and when, so someone else can check it.</p>
+</aside>
+    <p class="byline meta">By <a href="/about.html" rel="author">William Lodge</a> · <time datetime="2026-12-15">15 December 2026</time></p>
+  </header>
+  <div class="post-body prose">
+
+<p>Many people have done some OSINT without knowing the word. If you have looked up a company before hiring it, checked reviews and the business registration, or searched a photo to see where else it appears, you have used open-source intelligence.</p>
+
+<h2>What the words mean</h2>
+<ul>
+  <li><strong>Open source</strong> means the information is publicly available: anyone could lawfully find it. It has nothing to do with open-source software.</li>
+  <li><strong>Intelligence</strong> means information that has been checked, compared and organized to answer a specific question. A pile of search results is not intelligence. A short, sourced answer is.</li>
+</ul>
+<p>So OSINT is the practice of answering a question from public information, and recording where each finding came from so someone else can check it.</p>
+
+<h2>Where OSINT information comes from</h2>
+<ul>
+  <li>Websites, and their past versions saved in web archives</li>
+  <li>Domain and hosting records</li>
+  <li>State business filings and licensing databases</li>
+  <li>Court, property and other public records</li>
+  <li>Published photos and videos</li>
+  <li>Social media posts and profiles that are visible to the public</li>
+  <li>News articles, press releases and government publications</li>
+</ul>
+
+<h2>Everyday questions OSINT can answer</h2>
+<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th scope="col">The question</th><th scope="col">Guide</th></tr></thead>
+  <tbody>
+    <tr><td>Is this online store or website real?</td><td><a href="/blog/is-this-website-legit/">Is this website legit?</a></td></tr>
+    <tr><td>Is this contractor or vendor a real, registered business?</td><td><a href="/blog/is-this-company-legit/">Is this company legit?</a></td></tr>
+    <tr><td>Who is behind this website?</td><td><a href="/blog/who-owns-this-website/">Who owns this website?</a></td></tr>
+    <tr><td>Who owns this LLC?</td><td><a href="/blog/who-owns-an-llc/">Who owns an LLC?</a></td></tr>
+    <tr><td>Where did this photo first appear?</td><td><a href="/blog/find-original-source-of-image/">Find the original source of an image</a></td></tr>
+    <tr><td>What did this page say before it was changed?</td><td><a href="/blog/website-history-past-date/">See an old version of a website</a></td></tr>
+    <tr><td>What can people find about me online?</td><td><a href="/blog/digital-footprint-check/">Digital footprint check</a></td></tr>
+  </tbody>
+</table></div>
+
+<h2>What OSINT is not</h2>
+<ul>
+  <li><strong>Not hacking.</strong> No getting into private accounts, guessing passwords or getting around privacy settings.</li>
+  <li><strong>Not tracking people.</strong> Following someone’s location or finding a private person’s home is not something I do. Work in the physical world, like surveillance, belongs to licensed private investigators. See <a href="/blog/osint-researcher-vs-private-investigator/">OSINT researcher or private investigator</a>.</li>
+  <li><strong>Not a background screening service.</strong> Checking a person for a job, an apartment or credit is regulated by the Fair Credit Reporting Act and needs an FCRA-compliant screening company.</li>
+  <li><strong>Not a guess.</strong> A finding without a source is an opinion. Good OSINT says what the evidence shows and what it can’t prove.</li>
+</ul>
+
+<h2>How to tell good OSINT work from bad</h2>
+<p>Whether you do it yourself or pay someone, good work has the same marks:</p>
+<ul>
+  <li>Every finding has a source link and the date it was checked.</li>
+  <li>Important pages are captured, so the finding still holds if the page changes. See <a href="/blog/are-screenshots-enough-evidence/">capturing web evidence</a>.</li>
+  <li>It separates what is confirmed from what is likely and what is unknown.</li>
+  <li>It answers the question that was asked, not everything that could be found.</li>
+</ul>
+
+<h2>Try it yourself</h2>
+<p>Most of the guides on this blog walk through free checks you can do on your own. For free tools grouped by task, see <a href="https://osintcompass.com/tools/" rel="noopener">the OSINTCompass tools directory</a>, my free tools site, and its <a href="https://osintcompass.com/guides/what-is-osint/" rel="noopener">beginner’s guide to OSINT</a>.</p>
+
+<aside class="callout lime post-cta">
+  <h3>Have a question you’d like answered from public sources?</h3>
+  <p>Describe it in your own words. I’ll tell you whether public sources can answer it and what it would cost, before you pay anything. I’m an OSINT researcher, not a licensed private investigator.</p>
+  <p class="ctas" style="margin-top:14px"><a class="btn btn-solid" href="/request.html?service=other">Get a private quote</a><a class="btn btn-ghost" href="/samples/">See sample reports</a></p>
+</aside>
+
+    <section class="post-faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions people ask</h2>
+      <h3 class="q">What does OSINT stand for?</h3><p>OSINT stands for open-source intelligence. “Open source” here means publicly available, not open-source software. “Intelligence” means information that has been checked and organized to answer a question.</p><h3 class="q">Is OSINT legal?</h3><p>Looking at information that is lawfully public is generally legal. How the information is gathered and used still matters: getting into private accounts, pretending to be someone else, or using findings to harass someone is not acceptable, and screening people for jobs, housing or credit is regulated. This is general information, not legal advice.</p><h3 class="q">Is OSINT the same as hacking?</h3><p>No. OSINT uses only what anyone could lawfully see. It does not involve breaking into accounts, guessing passwords, or getting around privacy settings.</p><h3 class="q">Who uses OSINT?</h3><p>Journalists, fraud and security teams, attorneys and their staff, researchers, small business owners and ordinary people checking a seller or a website before they pay.</p>
+    </section>
+    <section class="post-author" aria-label="About the author">
+      <p><strong>William Lodge</strong> runs LodgeOSINT, an open-source research practice in Denver operated by William Lodge LLC. He documents websites, businesses, images and public records with dated sources, and publishes free guides at <a href="https://osintcompass.com/">OSINTCompass</a>. <a href="/about.html">More about William</a> · <a href="https://www.linkedin.com/in/williamlodge12" rel="me noopener">LinkedIn</a></p>
+    </section>
+    <section class="post-related" aria-labelledby="rel-h">
+      <h2 id="rel-h">More guides</h2>
+      <ul><li><a href="/blog/osint-researcher-vs-private-investigator/">OSINT researcher or private investigator: which do you need?</a></li><li><a href="/blog/backlink-audit-seo-agency/">Did my SEO agency actually build the backlinks? How to check</a></li><li><a href="/blog/digital-footprint-check/">How to check your digital footprint, and what you can remove</a></li><li><a href="/blog/are-screenshots-enough-evidence/">Are screenshots enough? How to capture web evidence others can verify</a></li><li><a href="/blog/case-timeline-template/">How to make a case timeline your lawyer can use (free template)</a></li><li><a href="/blog/find-original-source-of-image/">How to find where a photo came from, and who used it first</a></li><li><a href="/blog/is-this-photo-edited-or-ai/">How to tell if a photo is edited or AI-generated</a></li><li><a href="/blog/colorado-open-records-request-cora/">How to file a Colorado open records (CORA) request, with a template</a></li><li><a href="/blog/typosquatting-lookalike-domains/">Typosquatting and lookalike domains: how to find sites copying your brand</a></li><li><a href="/blog/who-owns-an-llc/">Who owns an LLC? How to find the people behind a company</a></li><li><a href="/blog/vendor-due-diligence-checklist/">Vendor due diligence checklist for small businesses</a></li><li><a href="/blog/is-this-company-legit/">Is this company legit? How to check a business before you pay a deposit</a></li><li><a href="/blog/who-owns-this-website/">How to find out who owns a website, even when WHOIS is private</a></li><li><a href="/blog/is-this-website-legit/">Is this website legit? A 10-minute check before you pay</a></li><li><a href="/blog/website-history-past-date/">How to see what a website said on a past date, and prove it</a></li></ul>
+    </section>
+  </div>
+</article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>LodgeOSINT</h3>
+        <p>Open-source research by William Lodge. LodgeOSINT is operated by William Lodge LLC, Denver, Colorado.</p>
+        <p style="margin-top:10px">Research requests: <a style="display:inline" href="mailto:hello@lodgeosint.com">hello@lodgeosint.com</a></p>
+      </div>
+      <div>
+        <h3>Hire research</h3>
+        <a href="/request.html">Start a research request</a>
+        <a href="/services.html">Services</a>
+        <a href="/method.html">The Lodge OSINT Method</a>
+        <a href="/samples/">Sample reports</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#how">How it works &amp; pricing</a>
+      </div>
+      <div>
+        <h3>$5 Username Report</h3>
+        <a href="/username-report.html">Order a report</a>
+        <a href="/sample.html">Sample dossier</a>
+        <a href="/status.html">Track an earlier order</a>
+        <a href="/methodology.html">Methodology</a>
+      </div>
+      <div>
+        <h3>More</h3>
+        <a href="https://osintcompass.com/">Explore free OSINT tools and guides</a>
+        <a href="/about.html">About William</a>
+        <a href="/privacy.html">Privacy &amp; Trust</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://www.linkedin.com/in/williamlodge12" rel="me">William on LinkedIn</a>
+        <a href="https://williamlodge.com" rel="me">williamlodge.com</a>
+      </div>
+    </div>
+    <div class="foot-base meta">
+      <span>© 2026 William Lodge LLC</span>
+      <span>Public sources · client-authorized material · no private-account access</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/lodge.js?v=2026-12-15i" defer></script>
+<script src="/assets/lodge-help.js?v=2026-12-15s6" defer></script>
+</body>
+</html>

@@ -3,7 +3,7 @@ from html import escape
 
 SITE = "https://lodgeosint.com"
 UPDATED = "2026-12-15"
-ASSET_V = "2026-12-15h"   # bump when lodge.css / lodge.js change
+ASSET_V = "2026-12-15i"   # bump when lodge.css / lodge.js change
 # Staging build (2026-12-15): LODGE_BUILD=staging LODGE_OUT=<dir> python3 site-src/build.py
 # adds the domain report, the three-question menu and the "Chat & help" panel, marks every page
 # noindex and points the forms at the staging API. The production build output is unchanged.

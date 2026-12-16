@@ -4,6 +4,99 @@
 
 ---
 
+# What is OSINT? Open-source intelligence, explained in plain English
+
+URL: https://lodgeosint.com/blog/what-is-osint/
+Published: 2026-12-15
+
+OSINT stands for open-source intelligence. It means answering a question using information that is already public, and showing where every piece of it came from. Here is what that looks like in everyday terms.
+
+Many people have done some OSINT without knowing the word. If you have looked up a company before hiring it, checked reviews and the business registration, or searched a photo to see where else it appears, you have used open-source intelligence.
+
+## What the words mean
+
+- Open source means the information is publicly available: anyone could lawfully find it. It has nothing to do with open-source software.
+
+- Intelligence means information that has been checked, compared and organized to answer a specific question. A pile of search results is not intelligence. A short, sourced answer is.
+
+So OSINT is the practice of answering a question from public information, and recording where each finding came from so someone else can check it.
+
+## Where OSINT information comes from
+
+- Websites, and their past versions saved in web archives
+
+- Domain and hosting records
+
+- State business filings and licensing databases
+
+- Court, property and other public records
+
+- Published photos and videos
+
+- Social media posts and profiles that are visible to the public
+
+- News articles, press releases and government publications
+
+## Everyday questions OSINT can answer
+
+- The question | Guide
+
+- Is this online store or website real?: [Is this website legit?](https://lodgeosint.com/blog/is-this-website-legit/)
+
+- Is this contractor or vendor a real, registered business?: [Is this company legit?](https://lodgeosint.com/blog/is-this-company-legit/)
+
+- Who is behind this website?: [Who owns this website?](https://lodgeosint.com/blog/who-owns-this-website/)
+
+- Who owns this LLC?: [Who owns an LLC?](https://lodgeosint.com/blog/who-owns-an-llc/)
+
+- Where did this photo first appear?: [Find the original source of an image](https://lodgeosint.com/blog/find-original-source-of-image/)
+
+- What did this page say before it was changed?: [See an old version of a website](https://lodgeosint.com/blog/website-history-past-date/)
+
+- What can people find about me online?: [Digital footprint check](https://lodgeosint.com/blog/digital-footprint-check/)
+
+## What OSINT is not
+
+- Not hacking. No getting into private accounts, guessing passwords or getting around privacy settings.
+
+- Not tracking people. Following someone's location or finding a private person's home is not something I do. Work in the physical world, like surveillance, belongs to licensed private investigators. See [OSINT researcher or private investigator](https://lodgeosint.com/blog/osint-researcher-vs-private-investigator/).
+
+- Not a background screening service. Checking a person for a job, an apartment or credit is regulated by the Fair Credit Reporting Act and needs an FCRA-compliant screening company.
+
+- Not a guess. A finding without a source is an opinion. Good OSINT says what the evidence shows and what it can't prove.
+
+## How to tell good OSINT work from bad
+
+Whether you do it yourself or pay someone, good work has the same marks:
+
+- Every finding has a source link and the date it was checked.
+
+- Important pages are captured, so the finding still holds if the page changes. See [capturing web evidence](https://lodgeosint.com/blog/are-screenshots-enough-evidence/).
+
+- It separates what is confirmed from what is likely and what is unknown.
+
+- It answers the question that was asked, not everything that could be found.
+
+## Try it yourself
+
+Most of the guides on this blog walk through free checks you can do on your own. For free tools grouped by task, see [the OSINTCompass tools directory](https://osintcompass.com/tools/), my free tools site, and its [beginner's guide to OSINT](https://osintcompass.com/guides/what-is-osint/).
+
+## Questions people ask
+
+**What does OSINT stand for?**
+OSINT stands for open-source intelligence. "Open source" here means publicly available, not open-source software. "Intelligence" means information that has been checked and organized to answer a question.
+
+**Is OSINT legal?**
+Looking at information that is lawfully public is generally legal. How the information is gathered and used still matters: getting into private accounts, pretending to be someone else, or using findings to harass someone is not acceptable, and screening people for jobs, housing or credit is regulated. This is general information, not legal advice.
+
+**Is OSINT the same as hacking?**
+No. OSINT uses only what anyone could lawfully see. It does not involve breaking into accounts, guessing passwords, or getting around privacy settings.
+
+**Who uses OSINT?**
+Journalists, fraud and security teams, attorneys and their staff, researchers, small business owners and ordinary people checking a seller or a website before they pay.
+
+---
+
 # OSINT researcher or private investigator: which do you need?
 
 URL: https://lodgeosint.com/blog/osint-researcher-vs-private-investigator/

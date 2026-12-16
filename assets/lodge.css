@@ -319,3 +319,10 @@ ins{background:rgba(212,255,0,.55);text-decoration:none}
 /* Brand kit 2026-12-15: traced wordmark in the header */
 .wordmark img{height:44px;width:auto;display:block}
 @media (max-width:640px){.wordmark img{height:36px}}
+
+/* ---------- OSINT definition box (top of every blog page) ---------- */
+.osint-def{max-width:680px;margin-top:22px;border:1px solid var(--lime-deep);border-left:6px solid var(--lime-deep);background:rgba(212,255,0,.22);padding:16px 20px}
+.osint-def p{font-size:16px;color:var(--ink);margin:0}
+.osint-def p+p{margin-top:6px}
+.osint-def .osint-def-term{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.osint-def a{color:inherit;font-weight:600}
