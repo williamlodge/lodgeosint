@@ -17,7 +17,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from . import config, worker
@@ -79,6 +79,29 @@ class StatusIn(BaseModel):
 @app.get("/api/healthz")
 def healthz():
     return {"ok": True, "service": "lodgeosint-api", "time": datetime.now(timezone.utc).isoformat()}
+
+
+# --- search engines (2026-12-17) ---
+# Google finds the bare "https://api.lodgeosint.com" string in the pages' inline JS and
+# reported the API root as a 404 in Search Console (Domain property). Send the root to the
+# site, and keep crawlers off everything else except the two config GETs that pages fetch
+# while Google renders them.
+API_ROBOTS_TXT = """User-agent: *
+Allow: /$
+Allow: /api/help/config
+Allow: /api/domain/config
+Disallow: /
+"""
+
+
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+def api_root():
+    return RedirectResponse(config.PUBLIC_BASE_URL.rstrip("/") + "/", status_code=301)
+
+
+@app.api_route("/robots.txt", methods=["GET", "HEAD"], include_in_schema=False)
+def api_robots():
+    return PlainTextResponse(API_ROBOTS_TXT)
 
 
 @app.post("/api/order")
