@@ -40,6 +40,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lodge.css?v=2026-12-15i">
 <script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lodgeosint.com/"}, {"@type": "ListItem", "position": 2, "name": "Samples", "item": "https://lodgeosint.com/samples/"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -68,9 +69,9 @@
 <main id="main">
 <div class="wrap" style="padding-bottom:clamp(56px,8vw,100px)">
 <header class="hero" style="grid-template-columns:1fr;padding-bottom:20px">
-  <div><div class="eyebrow">Sample reports</div>
+  <div><nav class="crumbs meta" style="margin-bottom:22px" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Samples</span></nav><div class="eyebrow">Sample reports</div>
   <h1 style="font-size:clamp(2.5rem,5.6vw,5rem)">See the <span class="u">output</span> first.</h1>
-  <p class="lede">Fictional demonstrations of custom research, plus the format of the automated report. None contains a real client’s material.</p></div>
+  <p class="lede">Fictional demonstrations of custom research, plus the format of the automated reports. None contains a real client’s material.</p></div>
 </header>
 <div class="prices" style="grid-template-columns:repeat(2,1fr);margin-top:0">
   <div class="price-card hot">
@@ -92,6 +93,11 @@
     <div class="pn">Automated · $5 Username Report dossier</div>
     <p>The seven-page PDF format of the automated username check: accounts found across 60 sites, verification marks, blocked sites and limitations.</p>
     <a class="btn" href="/sample.html">Open the username report sample</a>
+  </div>
+  <div class="price-card">
+    <div class="pn">Automated · Domain record report</div>
+    <p>A real saved result for a domain William owns, in the same layout a paid report uses: registration, DNS, certificates, archive history and phishing-list checks, with a coverage gap marked where a source was unavailable.</p>
+    <a class="btn" href="/samples/domain-report-example.html">Open the domain report example</a>
   </div>
 </div>
 <p class="meta" style="margin-top:28px">Custom reports follow <a href="/method.html">the Lodge OSINT Method</a>.</p>
@@ -116,8 +122,10 @@
         <a href="/#how">How it works &amp; pricing</a>
       </div>
       <div>
-        <h3>$5 Username Report</h3>
-        <a href="/username-report.html">Order a report</a>
+        <h3>Automated reports</h3>
+        <a href="/domain-report.html">Domain record report</a>
+        <a href="/samples/domain-report-example.html">Example domain report</a>
+        <a href="/username-report.html">$5 Username Report</a>
         <a href="/sample.html">Sample dossier</a>
         <a href="/status.html">Track an earlier order</a>
         <a href="/methodology.html">Methodology</a>

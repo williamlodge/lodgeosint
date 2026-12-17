@@ -125,6 +125,21 @@ def nav(current=""):
 """
 
 
+def crumbs(trail, *, show_current=False, cls="crumbs meta", style=""):
+    """Breadcrumbs: (visible nav, BreadcrumbList JSON-LD <script>). trail = [(name, path), ...] from Home
+    to the current page. The visible trail lists the parent pages; show_current adds the current page as
+    plain text (used on section index pages, where the parents alone would be just "Home")."""
+    import json
+    parts = [f'<a href="{p}">{escape(n)}</a>' for n, p in trail[:-1]]
+    if show_current:
+        parts.append(f'<span aria-current="page">{escape(trail[-1][0])}</span>')
+    st = f' style="{style}"' if style else ""
+    html = f'<nav class="{cls}"{st} aria-label="Breadcrumb">{" / ".join(parts)}</nav>'
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": f"{SITE}{p}"} for i, (n, p) in enumerate(trail, 1)]}
+    return html, f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n'
+
+
 HELP_TAG = f'<script src="/assets/lodge-help.js?v={APP_V}" defer></script>\n'
 
 
@@ -148,8 +163,10 @@ def footer():
         <a href="/#how">How it works &amp; pricing</a>
       </div>
       <div>
-        <h3>$5 Username Report</h3>
-        <a href="/username-report.html">{NINE_FOOT}</a>
+        <h3>Automated reports</h3>
+        {'<a href="/domain-report.html">Domain record report</a>' if FEATURES else ''}
+        {'<a href="/samples/domain-report-example.html">Example domain report</a>' if FEATURES else ''}
+        <a href="/username-report.html">$5 Username Report{'' if NINE_DOLLAR_OPEN else ' (coming soon)'}</a>
         <a href="/sample.html">Sample dossier</a>
         <a href="/status.html">Track an earlier order</a>
         <a href="/methodology.html">Methodology</a>

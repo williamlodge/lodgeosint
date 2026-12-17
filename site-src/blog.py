@@ -7,7 +7,7 @@ can't prove, and never invent client stories. Posts are written in William's fir
 import json
 from html import escape
 
-from common import SITE, footer, head, nav
+from common import FEATURES, SITE, crumbs, footer, head, nav
 
 AUTHOR = {"@type": "Person", "@id": "https://williamlodge.com/#person", "name": "William Lodge",
           "url": f"{SITE}/about.html"}
@@ -1305,6 +1305,73 @@ dict(
 
 BY_SLUG = {p["slug"]: p for p in POSTS}
 
+# Further reading per post (2026-12-17): the matching free guides and tool lists on OSINTCompass
+# (William's free tools site), William's own SEO tools on williamlodge.com, and the automated domain
+# report where a post is about checking a website. Every URL was checked to return 200 on 2026-12-17.
+OC = "https://osintcompass.com"
+WL = "https://williamlodge.com"
+DOMAIN_REPORT = ("/domain-report.html", "Domain record report: seven public sources on any website, dated, $5", "LodgeOSINT")
+G = {
+    "guides": (f"{OC}/guides/", "All free OSINT guides"),
+    "footprint": (f"{OC}/guides/how-to-check-your-digital-footprint/", "How to check your own digital footprint: a self-audit"),
+    "optout": (f"{OC}/guides/how-to-remove-yourself-from-people-search-sites/", "How to remove yourself from people-search sites"),
+    "username": (f"{OC}/guides/username-search-osint/", "Username search: finding accounts across sites"),
+    "archive": (f"{OC}/guides/archive-web-page-as-evidence/", "How to archive a web page as evidence"),
+    "archives-tools": (f"{OC}/category/web-search-archives/", "Web search and archive tools"),
+    "image": (f"{OC}/guides/verify-image-authenticity/", "How to check if an image is fake or edited"),
+    "image-tools": (f"{OC}/category/image-media/", "Image and media verification tools"),
+    "public-info": (f"{OC}/guides/what-is-public-information/", "What counts as public information"),
+    "court": (f"{OC}/guides/how-to-find-county-court-records/", "How to find county court records"),
+    "bg-how": (f"{OC}/guides/how-background-checks-work/", "How a background check works"),
+    "fcra": (f"{OC}/guides/people-search-vs-fcra-background-check/", "People search vs. FCRA background checks"),
+    "email": (f"{OC}/guides/investigate-suspicious-email/", "How to investigate a suspicious email address"),
+    "dns-tools": (f"{OC}/category/domain-dns-ip/", "Domain, DNS and IP lookup tools"),
+    "subdomains": (f"{OC}/guides/find-subdomains-passively/", "How to find a domain’s subdomains passively"),
+    "ip-rep": (f"{OC}/guides/check-ip-reputation/", "How to check if an IP address is malicious"),
+    "recon-tools": (f"{OC}/category/web-recon-crawling/", "Web recon and crawling tools"),
+    "seo-health": (f"{WL}/tools/seo-health/", "Free 14-point technical SEO health check"),
+    "site-audit": (f"{WL}/tools/site-audit/", "Site audit: SEO and AI-crawler checks"),
+}
+FURTHER = {
+    "what-is-osint": ["guides", "public-info"],
+    "osint-researcher-vs-private-investigator": ["bg-how", "fcra"],
+    "backlink-audit-seo-agency": ["seo-health", "site-audit", "recon-tools"],
+    "digital-footprint-check": ["footprint", "optout", "username"],
+    "are-screenshots-enough-evidence": ["archive", "archives-tools"],
+    "case-timeline-template": ["archive", "public-info"],
+    "find-original-source-of-image": ["image", "image-tools"],
+    "is-this-photo-edited-or-ai": ["image-tools", "image"],
+    "colorado-open-records-request-cora": ["court", "public-info"],
+    "typosquatting-lookalike-domains": ["DOMAIN", "subdomains", "dns-tools"],
+    "who-owns-an-llc": ["public-info", "court"],
+    "vendor-due-diligence-checklist": ["DOMAIN", "email", "dns-tools"],
+    "is-this-company-legit": ["DOMAIN", "email"],
+    "who-owns-this-website": ["DOMAIN", "dns-tools", "subdomains"],
+    "is-this-website-legit": ["DOMAIN", "dns-tools", "ip-rep"],
+    "website-history-past-date": ["archive", "archives-tools"],
+}
+
+
+def further_reading(slug):
+    items = []
+    for key in FURTHER.get(slug, []):
+        if key == "DOMAIN":
+            if not FEATURES:
+                continue
+            href, text, src = DOMAIN_REPORT
+            items.append(f'<li><a href="{href}">{escape(text)}</a> <span class="meta">· {src}</span></li>')
+        else:
+            href, text = G[key]
+            src = "williamlodge.com" if href.startswith(WL) else "OSINTCompass, free tools"
+            items.append(f'<li><a href="{href}" rel="noopener">{escape(text)}</a> <span class="meta">· {src}</span></li>')
+    if not items:
+        return ""
+    return f"""<section class="post-related" aria-labelledby="fr-h">
+      <h2 id="fr-h">Free tools and further reading</h2>
+      <ul>{"".join(items)}</ul>
+    </section>
+    """
+
 
 def _fmt(d):
     import datetime as dt
@@ -1349,9 +1416,9 @@ def post_page(p):
       {faq_html}
     </section>
     <section class="post-author" aria-label="About the author">
-      <p><strong>William Lodge</strong> runs LodgeOSINT, an open-source research practice in Denver operated by William Lodge LLC. He documents websites, businesses, images and public records with dated sources, and publishes free guides at <a href="https://osintcompass.com/">OSINTCompass</a>. <a href="/about.html">More about William</a> · <a href="https://www.linkedin.com/in/williamlodge12" rel="me noopener">LinkedIn</a></p>
+      <p><strong>William Lodge</strong> runs LodgeOSINT, an open-source research practice in Denver operated by William Lodge LLC. He documents websites, businesses, images and public records with dated sources, and publishes free guides at <a href="https://osintcompass.com/">OSINTCompass</a>. <a href="/about.html">More about William</a> · <a href="https://williamlodge.com/" rel="me">williamlodge.com</a> · <a href="https://www.linkedin.com/in/williamlodge12" rel="me noopener">LinkedIn</a></p>
     </section>
-    <section class="post-related" aria-labelledby="rel-h">
+    {further_reading(p['slug'])}<section class="post-related" aria-labelledby="rel-h">
       <h2 id="rel-h">More guides</h2>
       <ul>{related}</ul>
     </section>
@@ -1375,9 +1442,11 @@ def index_page():
               "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}/",
                             "datePublished": p["date"], "author": AUTHOR} for p in POSTS]}]
     ld = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>\n'
+    crumb_html, crumb_ld = crumbs([("Home", "/"), ("Blog", "/blog/")], show_current=True, style="margin-bottom:22px")
+    ld += crumb_ld
     body = f"""<div class="wrap" style="padding-bottom:clamp(56px,8vw,100px)">
 <header class="hero" style="grid-template-columns:1fr;padding-bottom:20px">
-  <div><div class="eyebrow">Blog</div>
+  <div>{crumb_html}<div class="eyebrow">Blog</div>
   <h1 style="font-size:clamp(2.5rem,5.6vw,5rem)">Check it <span class="u">yourself</span> first.</h1>
   <p class="lede">Practical guides to checking websites, businesses, images and public records, written from the way I work on client projects. When a question needs more than a guide, <a href="/request.html">ask me to research it</a>.</p>
   {osint_def()}</div>

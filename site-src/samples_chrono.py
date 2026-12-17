@@ -2,7 +2,7 @@
 directory (claim-chronology, attorney-chronology). Every name, date, claim number and document is invented."""
 from html import escape
 
-from common import footer, head, nav
+from common import crumbs, footer, head, nav
 
 # (event date, what happened, source doc, label, note)
 ROWS = [
@@ -35,12 +35,14 @@ def _label(l):
 
 
 def _page():
+    _c = crumbs([("Home", "/"), ("Samples", "/samples/"), ("Claim chronology", "/samples/chronology.html")], cls="crumbs", style="display:inline")
+
     def note(n):
         return f'<br><span style="color:var(--ink-3);font-size:14px">{escape(n)}</span>' if n else ""
     rows = "".join(f'<tr><td class="m">{escape(d)}</td><td><strong>{escape(w)}</strong>{note(n)}</td>'
                    f'<td class="m">{escape(src)}</td><td>{_label(l)}</td></tr>' for d, w, src, l, n in ROWS)
     body = f"""<div class="wrap" style="padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(48px,7vw,90px)">
-<p class="meta no-print" style="margin-bottom:16px"><a href="/samples/">← All sample reports</a> · <a href="/method.html">The Lodge OSINT Method</a></p>
+<div class="meta no-print" style="margin-bottom:16px">{_c[0]} · <a href="/method.html">The Lodge OSINT Method</a></div>
 <article class="doc">
   <div class="doc-head">
     <div class="doc-brand">LODGEOSINT<small>CLAIM CHRONOLOGY · REF LO-SAMPLE-CH-01</small></div>
@@ -88,7 +90,7 @@ def _page():
 """
     return (head("Sample chronology: an insurance contents claim (fictional) | LodgeOSINT",
                  "A fictional LodgeOSINT chronology: claim correspondence in date order, each entry tied to a document, with missing records listed.",
-                 "/samples/chronology.html") + nav("/samples/") + body + footer())
+                 "/samples/chronology.html", ld=_c[1]) + nav("/samples/") + body + footer())
 
 
 def pages():

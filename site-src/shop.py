@@ -15,7 +15,7 @@ import sys
 from html import escape
 from pathlib import Path
 
-from common import APP_V, CONTACT, STAGING, footer, head, nav
+from common import APP_V, CONTACT, STAGING, crumbs, footer, head, nav
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "backend"))
@@ -179,9 +179,10 @@ def _example_page():
     report = render_html(res, sha, example_note=(
         "Example report. This is a real saved result for lodgeosint.com, a domain William Lodge owns, retrieved "
         f"{res['retrieved_at'][:10]}. Records change; a report you buy is retrieved fresh at the time you order."))
+    _c = crumbs([("Home", "/"), ("Samples", "/samples/"), ("Example domain record report", "/samples/domain-report-example.html")], style="margin-bottom:22px")
     body = f"""<div class="wrap">
 <header class="hero" style="grid-template-columns:1fr;padding-bottom:10px">
-  <div>
+  <div>{_c[0]}
     <div class="eyebrow">Example · domain record report</div>
     <h1 style="font-size:clamp(2.1rem,4.8vw,3.8rem)">What a <span class="u">domain report</span> looks like.</h1>
     <p class="lede">This is the same layout and wording a paid report uses. Note the source marked <em>Source unavailable</em>:
@@ -196,7 +197,7 @@ def _example_page():
 """
     return (head("Example domain record report | LodgeOSINT",
                  "A labeled example of the automated domain record report, rendered from a real saved result for a domain William Lodge owns.",
-                 "/samples/domain-report-example.html") + nav("/samples/") + body + footer())
+                 "/samples/domain-report-example.html", ld=_c[1]) + nav("/samples/") + body + footer())
 
 
 def pages():

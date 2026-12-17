@@ -7,7 +7,7 @@ until William approves a de-identified draft)."""
 import hashlib
 from html import escape
 
-from common import footer, head, nav
+from common import crumbs, footer, head, nav
 
 REV = "harborlight-reviews.example"
 SHOP = "tidewaterpaddle.example"
@@ -110,6 +110,7 @@ def label(l):
 
 
 def _report():
+    _c = crumbs([("Home", "/"), ("Samples", "/samples/"), ("Two websites, one attribution question", "/samples/two-websites.html")], cls="crumbs", style="display:inline")
     claims = "".join(
         f'<tr><td><strong>{escape(q)}</strong></td><td>{label(l)}</td><td>{escape(f)} '
         f'<a class="src" href="/samples/exhibits/{next(e["file"] for e in EXHIBITS if e["id"] == x)}">[{x}]</a>'
@@ -120,7 +121,7 @@ def _report():
         f'<td class="m">{e["when"]}</td><td style="word-break:break-all;font-size:13.5px">{escape(e["url"])}</td></tr>'
         for e in EXHIBITS)
     body = f"""<div class="wrap" style="padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(48px,7vw,90px)">
-<p class="meta no-print" style="margin-bottom:16px"><a href="/samples/">← All sample reports</a> · <a href="/method.html">The Lodge OSINT Method</a></p>
+<div class="meta no-print" style="margin-bottom:16px">{_c[0]} · <a href="/method.html">The Lodge OSINT Method</a></div>
 <article class="doc">
   <div class="doc-head">
     <div class="doc-brand">LODGEOSINT<small>ATTRIBUTION ASSESSMENT · REF LO-SAMPLE-AT-01</small></div>
@@ -207,7 +208,7 @@ def _report():
 """
     return (head("Sample report: two websites, one attribution question | LodgeOSINT",
                  "Fictional sample: is a review site run by the store it promotes? Claim-by-claim evidence, exhibits and the limits of website attribution.",
-                 "/samples/two-websites.html") + nav("/samples/") + body + footer())
+                 "/samples/two-websites.html", ld=_c[1]) + nav("/samples/") + body + footer())
 
 
 def _exhibit(e):

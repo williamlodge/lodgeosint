@@ -5,7 +5,7 @@ non-resolving domain), the client, the captures and the hashes. No real case mat
 import hashlib
 from html import escape
 
-from common import NINE_DOLLAR_OPEN, SITE, footer, head, nav
+from common import FEATURES, NINE_DOLLAR_OPEN, SITE, crumbs, footer, head, nav
 
 MERCHANT = "Larkspur &amp; Vale Home Goods"
 DOMAIN = "larkspurvale.example"
@@ -57,12 +57,13 @@ def hero_panel():
 
 
 def _report():
+    _wh_crumb = crumbs([("Home", "/"), ("Samples", "/samples/"), ("Website history assessment", "/samples/website-history.html")], cls="crumbs", style="display:inline")
     rows = "".join(
         f'<tr><td class="m"><a href="/samples/exhibits/{e["file"]}">{e["id"]}</a></td><td>{e["kind"]}</td>'
         f'<td class="m">{e["when"]}</td><td class="m" style="white-space:normal;word-break:break-all">{escape(e["url"])}</td></tr>'
         for e in EXHIBITS)
     body = f"""<div class="wrap" style="padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(48px,7vw,90px)">
-<p class="meta no-print" style="margin-bottom:16px"><a href="/samples/">← All sample reports</a></p>
+<div class="meta no-print" style="margin-bottom:16px">{_wh_crumb[0]} · <a href="/method.html">The Lodge OSINT Method</a></div>
 <article class="doc">
   <div class="doc-head">
     <div class="doc-brand">LODGEOSINT<small>WEBSITE HISTORY ASSESSMENT · REF LO-SAMPLE-WH-01</small></div>
@@ -149,7 +150,7 @@ def _report():
 """
     return (head("Sample report: website history assessment | LodgeOSINT",
                  "A fictional, labeled sample of a LodgeOSINT website history assessment: dated before-and-after wording, timeline, sources, coverage gaps and limits.",
-                 "/samples/website-history.html") + nav("/samples/") + body + footer())
+                 "/samples/website-history.html", ld=_wh_crumb[1]) + nav("/samples/") + body + footer())
 
 
 def _exhibit(e):
@@ -192,9 +193,9 @@ def _exhibit(e):
 def _index():
     body = """<div class="wrap" style="padding-bottom:clamp(56px,8vw,100px)">
 <header class="hero" style="grid-template-columns:1fr;padding-bottom:20px">
-  <div><div class="eyebrow">Sample reports</div>
+  <div>@@CRUMB@@<div class="eyebrow">Sample reports</div>
   <h1 style="font-size:clamp(2.5rem,5.6vw,5rem)">See the <span class="u">output</span> first.</h1>
-  <p class="lede">Fictional demonstrations of custom research, plus the format of the automated report. None contains a real client’s material.</p></div>
+  <p class="lede">Fictional demonstrations of custom research, plus the format of the automated reports. None contains a real client’s material.</p></div>
 </header>
 <div class="prices" style="grid-template-columns:repeat(2,1fr);margin-top:0">
   <div class="price-card hot">
@@ -216,16 +217,23 @@ def _index():
     <div class="pn">Automated · $5 Username Report dossier@@NINE_SOON@@</div>
     <p>The seven-page PDF format of the automated username check: accounts found across 60 sites, verification marks, blocked sites and limitations.</p>
     <a class="btn" href="/sample.html">Open the username report sample</a>
-  </div>
+  </div>@@DOMAIN_CARD@@
 </div>
 <p class="meta" style="margin-top:28px">Custom reports follow <a href="/method.html">the Lodge OSINT Method</a>.</p>
 </div>
 <style>@media(max-width:900px){.prices{grid-template-columns:1fr!important}}</style>
 """
     body = body.replace("@@NINE_SOON@@", "" if NINE_DOLLAR_OPEN else " (coming soon)")
+    crumb_html, crumb_ld = crumbs([("Home", "/"), ("Samples", "/samples/")], show_current=True, style="margin-bottom:22px")
+    body = body.replace("@@CRUMB@@", crumb_html).replace("@@DOMAIN_CARD@@", """
+  <div class="price-card">
+    <div class="pn">Automated · Domain record report</div>
+    <p>A real saved result for a domain William owns, in the same layout a paid report uses: registration, DNS, certificates, archive history and phishing-list checks, with a coverage gap marked where a source was unavailable.</p>
+    <a class="btn" href="/samples/domain-report-example.html">Open the domain report example</a>
+  </div>""" if FEATURES else "")
     return (head("Sample reports | LodgeOSINT",
                  "Fictional, labeled samples of LodgeOSINT reports: a two-website attribution assessment, a website history assessment and a claim chronology.",
-                 "/samples/") + nav("/samples/") + body + footer())
+                 "/samples/", ld=crumb_ld) + nav("/samples/") + body + footer())
 
 
 def pages():
